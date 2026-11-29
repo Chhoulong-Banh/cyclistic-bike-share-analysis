@@ -42,11 +42,13 @@ Show Lily Moreno how annual members and casual riders use Cyclistic bikes differ
 
 ## 6. Hypotheses (written before data; each will be confirmed or rejected)
 Test: each must change what Moreno does — **where** or **when** to focus.
-| # | Expectation | If true → Moreno | Feeds |
-|---|---|---|---|
-| H1 When | A meaningful share of casual trips fall on weekdays 07:00–09:00 / 16:00–18:00 (supporting check: are they also short?) | Times offers to commute hours | L2 segment, reachability |
-| H2 Where | Some casual trips start/end at member-dense stations | Targets those stations | L2 segment, reachability |
-| H3 Filter + timing | Casual trips skew to weekends, summer and longer durations | Avoids low-intent leisure trips; picks launch season | L1; L3 timing |
+| # | Expectation | Confirmed if — [A] proposed, Moreno to confirm | If true → Moreno | Feeds |
+|---|---|---|---|---|
+| H1 When | Casual trips concentrate in weekday 07:00–09:00 / 16:00–18:00 (check: also short?) | ≥ 20% of casual trips | Times offers to commute hours | L2 segment, reachability |
+| H2 Where | Casual trips start/end at member-dense stations — top 50 stations by trip volume, filtered to member share ≥ 70% | ≥ 15% of casual trips | Targets those stations | L2 segment, reachability |
+| H3 Filter + timing | Casual trips skew to weekends, summer (Jun–Aug) and longer durations | Weekend ≥ 33% and ≥ 10 pts above members; Jun–Aug ≥ 30% and ≥ 10 pts above members; casual median ≥ 5 min longer than member | Avoids low-intent leisure trips; picks launch season | L1; L3 timing |
+
+*Thresholds are proposed decision rules, set before the data was seen to prevent moving goalposts. Any change after data review goes in the Decision Log.*
 
 Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing → kept as check inside H1. v1 H5 (casual spend vs price) needs rider IDs → "data Cyclistic needs" (L3).
 
@@ -79,8 +81,8 @@ All assumptions also live in the decision & assumptions log (single home; this t
 ## 10. Approval
 | Item | Status |
 |---|---|
-| Charter reviewed by me | ☐ |
-| [A] items to raise with Moreno | Conversion measurable by Cyclistic; marketing channels exist |
+| Charter reviewed by me | ☑ 2026-11-30 |
+| [A] items to raise with Moreno | Conversion measurable by Cyclistic; marketing channels exist; H1–H3 thresholds (§6) |
 
 ## 11. Glossary (terms used above)
 | Term | Meaning |

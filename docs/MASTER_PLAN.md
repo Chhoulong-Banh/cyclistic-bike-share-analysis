@@ -53,7 +53,7 @@
 ## 5. Phases & Milestones (~10 hrs/week)
 | Wk | Phase | Output | Exit criteria |
 |---|---|---|---|
-| 1 | Ask | `docs/project_charter.md` (1 page): question, stakeholders, success metrics, out-of-scope | Fits on one page; reviewed |
+| 1 | Ask | `docs/project_charter.md`: question, stakeholders, success metrics, out-of-scope | Every section earns its place; §1 readable alone; reviewed |
 | 1–2 | Prepare | Data downloaded, loaded to Postgres, `docs/data_notes.md` (source, licence, ROCCC, limitations) | Raw row count recorded per month |
 | 2–3 | Process | `sql/01_clean.sql`, cleaning log table | Reconciliation table: raw → each rule → clean |
 | 3–4 | Analyse L1 + Share L1 | Metrics SQL, dashboard page 1, README v1 | **Publish milestone 1** |
@@ -108,6 +108,8 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 | 2026-11-30 | Level 3 criterion fixed upfront: size × reachability, scored separately | Prevents moving goalposts; both measurable from the data. [A] reachability by marketing channel — Moreno to confirm |
 | 2026-11-30 | Excel (in Drive) replaces Google Sheets in §3 | Syncs with approved Phase 0 baseline |
 | 2026-11-30 | All 24 files confirmed 13 columns (manual check) | [E] user check; column order/names still formally verified by R2 |
+| 2026-11-30 | H1–H3 "confirmed if" thresholds fixed before data; H2 = top 50 stations by volume, member share ≥ 70%; thresholds compare casuals vs members where relevant | Prevents moving goalposts; "meaningful share" was untestable |
+| 2026-11-30 | Charter one-page limit dropped; exit = every section earns its place, §1 readable alone | Content completeness over length; README carries the 2-minute summary |
 | 2026-11-29 | Levels renamed Describe / Segment / Decide (was Junior / Mid / Senior) | Labels describe the work, not a rank; consistent with Role |
 | 2026-11-29 | Role: Data Analyst working at a senior standard (not a 'Senior' title) | Shows senior thinking without overclaiming seniority |
 | 2026-11-29 | v1 reused as reference only (charter, hypotheses H1–H5, stakeholder matrix, cleaning view); no v1 code or infrastructure ported | Keep v1's thinking, drop its complexity |
