@@ -1,0 +1,30 @@
+# --- Python & Environment ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+venv/
+.ipynb_checkpoints/
+
+# --- Data Files (Kept local in Google Drive) ---
+*.csv
+*.xlsx
+*.parquet
+*.json
+
+# --- Sensitive Information ---
+.env
+credentials.json
+!credentials_sample.json
+config.json
+!config_sample.json
+*.pem
+*.key
+
+# --- IDE & OS System Files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
