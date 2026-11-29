@@ -1,7 +1,12 @@
-# Master Plan — Cyclistic: Junior → Senior Analyst Challenge (AI-Assisted)
+# Master Plan — Cyclistic Bike-Share: Senior-Standard Analysis | AI-Augmented Workflow
 
 > This file is the single source of truth. If work doesn't trace to a line here, it doesn't get built.
 > Change this plan deliberately (commit message starts with `plan:`), never silently.
+
+## Role
+**Data Analyst, Cyclistic marketing analytics — working at a senior standard.**
+Case role: junior. Reports to Lily Moreno (Director of Marketing). Audience: Cyclistic executive team.
+Senior standard = ownership of problem framing, rigour, uncertainty, and decision support — not more analysis.
 
 ## 1. North Star
 **Business question:** Should Cyclistic invest marketing budget in converting casual riders to annual members — and if so, which casual riders, and how would we know it worked?
@@ -32,9 +37,9 @@
 ## 4. The Three Levels
 | Level | Question | Deliverable | Done when |
 |---|---|---|---|
-| **1 Junior** | How do casuals and members ride differently? | Clean dataset, 4–6 core metrics, dashboard page 1 | Row counts reconcile raw→clean; every exclusion counted and justified |
-| **2 Mid** | Which casuals already ride like members, and how many? | Rule-based segmentation of casual trips (e.g. weekday commute-hour, repeat routes) | Segment definitions written in plain English; size + share stated |
-| **3 Senior** | Is conversion the right goal, what's it worth, how do we test it? | Value scenarios (low/base/high), limitations, A/B or geo test design | Every assumption labelled & sourced; recommendation includes a success metric |
+| **1 Describe** | How do casuals and members ride differently? | Clean dataset, 4–6 core metrics, dashboard page 1 | Row counts reconcile raw→clean; every exclusion counted and justified |
+| **2 Segment** | Which casuals already ride like members, and how many? | Rule-based segmentation of casual trips (e.g. weekday commute-hour, repeat routes) | Segment definitions written in plain English; size + share stated |
+| **3 Decide** | Is conversion the right goal, what's it worth, how do we test it? | Value scenarios (low/base/high), limitations, A/B or geo test design | Every assumption labelled & sourced; recommendation includes a success metric |
 
 **Known limitation to state up front:** no rider IDs → individual conversion cannot be observed. Level 2/3 estimate around this; they don't pretend otherwise.
 
@@ -86,6 +91,8 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-29 | Levels renamed Describe / Segment / Decide (was Junior / Mid / Senior) | Labels describe the work, not a rank; consistent with Role |
+| 2026-11-29 | Role: Data Analyst working at a senior standard (not a 'Senior' title) | Shows senior thinking without overclaiming seniority |
 | 2026-11-29 | v1 reused as reference only (charter, hypotheses H1–H5, stakeholder matrix, cleaning view); no v1 code or infrastructure ported | Keep v1's thinking, drop its complexity |
 | 2026-11-29 | AI shown as analyst workflow | Demonstrate directing and verifying AI, not just using it |
 | 2026-11-29 | 2025 primary, 2024 stability check only | Starter script stacks two periods to teach schema reconciliation, not to require a full YoY analysis; one stability check adds credibility without doubling scope |
