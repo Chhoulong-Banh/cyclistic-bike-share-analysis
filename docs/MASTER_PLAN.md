@@ -86,6 +86,7 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-29 | v1 reused as reference only (charter, hypotheses H1–H5, stakeholder matrix, cleaning view); no v1 code or infrastructure ported | Keep v1's thinking, drop its complexity |
 | 2026-11-29 | AI shown as analyst workflow | Demonstrate directing and verifying AI, not just using it |
 | 2026-11-29 | 2025 primary, 2024 stability check only | Starter script stacks two periods to teach schema reconciliation, not to require a full YoY analysis; one stability check adds credibility without doubling scope |
 | 2026-11-29 | Restart on `v2-junior-to-senior-ai`; v1 archived | v1 over-engineered; framing unclear |
