@@ -9,7 +9,7 @@
 **Portfolio goal:** A reviewer understands the project in 2 minutes (README), sees a credible insight in 5 (dashboard), and can verify the rigour in 20 (SQL, notebook, AI log).
 
 ## 2. Scope Guardrails (the anti-v1 rules)
-1. **Data:** latest 12 complete months of Divvy trip data. No multi-year, no external datasets except one: published Divvy pricing (for Level 3 assumptions).
+1. **Data:** Jan–Dec 2025 is the primary analysis year. Jan–Dec 2024 is used for exactly one purpose: a year-over-year stability check (do the L1 patterns and L2 segment size hold?). No other external data except published Divvy pricing (for Level 3 assumptions).
 2. **One tool, one job.** No tool appears just to be on the list.
 3. **Size caps:** pipeline ≤ 1 notebook + ≤ 6 SQL files; dashboard ≤ 2 pages; final report ≤ 1,500 words.
 4. **No frameworks/config systems.** No schema-config JSON, no generic pipeline engine. Plain, readable code beats reusable code here.
@@ -64,6 +64,7 @@ ai_log.md            # every material AI use
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-29 | 2025 primary, 2024 stability check only | Starter script stacks two periods to teach schema reconciliation, not to require a full YoY analysis; one stability check adds credibility without doubling scope |
 | 2026-11-29 | Restart on `v2-junior-to-senior-ai`; v1 archived | v1 over-engineered; framing unclear |
 
 ## 9. Definition of Done (whole project)
