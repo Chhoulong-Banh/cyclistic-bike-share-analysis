@@ -67,6 +67,7 @@ Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing �
 | Item | Type | Mitigation |
 |---|---|---|
 | No rider IDs → trip share ≠ people share | Limitation [E] | Report trips only; list data Cyclistic needs |
+| Member-like behaviour = intent to convert (frequent casual commuters may still not buy: price, visitors, other schemes) | Assumption [A] | State in findings; confirm via Q2 research or the proposed test |
 | Marketing channels (station ads, app offers) assumed available | Assumption [A] | Raise with Moreno |
 | Station nulls, mostly e-bikes; size unknown | Limitation [U] | Measure in R8; report reachability on stations with data |
 | Azure cost for ~11M rows (O4) | Risk | Check credit before Process; fallback: local PostgreSQL |
@@ -80,3 +81,20 @@ All assumptions also live in the decision & assumptions log (single home; this t
 |---|---|
 | Charter reviewed by me | ☐ |
 | [A] items to raise with Moreno | Conversion measurable by Cyclistic; marketing channels exist |
+
+## 11. Glossary (terms used above)
+| Term | Meaning |
+|---|---|
+| [E] / [A] / [U] | Evidence (case brief or measured) / Assumption, needs approval / Unknown |
+| L1 / L2 / L3 | Analysis levels: 1 Describe (usage differences), 2 Segment (member-like casual trips), 3 Recommend (ranked targets + test) |
+| Q1 / Q2 / Q3 | Case questions: Q1 how members and casuals ride differently (this project); Q2 why casuals would buy; Q3 digital media |
+| R1–R10 | Raw-data checks run before cleaning, changing nothing: row counts, columns, duplicate/null `ride_id`, timestamps, category values, durations, daylight saving, station/coordinate nulls (R8), station name↔ID, month edges |
+| O3 / O4 | Open items: Colab → Azure connection method; Azure cost check |
+| The Answer | The one-sentence result in `MASTER_PLAN.md` §1, filled with verified numbers at the end |
+| Trip | One row of Divvy data. The unit of analysis — never a rider |
+| Member-like casual trip | A casual trip matching member patterns (commute hours, member-dense stations); exact rules set in L2 |
+| Member-dense station | A station where members make up a high share of trips; threshold set in L2 |
+| Reachability | Whether marketing can aim at a segment by place (station) or time (day/hour) |
+| Size × reachability | L3 ranking: segment size (% of casual trips) and reachability, shown side by side, not combined |
+| Test group / control | Riders who get the campaign vs similar riders who don't; the difference in conversion is the effect |
+
