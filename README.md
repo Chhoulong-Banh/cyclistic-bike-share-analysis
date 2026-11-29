@@ -1,6 +1,12 @@
 # Cyclistic Bike-Share: Junior → Senior Analyst Challenge (AI-Assisted)
 
+> **Plan:** [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) is the source of truth.
+> **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (stability check only).
+>
 > Status: 🚧 Restarted from scratch. The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
+
+## The Answer
+_To be filled with verified numbers on completion (see plan, Section 1)._
 
 ## The challenge
 One dataset, three levels of the same business question:
@@ -16,6 +22,6 @@ Every material AI-assisted step is logged in [`ai_log.md`](ai_log.md): the task,
 
 ## Structure (to be built)
 - `docs/` — charter, assumptions, decisions
-- `sql/` — PostgreSQL pipeline and analysis views
-- `notebooks/` — Python cleaning and analysis
+- `sql/` — numbered PostgreSQL files, run in order
+- `notebooks/` — single analysis notebook
 - `dashboard/` — Tableau Public links and screenshots

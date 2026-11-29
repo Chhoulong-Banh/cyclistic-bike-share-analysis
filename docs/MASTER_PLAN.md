@@ -6,6 +6,9 @@
 ## 1. North Star
 **Business question:** Should Cyclistic invest marketing budget in converting casual riders to annual members — and if so, which casual riders, and how would we know it worked?
 
+**The Answer (top-level definition of done):** the project is complete only when this sentence can be filled with real, verified numbers and sits at the top of the README:
+> *"~X% of 2025 casual trips already follow member-like patterns (weekday, commute hours, repeat routes); this segment is the first conversion target, worth roughly $A–$B/yr under stated assumptions, validated by a [test design] measuring [metric]. Patterns held in 2024."*
+
 **Portfolio goal:** A reviewer understands the project in 2 minutes (README), sees a credible insight in 5 (dashboard), and can verify the rigour in 20 (SQL, notebook, AI log).
 
 ## 2. Scope Guardrails (the anti-v1 rules)
@@ -68,9 +71,22 @@ ai_log.md            # every material AI use
 | 2026-11-29 | Restart on `v2-junior-to-senior-ai`; v1 archived | v1 over-engineered; framing unclear |
 
 ## 9. Definition of Done (whole project)
+- [ ] The Answer (Section 1) is filled with verified numbers
+- [ ] 2-minute test: a stranger can restate question, answer, recommendation from the README
+- [ ] 20-minute test: any dashboard number traces to a SQL file
 - [ ] README answers the business question in the first 5 lines
 - [ ] Dashboard live on Tableau Public
 - [ ] Raw→clean reconciliation published
 - [ ] All three levels published
 - [ ] AI log has ≥ 10 entries, ≥ 3 caught errors
+- [ ] 2024 stability check published
 - [ ] I've presented it out loud in ≤ 5 minutes to one real person and taken feedback
+
+## 10. Alignment Check (run before every commit)
+1. Which Section 4 level / Section 5 phase does this serve? (none → don't commit it)
+2. Does it break a Section 2 guardrail?
+3. Did AI touch it? → `ai_log.md` entry added.
+4. Is the commit message specific (`process: add duplicate ride_id rule`, not `update`)?
+
+## 11. Post-Completion (career outcome)
+Within 2 weeks of done: one LinkedIn post leading with The Answer; feedback from 3 working analysts; used in ≥ 5 applications.
