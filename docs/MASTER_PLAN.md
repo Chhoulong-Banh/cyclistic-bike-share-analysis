@@ -1,23 +1,28 @@
-# Master Plan — Cyclistic Bike-Share: Senior-Standard Analysis | AI-Augmented Workflow
+# Master Plan — Cyclistic Bike-Share: From Usage Patterns to Conversion Targets | AI-Augmented Workflow
 
 > This file is the single source of truth. If work doesn't trace to a line here, it doesn't get built.
 > Change this plan deliberately (commit message starts with `plan:`), never silently.
 
 ## Role
-**Data Analyst, Cyclistic marketing analytics — working at a senior standard.**
-Case role: junior. Reports to Lily Moreno (Director of Marketing). Audience: Cyclistic executive team.
-Senior standard = ownership of problem framing, rigour, uncertainty, and decision support — not more analysis.
+**Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
+- **I own:** the analysis, its rigour and limitations, and a recommendation to Moreno.
+- **Moreno owns:** the marketing strategy and which recommendation goes forward.
+- **Executive team owns:** final approval.
 
 ## 1. North Star
-**Business question:** Should Cyclistic invest marketing budget in converting casual riders to annual members — and if so, which casual riders, and how would we know it worked?
+**Stakeholder goal (owned by Lily Moreno):** design marketing strategies that convert casual riders into annual members.
+
+**Business question (assigned to me):** How do annual members and casual riders use Cyclistic bikes differently — and which differences point to the strongest conversion targets, so Moreno can choose where and when to focus her first conversion campaign and test whether it works?
 
 **The Answer (top-level definition of done):** the project is complete only when this sentence can be filled with real, verified numbers and sits at the top of the README:
-> *"~X% of 2025 casual trips already follow member-like patterns (weekday, commute hours, repeat routes); this segment is the first conversion target, worth roughly $A–$B/yr under stated assumptions, validated by a [test design] measuring [metric]. Patterns held in 2024."*
+> *"~X% of 2025 casual trips match member-like patterns (weekday, commute hours, high-member stations/corridors); this is the recommended first marketing target, ranked by size × reachability. Patterns [held / shifted] in 2024. Proposed test: [design] measuring [metric]."*
+
+**Unit of analysis:** trips, not riders. No rider IDs → share of trips ≠ share of people. No dollar value is estimated (revenue is per rider; the data cannot support it).
 
 **Portfolio goal:** A reviewer understands the project in 2 minutes (README), sees a credible insight in 5 (dashboard), and can verify the rigour in 20 (SQL, notebook, AI log).
 
 ## 2. Scope Guardrails (the anti-v1 rules)
-1. **Data:** Jan–Dec 2025 is the primary analysis year. Jan–Dec 2024 is used for exactly one purpose: a year-over-year stability check (do the L1 patterns and L2 segment size hold?). No other external data except published Divvy pricing (for Level 3 assumptions).
+1. **Data:** Jan–Dec 2025 is the primary analysis year. Jan–Dec 2024 is used for exactly one purpose: a year-over-year stability check (do the L1 patterns and L2 segment size hold?). No other external data.
 2. **One tool, one job.** No tool appears just to be on the list.
 3. **Size caps:** pipeline ≤ 1 notebook + ≤ 6 SQL files; dashboard ≤ 2 pages; final report ≤ 1,500 words.
 4. **No frameworks/config systems.** No schema-config JSON, no generic pipeline engine. Plain, readable code beats reusable code here.
@@ -30,7 +35,7 @@ Senior standard = ownership of problem framing, rigour, uncertainty, and decisio
 | PostgreSQL (Azure) | Load raw data, cleaning rules, all aggregations | Charts |
 | Python (Colab) | Download/combine files, validation checks, segmentation, Level 3 scenario model | Repeating SQL work |
 | Tableau Public | Stakeholder dashboard | Analysis |
-| Google Sheets | Assumptions table + sensitivity inputs for Level 3 | Raw data |
+| Excel (stored in Google Drive, not GitHub) | Reconciliation, spot-checks, Level 3 scoring table | Raw data |
 | Google Docs / README | Final report | — |
 | AI (Claude/Gemini) | Drafting code, reviewing logic, critiquing writing | Final judgement, unverified numbers |
 
@@ -38,8 +43,8 @@ Senior standard = ownership of problem framing, rigour, uncertainty, and decisio
 | Level | Question | Deliverable | Done when |
 |---|---|---|---|
 | **1 Describe** | How do casuals and members ride differently? | Clean dataset, 4–6 core metrics, dashboard page 1 | Row counts reconcile raw→clean; every exclusion counted and justified |
-| **2 Segment** | Which casuals already ride like members, and how many? | Rule-based segmentation of casual trips (e.g. weekday commute-hour, repeat routes) | Segment definitions written in plain English; size + share stated |
-| **3 Decide** | Is conversion the right goal, what's it worth, how do we test it? | Value scenarios (low/base/high), limitations, A/B or geo test design | Every assumption labelled & sourced; recommendation includes a success metric |
+| **2 Segment** | Which casual trips already look like member trips, and what share are they? | Rule-based segmentation of casual trips (e.g. weekday commute-hour, high-member stations/corridors) | Segment definitions in plain English; size stated as share of casual **trips** (never riders) |
+| **3 Recommend** | Which segments are the strongest conversion targets for Moreno, and how could she test them? | Segments scored on size × reachability (shown separately, not combined); A/B or geo test design; list of data Cyclistic needs to measure real conversion | Criterion fixed before analysis; every assumption labelled; recommendation to Moreno includes a success metric |
 
 **Known limitation to state up front:** no rider IDs → individual conversion cannot be observed. Level 2/3 estimate around this; they don't pretend otherwise.
 
@@ -75,7 +80,7 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 | Process | Draft cleaning SQL, suggest edge cases | Reconciliation, which rules apply |
 | Analyse | Draft queries, propose segment definitions, code review | Recomputing every number |
 | Share | Chart options, tighten wording | Which story to tell |
-| Act | Stress-test recommendation, draft test design | Final call & assumptions |
+| Act | Stress-test recommendation, draft test design | Recommendation & assumptions (final call: Moreno) |
 
 ### 7.2 Rules
 - Log every material use in `ai_log.md`: task → output → how verified → issue found → time saved.
@@ -91,6 +96,15 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-30 | Title → "From Usage Patterns to Conversion Targets"; branch to be renamed `v2` | Remove rank wording; describe the work |
+| 2026-11-30 | Role stated as ownership (me / Moreno / execs); junior/senior wording removed from Role | One stable role; no rank flipping |
+| 2026-11-30 | Level 3 renamed Decide → Recommend | Role recommends, does not decide |
+| 2026-11-30 | North Star reframed: Moreno owns the goal; my question = usage differences → strongest conversion targets | Old "Should Cyclistic invest…?" is an executive decision — overreach |
+| 2026-11-30 | Unit of analysis = trips, not riders; "repeat routes" → "high-member stations/corridors" | No rider IDs; trip share ≠ people share |
+| 2026-11-30 | Dollar value removed from The Answer; Divvy pricing no longer needed | Revenue is per rider; trip data cannot support a defensible $ figure |
+| 2026-11-30 | Level 3 criterion fixed upfront: size × reachability, scored separately | Prevents moving goalposts; both measurable from the data. [A] reachability by marketing channel — Moreno to confirm |
+| 2026-11-30 | Excel (in Drive) replaces Google Sheets in §3 | Syncs with approved Phase 0 baseline |
+| 2026-11-30 | All 24 files confirmed 13 columns (manual check) | [E] user check; column order/names still formally verified by R2 |
 | 2026-11-29 | Levels renamed Describe / Segment / Decide (was Junior / Mid / Senior) | Labels describe the work, not a rank; consistent with Role |
 | 2026-11-29 | Role: Data Analyst working at a senior standard (not a 'Senior' title) | Shows senior thinking without overclaiming seniority |
 | 2026-11-29 | v1 reused as reference only (charter, hypotheses H1–H5, stakeholder matrix, cleaning view); no v1 code or infrastructure ported | Keep v1's thinking, drop its complexity |
