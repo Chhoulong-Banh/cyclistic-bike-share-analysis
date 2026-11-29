@@ -1,6 +1,6 @@
 # Prompt Library
 
-Cleaned, reusable prompts used in this project, grouped by phase. Public by design: no credentials, hostnames, personal details or raw transcripts (see `docs/MASTER_PLAN.md` §7.3).
+Cleaned, reusable prompts used in this project, grouped by phase. Each prompt is generalised into a reusable template.
 
 Format per prompt:
 - **Phase / task**
