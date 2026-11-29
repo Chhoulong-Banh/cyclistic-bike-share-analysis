@@ -28,3 +28,5 @@ config.json
 .idea/
 .DS_Store
 Thumbs.db
+# --- Private AI material (see MASTER_PLAN 7.3) — never push ---
+private/

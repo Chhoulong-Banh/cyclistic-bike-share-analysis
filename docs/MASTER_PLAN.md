@@ -55,18 +55,47 @@ docs/                # MASTER_PLAN, project_charter, data_notes, final_report
 sql/                 # 01_load, 02_clean, 03_metrics, 04_segments (numbered, run in order)
 notebooks/           # analysis.ipynb (single notebook)
 dashboard/           # Tableau link + screenshots
-ai_log.md            # every material AI use
+ai_log.md            # every material AI use (summarised, public)
+prompts/             # reusable prompt templates by phase (public)
+private/             # transcripts, secrets, drafts — git-ignored, never pushed
 ```
 
-## 7. AI Usage Rules
+## 7. AI-Augmented Analyst Workflow
+The project demonstrates how an analyst **directs and verifies** AI at each phase. Evidence: prompt library, AI log, one before/after case.
+
+### 7.1 Per-phase use
+| Phase | Delegate to AI | Analyst owns |
+|---|---|---|
+| Ask | Challenge the question, list hidden assumptions | Final question & scope |
+| Prepare | Draft data notes, ROCCC review | Verifying source & licence facts |
+| Process | Draft cleaning SQL, suggest edge cases | Reconciliation, which rules apply |
+| Analyse | Draft queries, propose segment definitions, code review | Recomputing every number |
+| Share | Chart options, tighten wording | Which story to tell |
+| Act | Stress-test recommendation, draft test design | Final call & assumptions |
+
+### 7.2 Rules
 - Log every material use in `ai_log.md`: task → output → how verified → issue found → time saved.
 - Never accept an AI number without recomputing it from the data.
-- Target: ≥ 3 logged entries where AI was wrong and I caught it. (If none, I'm not checking hard enough.)
-- One closing section in the report: "Where AI helped, where it failed, what I'd do differently."
+- Target ≥ 3 logged cases where AI was wrong and I caught it.
+- Report closes with: "Where AI helped, where it failed, what I'd do differently."
+
+### 7.3 Public vs Private (hard line)
+**Default is private.** Something becomes public only by being deliberately rewritten into a public file.
+
+| PUBLIC — committed to repo | PRIVATE — `private/` folder, git-ignored, never pushed |
+|---|---|
+| `prompts/` — cleaned, reusable prompt templates by phase | Raw chat transcripts and exports |
+| `ai_log.md` — summarised entries (task, check, issue, outcome) | Credentials, connection strings, server/host names, IPs, Azure resource IDs |
+| Before/after code examples (sanitised) | Personal info (email, account names, location) and screenshots showing it |
+| Methods, verification steps, lessons learned | Anything from employers, courses' paid materials, or other people's private work |
+| Divvy-derived aggregates (public licence) | Unreviewed AI output and drafts |
+
+**Pre-push check:** before every push, scan staged files for secrets/hostnames (`git diff --cached | grep -iE "password|secret|key|token|postgres\.database\.azure|@"`). Any hit → move to `private/` or redact.
 
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-29 | AI shown as analyst workflow; default-private split | Demonstrate directing/verifying AI without exposing confidential material |
 | 2026-11-29 | 2025 primary, 2024 stability check only | Starter script stacks two periods to teach schema reconciliation, not to require a full YoY analysis; one stability check adds credibility without doubling scope |
 | 2026-11-29 | Restart on `v2-junior-to-senior-ai`; v1 archived | v1 over-engineered; framing unclear |
 
@@ -86,7 +115,8 @@ ai_log.md            # every material AI use
 1. Which Section 4 level / Section 5 phase does this serve? (none → don't commit it)
 2. Does it break a Section 2 guardrail?
 3. Did AI touch it? → `ai_log.md` entry added.
-4. Is the commit message specific (`process: add duplicate ride_id rule`, not `update`)?
+4. Is anything private (Section 7.3)? → not in this commit.
+5. Is the commit message specific (`process: add duplicate ride_id rule`, not `update`)?
 
 ## 11. Post-Completion (career outcome)
 Within 2 weeks of done: one LinkedIn post leading with The Answer; feedback from 3 working analysts; used in ≥ 5 applications.
