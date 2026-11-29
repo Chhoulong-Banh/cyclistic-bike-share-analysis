@@ -29,24 +29,53 @@ Show Lily Moreno how annual members and casual riders use Cyclistic bikes differ
 4. Level 3 recommendation: segments ranked by size × reachability, test design, data Cyclistic needs
 5. Final report (≤ 1,500 words) + README with The Answer
 
-## 5. Success criteria (for this project)
-- The Answer (plan §1) filled with verified numbers
-- Every number traces to SQL; raw → clean reconciles
-- Moreno can act on the recommendation: a target, where/when, and how to test it
-- 2024 stability check stated
+## 5. Success criteria
+**Project success (I measure):**
+| Metric | Target |
+|---|---|
+| Reconciliation | raw rows = clean rows + Σ exclusions, 0 unexplained |
+| Traceability | 100% of report/dashboard numbers trace to a SQL file |
+| Actionability | ≥ 1 segment with size (% casual trips), where (stations), when (day/hour), test + success metric |
+| Stability | Each L1 pattern marked held / shifted vs 2024 |
 
-**Business success metric (for Moreno's campaign, not measured here):** casual → member conversion rate in the test group vs control. [A] Cyclistic can measure this; trip data cannot.
+**Business success (Moreno's campaign, not measured here):** casual → member conversion rate, test group vs control. [A] Cyclistic can measure this; trip data cannot.
 
-## 6. Scope
+## 6. Hypotheses (written before data; each will be confirmed or rejected)
+Test: each must change what Moreno does — **where** or **when** to focus.
+| # | Expectation | If true → Moreno | Feeds |
+|---|---|---|---|
+| H1 When | A meaningful share of casual trips fall on weekdays 07:00–09:00 / 16:00–18:00 (supporting check: are they also short?) | Times offers to commute hours | L2 segment, reachability |
+| H2 Where | Some casual trips start/end at member-dense stations | Targets those stations | L2 segment, reachability |
+| H3 Filter + timing | Casual trips skew to weekends, summer and longer durations | Avoids low-intent leisure trips; picks launch season | L1; L3 timing |
+
+Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing → kept as check inside H1. v1 H5 (casual spend vs price) needs rider IDs → "data Cyclistic needs" (L3).
+
+## 7. Timeline (plan §5, ~10 hrs/week)
+| Week | Milestone |
+|---|---|
+| 1 | Ask done (this charter) |
+| 1–3 | Prepare + Process: R1–R10, clean table, reconciliation |
+| 4 | **Publish 1:** Level 1 |
+| 5 | **Publish 2:** Level 2 |
+| 6 | **Publish 3:** Level 3 + final report |
+
+## 8. Scope
 **In:** 2025 Divvy trips (primary), 2024 (stability check), 13 provided columns.
 **Out:** revenue or $ value; rider-level counts; why riders buy (Q2); digital media (Q3); external data (weather, demographics); running the campaign.
 
-## 7. Key limitations
-- No rider IDs → share of trips ≠ share of people. [E]
-- Reachability by marketing channel (station ads, app offers) assumed available. [A] Moreno to confirm
-- Station fields have nulls, mostly e-bikes; size unknown until R8. [U]
+## 9. Limitations & risks
+| Item | Type | Mitigation |
+|---|---|---|
+| No rider IDs → trip share ≠ people share | Limitation [E] | Report trips only; list data Cyclistic needs |
+| Marketing channels (station ads, app offers) assumed available | Assumption [A] | Raise with Moreno |
+| Station nulls, mostly e-bikes; size unknown | Limitation [U] | Measure in R8; report reachability on stations with data |
+| Azure cost for ~11M rows (O4) | Risk | Check credit before Process; fallback: local PostgreSQL |
+| Colab → Azure connection (O3) | Risk | Decide method before Process; fallback: load from local machine |
+| Over-planning delays data work | Risk | No new planning docs until R1–R10 run |
 
-## 8. Approval
+All assumptions also live in the decision & assumptions log (single home; this table only lists the ones that shape scope).
+
+## 10. Approval
 | Item | Status |
 |---|---|
 | Charter reviewed by me | ☐ |
