@@ -1,5 +1,10 @@
 # Cyclistic Bike-Share: From Usage Patterns to Conversion Targets | AI-Augmented Workflow
 
+**Where and when do casual riders already ride like members — so marketing knows where to focus first?**
+
+## The Answer
+_To be filled with verified numbers on completion (see plan, Section 1)._
+
 > **Plan:** [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) is the source of truth.
 > **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (stability check only).
 >
@@ -10,9 +15,6 @@
 - **I own:** the analysis, its rigour and limitations, and a recommendation to Moreno.
 - **Moreno owns:** the marketing strategy and which recommendation goes forward.
 - **Executive team owns:** final approval.
-
-## The Answer
-_To be filled with verified numbers on completion (see plan, Section 1)._
 
 ## The challenge
 Moreno's goal: convert casual riders into annual members. My question: how do members and casuals ride differently, and which differences are the strongest conversion targets? One dataset, three levels:

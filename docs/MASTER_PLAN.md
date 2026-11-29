@@ -14,6 +14,8 @@
 
 **Business question (assigned to me):** How do annual members and casual riders use Cyclistic bikes differently — and which differences point to the strongest conversion targets, so Moreno can choose where and when to focus her first conversion campaign and test whether it works?
 
+**Plain version (README, slides, posts):** Where and when do casual riders already ride like members — so marketing knows where to focus first?
+
 **The Answer (top-level definition of done):** the project is complete only when this sentence can be filled with real, verified numbers and sits at the top of the README:
 > *"~X% of 2025 casual trips match member-like patterns (weekday, commute hours, high-member stations/corridors); this is the recommended first marketing target, ranked by size × reachability. Patterns [held / shifted] in 2024. Proposed test: [design] measuring [metric]."*
 
@@ -96,6 +98,7 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-30 | Plain-language question added; README leads with question + Answer | Meet 2-minute / first-5-lines test for non-analyst readers |
 | 2026-11-30 | Title → "From Usage Patterns to Conversion Targets"; branch to be renamed `v2` | Remove rank wording; describe the work |
 | 2026-11-30 | Role stated as ownership (me / Moreno / execs); junior/senior wording removed from Role | One stable role; no rank flipping |
 | 2026-11-30 | Level 3 renamed Decide → Recommend | Role recommends, does not decide |
