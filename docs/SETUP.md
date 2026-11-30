@@ -169,7 +169,7 @@ SELECT count(*) FROM raw.trips;   -- expected after all 24 files: 11,413,562 (R1
 ```
 
 ## 8. Build the clean tables (Process)
-Applies cleaning rules C1–C8 (see `sql/03_clean.sql` header) in one transaction. Can take several minutes on a small server.
+Applies cleaning rules C1–C8 (see `sql/03_clean.sql` header) in one transaction. Took ~14 min (820 s) on Azure B1ms for 11.4M rows — avoid unnecessary re-runs.
 
 **🪟 Windows**
 ```
@@ -179,7 +179,21 @@ python scripts\03_clean.py
 ```
 python3 scripts/03_clean.py
 ```
-Expected: a table `raw.trips` → each rule → `KEPT`, then `Reconciliation ✅`.
+Expected output (actual run, 2026-11-30):
+```
+Step                                      rows      casual      member
+raw.trips                           11,413,562
+− C1 e-scooter                         144,337      85,215      59,122
+− C2 duplicate ride_id                     211         132          79
+− C3 length outside 1 min - 24 h       285,316     151,393     133,923
+− C8 operational station                   134          14         120
+  KEPT (clean.trips)                10,983,564   3,914,401   7,069,163
+
+Reconciliation ✅  raw 11,413,562 = removed + kept
+Coordinates present but not numeric (set to NULL): 0
+Stations to review: none
+```
+Your numbers should match exactly if you use the same 24 source files (see `docs/data_notes.md` §9).
 - Re-running is safe: the clean tables are rebuilt; `raw.trips` is never changed.
 - If the build fails, nothing changes (previous clean tables stay as they were).
 - Use `clean.trips` for analysis. Excluded rows stay in `clean.trips_all` with their reason.

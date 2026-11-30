@@ -68,7 +68,7 @@
 |---|---|---|---|
 | 1 | Ask | `docs/project_charter.md`: question, stakeholders, success metrics, out-of-scope | Every section earns its place; §1 readable alone; reviewed |
 | 1–2 | Prepare | Data downloaded, loaded to Postgres, `docs/data_notes.md` (source, licence, ROCCC, limitations) | Raw row count recorded per month |
-| 2–3 | Process | `sql/01_clean.sql`, cleaning log table | Reconciliation table: raw → each rule → clean |
+| 2–3 | Process | `sql/02_ref_station_map.sql`, `sql/03_clean.sql`, `scripts/03_clean.py` → `clean.trips`, `clean.rule_log` | Reconciliation table: raw → each rule → clean |
 | 3–4 | Analyse L1 + Share L1 | Metrics SQL, dashboard page 1, README v1 | **Publish milestone 1** |
 | 5 | Analyse L2 | Segmentation notebook section, dashboard page 2 | **Publish milestone 2** |
 | 6 | L3 + Act | Assumptions sheet, scenario model, test design, final report | **Publish milestone 3** |

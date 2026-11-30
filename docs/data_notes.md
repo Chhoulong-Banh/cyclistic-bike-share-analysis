@@ -92,3 +92,19 @@ Loaded with `scripts/02_load_raw.py` into `raw.trips` (all columns as text, one 
 | Rows changed or removed | None (raw kept as delivered) | [E] design + counts |
 
 Reconciliation baseline for Process: **11,413,562 rows**. Every cleaning rule must account for the difference between this number and the clean row count.
+
+## 9. Cleaning results (Process exit)
+Built by `scripts/03_clean.py` (`sql/03_clean.sql`, rules C1–C8) on 2026-11-30 in 820 s. Evidence: `clean.rule_log`.
+
+| Step | Rows | Casual | Member |
+|---|---:|---:|---:|
+| raw.trips | 11,413,562 | 4,151,155 | 7,262,407 |
+| − C1 e-scooter | 144,337 | 85,215 | 59,122 |
+| − C2 duplicate ride_id | 211 | 132 | 79 |
+| − C3 length outside 1 min – 24 h | 285,316 | 151,393 | 133,923 |
+| − C8 operational station | 134 | 14 | 120 |
+| **= clean.trips** | **10,983,564** | **3,914,401** | **7,069,163** |
+
+- Reconciliation exact: raw = removed + kept, in total and for each rider type. [E]
+- Coordinates present but not numeric: 0. Unreviewed operational-looking stations: none. [E]
+- **Cleaning removed casual trips more than member trips:** 5.7% of casual vs 2.7% of member trips (3.8% overall). Main drivers: scooters (59% casual) and the > 24 h limit. Casual shares in Analyse are therefore of *valid bike trips*, and this is stated with every casual metric. [E]
