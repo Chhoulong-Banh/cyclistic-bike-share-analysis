@@ -13,5 +13,6 @@
 | 7 | 2026-11-30 | Prepare | Draft R1–R10 raw-check script | DuckDB script + results file | Key findings re-checked with separate queries (R3 duplicates, R9 ID re-coding); summary arithmetic recomputed | Not yet re-run by me in VS Code | __ |
 | 8 | 2026-11-30 | Prepare | Draft raw loader (`sql/01_load.sql`, `scripts/02_load_raw.py`) | One-file-per-run COPY loader, all-or-nothing, load log | Tested on a throwaway local Postgres with synthetic data: re-run safe, bad header rejected, mid-file failure kept the earlier load intact | None in test; real-data run pending | __ |
 | 9 | 2026-11-30 | Prepare | Write OS-specific setup guide | Windows/macOS command blocks | User asked for OS split; reviewed commands | Found PowerShell `echo >>` can write an exclude file git cannot read (affected own v1/policy instruction) → switched to `Add-Content` + check step | __ |
+| 10 | 2026-11-30 | Prepare | Review loader for a from-scratch setup | Added `00_setup_db.py` + loader pre-flight check | Tested on empty DB: loader-before-setup, user without CREATE, setup twice, then load | **AI wrong:** loader assumed tables existed and setup relied on a manual SQL paste; no step for creating a database. Caught by user | __ |
 
-**AI-wrong-and-caught count:** 1 (row 6). Target ≥ 3 across project.
+**AI-wrong-and-caught count:** 2 (rows 6, 10). Target ≥ 3 across project.
