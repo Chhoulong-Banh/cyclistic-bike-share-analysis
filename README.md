@@ -8,7 +8,7 @@ _To be filled with verified numbers on completion (see plan, Section 1)._
 > **Plan:** [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) is the source of truth.
 > **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (stability check only).
 >
-> Status: 🚧 Restarted from scratch. The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
+> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Next: Process. The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
 
 ## Role
 **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).

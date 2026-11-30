@@ -69,3 +69,16 @@ Full output: `docs/raw_checks_results.md` · script: `scripts/01_raw_checks.py` 
 | R8 | Station / coord blanks | Electric bike: ~33% blank start station, ~34% blank end · scooter: ~47–49% · classic: 13,122 blank end station + 12,767 blank end coords | **Major limit for H2** — station analysis covers only trips with stations; state coverage |
 | R9 | Station name ↔ ID | 2024: 48 names with >1 ID · **2025: 1,511 of 1,893** — IDs re-coded in 2025 (e.g. numeric → `CHI…` format) | Use station **name** as key, not ID; check renames |
 | R10 | Month edges | File assignment changed mid-2024: Jan–May 2024 files hold trips by **start** month; from Jun 2024 by **end** month (trips starting previous month). Causes the R3 overlap | Assign month by `started_at` in Process |
+
+## 8. Raw load to PostgreSQL (Prepare exit)
+Loaded with `scripts/02_load_raw.py` into `raw.trips` (all columns as text, one transaction per file). Evidence: `raw.load_log`.
+
+| Check | Result | Tag |
+|---|---|---|
+| Files loaded | 24 of 24 | [E] `raw.load_log` |
+| Rows per file vs CSV | All 24 match | [E] loader output |
+| Rows per file vs R1 | All 24 match | [E] compared with `docs/raw_checks_results.md` |
+| Total rows in `raw.trips` | 11,413,562 = R1 total | [E] `SELECT count(*) FROM raw.trips` |
+| Rows changed or removed | None (raw kept as delivered) | [E] design + counts |
+
+Reconciliation baseline for Process: **11,413,562 rows**. Every cleaning rule must account for the difference between this number and the clean row count.

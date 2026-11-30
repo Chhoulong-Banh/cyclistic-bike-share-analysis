@@ -121,6 +121,10 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 | 2026-11-30 | No public copy of raw Divvy data; viewers are linked to the official source + exact file list | Licence bars distributing the data as a stand-alone dataset |
 | 2026-11-30 | Environment defined (§3.1): local for all working stages; Colab = viewer notebook only. O3 deferred to Share; default no Colab ↔ DB connection | Avoids firewall exposure with no current need; removes local/hybrid ambiguity |
 | 2026-11-30 | Connection settings use generic `DB_*` names in `private/.env` (template `.env.example`); same names in Colab Secrets | One naming scheme across environments; portable connection (SQL stays PostgreSQL) |
+| 2026-11-30 | All 24 files loaded fresh into schema `raw`; v1 table (2025 only) not reused | One load method for both years — the 2024 stability check needs both years loaded the same way |
+| 2026-11-30 | Raw load = local `COPY`, one file per run, all-or-nothing, logged in `raw.load_log` | Simple, re-runnable, reconcilable; v1 Colab row inserts were slow and needed an open firewall |
+| 2026-11-30 | v1 tables (`public`, `stg`) kept untouched alongside v2 | 32 GiB storage fits both; v1 stays available as before/after evidence and a 2025 cross-check |
+| 2026-11-30 | Prepare closed: 24/24 files, 11,413,562 rows = R1 | Exit criterion "raw row count recorded per month" met (`raw.load_log`, data_notes §8) |
 | 2026-11-29 | Levels renamed Describe / Segment / Decide (was Junior / Mid / Senior) | Labels describe the work, not a rank; consistent with Role |
 | 2026-11-29 | Role: Data Analyst working at a senior standard (not a 'Senior' title) | Shows senior thinking without overclaiming seniority |
 | 2026-11-29 | v1 reused as reference only (charter, hypotheses H1–H5, stakeholder matrix, cleaning view); no v1 code or infrastructure ported | Keep v1's thinking, drop its complexity |

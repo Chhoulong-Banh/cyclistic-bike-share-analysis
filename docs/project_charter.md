@@ -72,7 +72,7 @@ Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing �
 | Member-like behaviour = intent to convert (frequent casual commuters may still not buy: price, visitors, other schemes) | Assumption [A] | State in findings; confirm via Q2 research or the proposed test |
 | Marketing channels (station ads, app offers) assumed available | Assumption [A] | Raise with Moreno |
 | Station nulls, mostly e-bikes; size unknown | Limitation [U] | Measure in R8; report reachability on stations with data |
-| Azure cost for ~11M rows (O4) | Risk | Check credit before Process; fallback: local PostgreSQL |
+| Azure cost for ~11M rows (O4) | Risk | Storage checked: B1ms, 32 GiB (v1 ~4.9 GB + v2 raw) — fits. Cost check still open before Process; fallback: local PostgreSQL |
 | Colab → Azure connection (O3) | Risk | Deferred to Share; default none — viewer notebook uses exports + sample (plan §3.1) |
 | Over-planning delays data work | Risk | No new planning docs until R1–R10 run |
 
