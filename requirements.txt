@@ -1,0 +1,4 @@
+# Python packages for this project. Install: pip install -r requirements.txt
+duckdb>=1.1          # R1–R10 raw checks on CSV files (scripts/01_raw_checks.py)
+SQLAlchemy>=2.0      # database connection (scripts/db.py)
+psycopg[binary]>=3.1 # PostgreSQL driver used by SQLAlchemy and COPY loading

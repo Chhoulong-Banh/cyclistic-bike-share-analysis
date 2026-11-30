@@ -35,11 +35,24 @@
 | Tool | Job | Not used for |
 |---|---|---|
 | PostgreSQL (Azure) | Load raw data, cleaning rules, all aggregations | Charts |
-| Python (Colab) | Download/combine files, validation checks, segmentation, Level 3 scenario model | Repeating SQL work |
+| Python — local (VS Code + Claude Code) | Raw checks, loading to Postgres, segmentation, Level 3 scenario model | Repeating SQL work |
+| Python — Colab | Viewer notebook only (Share): reads exported results + sample | Live DB work, heavy processing |
 | Tableau Public | Stakeholder dashboard | Analysis |
 | Excel (stored in Google Drive, not GitHub) | Reconciliation, spot-checks, Level 3 scoring table | Raw data |
 | Google Docs / README | Final report | — |
 | AI (Claude/Gemini) | Drafting code, reviewing logic, critiquing writing | Final judgement, unverified numbers |
+
+### 3.1 Working environment — local vs hybrid
+| Term | Meaning in this project |
+|---|---|
+| **Local** | All working steps (Prepare → Analyse) run on my machine in VS Code, connected to Azure Postgres. Credentials in `private/.env`. |
+| **Hybrid** | Local for the work **plus** Colab for the public viewer notebook at Share. Not both tools at every stage. |
+| **Colab ↔ database** | Not connected by default. The viewer notebook uses exported results + a small sample; no live DB, no firewall opening. |
+
+| Stage | Environment |
+|---|---|
+| Prepare, Process, Analyse | Local |
+| Share | Local (exports) + Colab (viewer) |
 
 ## 4. The Three Levels
 | Level | Question | Deliverable | Done when |
@@ -63,7 +76,8 @@
 ## 6. Repo Structure
 ```
 README.md            # 2-minute summary: question, answer, 3 findings, links
-docs/                # MASTER_PLAN, project_charter, data_notes, final_report
+docs/                # MASTER_PLAN, project_charter, data_notes, raw_checks_results, final_report
+scripts/             # 01_raw_checks.py, db.py (connection via env vars)
 sql/                 # 01_load, 02_clean, 03_metrics, 04_segments (numbered, run in order)
 notebooks/           # analysis.ipynb (single notebook)
 dashboard/           # Tableau link + screenshots
@@ -110,6 +124,11 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 | 2026-11-30 | All 24 files confirmed 13 columns (manual check) | [E] user check; column order/names still formally verified by R2 |
 | 2026-11-30 | H1–H3 "confirmed if" thresholds fixed before data; H2 = top 50 stations by volume, member share ≥ 70%; thresholds compare casuals vs members where relevant | Prevents moving goalposts; "meaningful share" was untestable |
 | 2026-11-30 | Charter one-page limit dropped; exit = every section earns its place, §1 readable alone | Content completeness over length; README carries the 2-minute summary |
+| 2026-11-30 | R1–R10 run locally (VS Code + Python, 64 GB RAM); Colab role decided before Process (O3) | Avoids 2.4 GB upload per session; local RAM exceeds Colab free tier |
+| 2026-11-30 | Public Colab = generic template: connection via env / Colab Secrets, outputs cleared and re-run before publish; viewers get saved outputs + small sample | Real Azure setup stays private; tracebacks can leak host names |
+| 2026-11-30 | No public copy of raw Divvy data; viewers are linked to the official source + exact file list | Licence bars distributing the data as a stand-alone dataset |
+| 2026-11-30 | Environment defined (§3.1): local for all working stages; Colab = viewer notebook only. O3 deferred to Share; default no Colab ↔ DB connection | Avoids firewall exposure with no current need; removes local/hybrid ambiguity |
+| 2026-11-30 | Connection settings use generic `DB_*` names in `private/.env` (template `.env.example`); same names in Colab Secrets | One naming scheme across environments; portable connection (SQL stays PostgreSQL) |
 | 2026-11-29 | Levels renamed Describe / Segment / Decide (was Junior / Mid / Senior) | Labels describe the work, not a rank; consistent with Role |
 | 2026-11-29 | Role: Data Analyst working at a senior standard (not a 'Senior' title) | Shows senior thinking without overclaiming seniority |
 | 2026-11-29 | v1 reused as reference only (charter, hypotheses H1–H5, stakeholder matrix, cleaning view); no v1 code or infrastructure ported | Keep v1's thinking, drop its complexity |

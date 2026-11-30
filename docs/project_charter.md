@@ -73,7 +73,7 @@ Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing �
 | Marketing channels (station ads, app offers) assumed available | Assumption [A] | Raise with Moreno |
 | Station nulls, mostly e-bikes; size unknown | Limitation [U] | Measure in R8; report reachability on stations with data |
 | Azure cost for ~11M rows (O4) | Risk | Check credit before Process; fallback: local PostgreSQL |
-| Colab → Azure connection (O3) | Risk | Decide method before Process; fallback: load from local machine |
+| Colab → Azure connection (O3) | Risk | Deferred to Share; default none — viewer notebook uses exports + sample (plan §3.1) |
 | Over-planning delays data work | Risk | No new planning docs until R1–R10 run |
 
 All assumptions also live in the decision & assumptions log (single home; this table only lists the ones that shape scope).
@@ -91,7 +91,7 @@ All assumptions also live in the decision & assumptions log (single home; this t
 | L1 / L2 / L3 | Analysis levels: 1 Describe (usage differences), 2 Segment (member-like casual trips), 3 Recommend (ranked targets + test) |
 | Q1 / Q2 / Q3 | Case questions: Q1 how members and casuals ride differently (this project); Q2 why casuals would buy; Q3 digital media |
 | R1–R10 | Raw-data checks run before cleaning, changing nothing: row counts, columns, duplicate/null `ride_id`, timestamps, category values, durations, daylight saving, station/coordinate nulls (R8), station name↔ID, month edges |
-| O3 / O4 | Open items: Colab → Azure connection method; Azure cost check |
+| O3 / O4 | Open items: Colab → Azure connection (deferred to Share, default none); Azure storage/cost check |
 | The Answer | The one-sentence result in `MASTER_PLAN.md` §1, filled with verified numbers at the end |
 | Trip | One row of Divvy data. The unit of analysis — never a rider |
 | Member-like casual trip | A casual trip matching member patterns (commute hours, member-dense stations); exact rules set in L2 |

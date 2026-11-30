@@ -28,8 +28,12 @@ Moreno's goal: convert casual riders into annual members. My question: how do me
 ## AI-Augmented Analyst Workflow
 AI is used as a working tool at every phase — directed and verified by the analyst (see [plan §7](docs/MASTER_PLAN.md#7-ai-augmented-analyst-workflow)). Every material AI-assisted step is logged in [`ai_log.md`](ai_log.md): the task, the output, how it was checked, issues found, and time saved.
 
+## Environment
+Work runs **locally** (VS Code + Python) against **Azure PostgreSQL**. A **Colab** notebook is the public viewer at the Share stage; it uses exported results and a small sample, with no live database connection ([plan §3.1](docs/MASTER_PLAN.md#31-working-environment--local-vs-hybrid)). Raw data is not republished — download it from the [official Divvy source](https://divvy-tripdata.s3.amazonaws.com/index.html). Setup steps: [`docs/SETUP.md`](docs/SETUP.md).
+
 ## Structure (to be built)
-- `docs/` — charter, assumptions, decisions
+- `docs/` — charter, decisions, data notes, raw-check results
+- `scripts/` — raw checks and database connection
 - `sql/` — numbered PostgreSQL files, run in order
-- `notebooks/` — single analysis notebook
+- `notebooks/` — single analysis / viewer notebook
 - `dashboard/` — Tableau Public links and screenshots

@@ -1,0 +1,146 @@
+# Setup Guide
+
+How to set up this project on a new machine and run each step. Follow in order.
+Tested on **Windows** + VS Code. macOS commands are given where they differ but are **not yet tested**.
+Commands run in the VS Code terminal from the **repo root**.
+
+## Windows vs macOS — the only differences
+| Task | Windows (PowerShell) | macOS / Linux (Terminal) |
+|---|---|---|
+| Run Python | `python` | `python3` |
+| Activate virtual env | `.venv\Scripts\activate` | `source .venv/bin/activate` |
+| Copy a file | `copy a b` | `cp a b` |
+| Add `private/` to git exclude | `Add-Content .git\info\exclude "private/"` | `echo private/ >> .git/info/exclude` |
+| Path separator | `docs\raw_checks_results.md` | `docs/raw_checks_results.md` |
+| Example data folder | `"D:\Data\divvy"` | `"$HOME/Data/divvy"` |
+
+Everything else (git, pip, the scripts) is the same. Where a step differs, it shows **🪟 Windows** and **🍎 macOS / Linux** blocks — use only the one for your OS. Steps with one block are the same on both.
+
+## 0. Prerequisites
+| Need | Check |
+|---|---|
+| Python 3.10+ | `python --version` |
+| Git | `git --version` |
+| VS Code (+ PostgreSQL extension, optional) | — |
+| A PostgreSQL database you can reach (this project: Azure Database for PostgreSQL, Flexible Server) | — |
+
+## 1. Get the code
+```
+git clone <repo-url>
+cd cyclistic-bike-share-analysis
+```
+
+## 2. Create a virtual environment and install packages
+**🪟 Windows (PowerShell)**
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+**🍎 macOS / Linux**
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+`requirements.txt` lists each package and which script uses it. Your prompt shows `(.venv)` when the environment is active.
+
+## 3. Private folder and credentials
+**🪟 Windows (PowerShell)**
+```
+mkdir private
+Add-Content .git\info\exclude "private/"
+copy .env.example private\.env
+```
+> Don't use `echo ... >>` in PowerShell for the exclude file — it can write a format git cannot read.
+
+**🍎 macOS / Linux**
+```
+mkdir private
+echo private/ >> .git/info/exclude
+cp .env.example private/.env
+```
+**Both:** check it worked — this must print a rule:
+```
+git check-ignore -v private/.env
+```
+Open `private/.env` and fill in your values.
+- No quotes needed, except a password containing `#`, spaces or quotes → wrap it in double quotes.
+- `private/` is excluded from git; `.env` is git-ignored. Never commit either.
+
+## 4. Test the database connection
+**🪟 Windows**
+```
+python scripts\db.py
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/db.py
+```
+Expected: `Connected. PostgreSQL <version> ...`
+If it fails: it prints the error type only. Check `private/.env` values and that your current IP is allowed in the database firewall.
+
+## 5. Get the data
+Raw data is **not** included (licence). Download the monthly files from the [official Divvy source](https://divvy-tripdata.s3.amazonaws.com/index.html):
+`202401-divvy-tripdata.zip` … `202512-divvy-tripdata.zip` (24 files). Unzip all CSVs into one folder **outside the repo**.
+
+## 6. Run raw checks (Prepare, R1–R10)
+Read-only on the CSVs. Replace `<data_dir>` with your data folder and `<work_dir>` with any scratch folder outside the repo.
+
+**🪟 Windows**
+```
+python scripts\01_raw_checks.py load  "<data_dir>" "<work_dir>\raw.duckdb"
+python scripts\01_raw_checks.py check "<data_dir>" "<work_dir>\raw.duckdb" docs\raw_checks_results.md
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/01_raw_checks.py load  "<data_dir>" "<work_dir>/raw.duckdb"
+python3 scripts/01_raw_checks.py check "<data_dir>" "<work_dir>/raw.duckdb" docs/raw_checks_results.md
+```
+Compare your results with `docs/raw_checks_results.md` (total 11,413,562 rows).
+
+## 7. Load raw data to the database (Prepare)
+**7a. Create the raw tables (once).** In VS Code: database extension → your database → **New Query** → paste the contents of `sql/01_load.sql` → run. Safe to run again.
+
+**7b. Load one file per run.** Start with the smallest month to test:
+
+**🪟 Windows**
+```
+python scripts\02_load_raw.py "<data_dir>\202512-divvy-tripdata.csv"
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/02_load_raw.py "<data_dir>/202512-divvy-tripdata.csv"
+```
+Expected: `202512-divvy-tripdata.csv: 140,534 rows in CSV · 140,534 loaded · matches CSV ✅ · <n> s`
+
+- **All-or-nothing per file:** if it fails, nothing from that file is kept. Fix and re-run the same command.
+- **Re-running a file is safe:** its old rows are replaced, never duplicated.
+- Every attempt is logged in `raw.load_log`.
+
+**7c. Optional — all files in one go** (calls the same script once per file; stop and check if any line says FAILED):
+
+**🪟 Windows (PowerShell)**
+```
+Get-ChildItem "<data_dir>\*-divvy-tripdata.csv" | ForEach-Object { python scripts\02_load_raw.py $_.FullName }
+```
+**🍎 macOS / Linux**
+```
+for f in "<data_dir>"/*-divvy-tripdata.csv; do python3 scripts/02_load_raw.py "$f"; done
+```
+
+**7d. Check the load** (New Query):
+```sql
+SELECT src_file, csv_rows, rows_loaded, status, logged_at
+FROM raw.load_log ORDER BY logged_at DESC;
+SELECT count(*) FROM raw.trips;   -- expected after all 24 files: 11,413,562 (R1)
+```
+
+## Troubleshooting
+| Symptom | Fix |
+|---|---|
+| `ModuleNotFoundError` | Virtual environment not active → step 2 |
+| `python` not found (macOS) | Use `python3` |
+| PowerShell blocks `activate` ("running scripts is disabled") | Run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
+| `Missing settings: ...` | A `DB_*` value is blank in `private/.env` |
+| `Connection failed: OperationalError` | Wrong host/user/password, or IP not in firewall |
