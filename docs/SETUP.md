@@ -67,7 +67,9 @@ git check-ignore -v private/.env
 ```
 Open `private/.env` and fill in your values.
 - No quotes needed, except a password containing `#`, spaces or quotes → wrap it in double quotes.
+- `DB_TIMEZONE` (e.g. `Australia/Melbourne`) sets how **audit times** (`loaded_at`, `logged_at`) are shown. Trip times are Chicago local time and are never shifted.
 - `private/` is excluded from git; `.env` is git-ignored. Never commit either.
+- **When `.env.example` changes** (e.g. after `git pull`), copy any new settings into `private/.env`. Scripts print a `Note: ... missing settings` line if you forget.
 
 ## 4. Test the database connection
 **🪟 Windows**
@@ -78,7 +80,7 @@ python scripts\db.py
 ```
 python3 scripts/db.py
 ```
-Expected: `Connected. PostgreSQL <version> ...`
+Expected: `Connected. PostgreSQL <version> ... · display time zone: <your DB_TIMEZONE>`
 If it fails: it prints the error type only. Check `private/.env` values and that your current IP is allowed in the database firewall.
 
 ### 4b. If you have no database yet
@@ -101,10 +103,13 @@ Expected:
 ```
 Step 1 ok: connected to database '<name>'
 Step 2 ok: permission to create schemas
+Step 3 ok: ran sql/00_schemas.sql
 Step 3 ok: ran sql/01_load.sql
-Step 4 ok: raw.trips, raw.load_log ready
+Step 3 ok: ran sql/02_ref_station_map.sql
+Step 4 ok: raw.trips, raw.load_log, ref.station_map ready
 ```
-Safe to run again. It creates schema `raw` and its tables only if missing, and never touches other schemas. If a step fails it stops and says what to do.
+Safe to run again: schemas and tables are created only if missing; station decisions are inserted or updated (never duplicated); other schemas are never touched. If a step fails it stops and says what to do.
+> On a database where `raw.trips` is already loaded, the first re-run builds the duplicate-guard index — allow a few minutes.
 
 ## 5. Get the data
 Raw data is **not** included (licence). Download the monthly files from the [official Divvy source](https://divvy-tripdata.s3.amazonaws.com/index.html):
@@ -142,6 +147,7 @@ Expected: `202512-divvy-tripdata.csv: 140,534 rows in CSV · 140,534 loaded · m
 
 - **All-or-nothing per file:** if it fails, nothing from that file is kept. Fix and re-run the same command.
 - **Re-running a file is safe:** its old rows are replaced, never duplicated.
+- **Duplicates are blocked three ways:** only official names `YYYYMM-divvy-tripdata.csv` are accepted (a renamed copy is refused); a re-run replaces the file's rows; the database refuses the same trip from the same file twice (unique index), even from a manual `INSERT`.
 - Every attempt is logged in `raw.load_log`.
 
 **7c. Optional — all files in one go** (calls the same script once per file; stop and check if any line says FAILED):
@@ -162,6 +168,23 @@ FROM raw.load_log ORDER BY logged_at DESC;
 SELECT count(*) FROM raw.trips;   -- expected after all 24 files: 11,413,562 (R1)
 ```
 
+## 8. Build the clean tables (Process)
+Applies cleaning rules C1–C8 (see `sql/03_clean.sql` header) in one transaction. Can take several minutes on a small server.
+
+**🪟 Windows**
+```
+python scripts\03_clean.py
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/03_clean.py
+```
+Expected: a table `raw.trips` → each rule → `KEPT`, then `Reconciliation ✅`.
+- Re-running is safe: the clean tables are rebuilt; `raw.trips` is never changed.
+- If the build fails, nothing changes (previous clean tables stay as they were).
+- Use `clean.trips` for analysis. Excluded rows stay in `clean.trips_all` with their reason.
+- **Stations to REVIEW:** names that look operational but have no decision yet. Nothing is excluded automatically — add a row to `sql/02_ref_station_map.sql`, re-run step 4c, then this step.
+
 ## Troubleshooting
 | Symptom | Fix |
 |---|---|
@@ -173,3 +196,6 @@ SELECT count(*) FROM raw.trips;   -- expected after all 24 files: 11,413,562 (R1
 | `Not set up yet: raw.trips / raw.load_log missing` | Run step 4c |
 | `Step 2 FAILED: this user cannot create schemas` | Ask the admin for `GRANT CREATE ON DATABASE ...` (step 4b) |
 | `database "<name>" does not exist` | Step 4b, or fix `DB_NAME` |
+| `RECONCILIATION FAILED` | Do not use the clean tables; share the printed table for review |
+| `refused — name must be YYYYMM-divvy-tripdata.csv` | Use the original file name; don't load renamed copies |
+| `duplicate key value violates unique constraint` | That trip is already loaded from that file — use the loader, which replaces a file's rows |

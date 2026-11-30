@@ -52,11 +52,15 @@ The single list of what is in this repo. Every new file is added here in the sam
 | [`docs/CODING_STANDARDS.md`](docs/CODING_STANDARDS.md) | Header, comment and style rules for all code | All |
 | **Code — Python** (`scripts/`, run in number order) | | |
 | `scripts/db.py` | Shared database connection; reads `DB_*` settings. Imported by other scripts | All |
-| `scripts/00_setup_db.py` | Creates schema `raw` and its tables; safe to re-run | Prepare |
+| `scripts/00_setup_db.py` | Creates schemas `raw`/`ref`/`clean`, raw tables and station decisions; safe to re-run | Prepare |
 | `scripts/01_raw_checks.py` | R1–R10 checks on the CSV files (read-only) → `docs/raw_checks_results.md` | Prepare |
 | `scripts/02_load_raw.py` | Loads one CSV into `raw.trips`, all-or-nothing, logged | Prepare |
+| `scripts/03_clean.py` | Runs `sql/03_clean.sql` in one transaction, checks raw = removed + kept, lists stations to review | Process |
 | **Code — SQL** (`sql/`, run in number order) | | |
-| `sql/01_load.sql` | Raw tables `raw.trips`, `raw.load_log` (run by `00_setup_db.py`) | Prepare |
+| `sql/00_schemas.sql` | Schemas: `raw` (as received), `ref` (decisions), `clean` (results) | Prepare |
+| `sql/01_load.sql` | Raw tables `raw.trips`, `raw.load_log` + duplicate guard (run by `00_setup_db.py`) | Prepare |
+| `sql/02_ref_station_map.sql` | Station decisions as data: exclude depots (C8), keep temporary docks, with reasons | Process |
+| `sql/03_clean.sql` | Cleaning rules C1–C8 → `clean.trips_all`, `clean.trips` (view), `clean.rule_log` | Process |
 | **AI evidence** | | |
 | [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
 | [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, …) | All |
@@ -69,4 +73,4 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `private/` | Personal notes, credentials (`.env`) — excluded from git | — |
 | Raw CSV files | Download from the official source (licence) — see `docs/SETUP.md` step 5 | — |
 
-**Planned, not created yet:** `sql/02_clean.sql`… (Process), `notebooks/` (analysis + viewer), `dashboard/` (Tableau links), `docs/final_report.md` (Act).
+**Planned, not created yet:** `sql/03_metrics.sql`… (Analyse), `notebooks/` (analysis + viewer), `dashboard/` (Tableau links), `docs/final_report.md` (Act).

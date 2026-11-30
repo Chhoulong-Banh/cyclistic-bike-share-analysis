@@ -45,7 +45,7 @@ Test: each must change what Moreno does — **where** or **when** to focus.
 | # | Expectation | Confirmed if — [A] proposed, Moreno to confirm | If true → Moreno | Feeds |
 |---|---|---|---|---|
 | H1 When | Casual trips concentrate in weekday 07:00–09:00 / 16:00–18:00 (check: also short?) | ≥ 20% of casual trips | Times offers to commute hours | L2 segment, reachability |
-| H2 Where | Casual trips start/end at member-dense stations — top 50 stations by trip volume, filtered to member share ≥ 70% | ≥ 15% of casual trips | Targets those stations | L2 segment, reachability |
+| H2 Where | Casual trips start/end at member-dense stations — of the 50 busiest stations in 2025 (all clean trips, counted at either end), those with member share ≥ 70% | ≥ 15% of 2025 casual trips start or end at one of them | Targets those stations | L2 segment, reachability |
 | H3 Filter + timing | Casual trips skew to weekends, summer (Jun–Aug) and longer durations | Weekend ≥ 33% and ≥ 10 pts above members; Jun–Aug ≥ 30% and ≥ 10 pts above members; casual median ≥ 5 min longer than member | Avoids low-intent leisure trips; picks launch season | L1; L3 timing |
 
 *Thresholds are proposed decision rules, set before the data was seen to prevent moving goalposts. Any change after data review goes in the Decision Log.*

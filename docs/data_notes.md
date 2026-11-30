@@ -45,7 +45,17 @@
 | Weekend | Saturday + Sunday |
 | Seasons | Summer Jun–Aug · Autumn Sep–Nov · Winter Dec–Feb · Spring Mar–May |
 | Commute windows | Weekdays 07:00–09:00 and 16:00–18:00 |
-| Timezone | Timestamps treated as Chicago local time | [A] → R7 |
+| Trip time zone | `started_at`, `ended_at` and all fields derived from them (hour, day, month, season) are **Chicago local time**, stored without a zone and never converted. Commute windows etc. are Chicago time. | [A] → R7 |
+| Audit time zone | `loaded_at`, `logged_at`, `built_at` are absolute moments (timestamptz), shown in the analyst's zone via `DB_TIMEZONE` (Australia/Melbourne) | Rule |
+
+## 5b. Station decisions (reference data)
+Stored as rows in `ref.station_map` (seed: `sql/02_ref_station_map.sql`), each with reason, evidence and date. The cleaning SQL contains no station names.
+
+| Decision | Stations | Evidence |
+|---|---|---|
+| Exclude (C8) — operational, not customer rides | Hastings St Depot LWS, Hubbard St Depot, Base - 2132 W Hubbard, w. Chicago Warehouse, West - Chi - Cassette Repair | keyword search, start + end stations |
+| Keep, not merged — temporary docks | Franklin St & Adams St (Temp), Wood St & Taylor St (Temp): no permanent name in data · Kildare Ave … TEMPORARY: 448 m from permanent dock (> 200 m rule) | distance query |
+| Keep — false positive of keyword search | Public Rack - Mobile Ave & Archer Ave ("Mobile" is the street) | name review |
 
 ## 6. Limitations
 - No rider ID: results are shares of **trips**, never riders; conversion cannot be observed.
