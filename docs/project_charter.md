@@ -36,19 +36,21 @@ Show Lily Moreno how annual members and casual riders use Cyclistic bikes differ
 | Reconciliation | raw rows = clean rows + Σ exclusions, 0 unexplained |
 | Traceability | 100% of report/dashboard numbers trace to a SQL file |
 | Actionability | ≥ 1 segment with size (% casual trips), where (stations), when (day/hour), test + success metric |
-| Stability | Each L1 pattern marked held / shifted vs 2024 |
+| Stability | One table: H1–H3 metrics for 2024 beside 2025, each marked held / shifted, with one line of interpretation |
 
 **Business success (Moreno's campaign, not measured here):** casual → member conversion rate, test group vs control. [A] Cyclistic can measure this; trip data cannot.
 
 ## 6. Hypotheses (written before data; each will be confirmed or rejected)
 Test: each must change what Moreno does — **where** or **when** to focus.
-| # | Expectation | Confirmed if — [A] proposed, Moreno to confirm | If true → Moreno | Feeds |
+| # | Expectation | Confirmed if — [A] proposed by analyst | If true → Moreno | Feeds |
 |---|---|---|---|---|
 | H1 When | Casual trips concentrate in weekday 07:00–09:00 / 16:00–18:00 (check: also short?) | ≥ 20% of casual trips | Times offers to commute hours | L2 segment, reachability |
 | H2 Where | Casual trips start/end at member-dense stations — of the 50 busiest stations in 2025 (all clean trips, counted at either end), those with member share ≥ 70% | ≥ 15% of 2025 casual trips start or end at one of them | Targets those stations | L2 segment, reachability |
 | H3 Filter + timing | Casual trips skew to weekends, summer (Jun–Aug) and longer durations | Weekend ≥ 33% and ≥ 10 pts above members; Jun–Aug ≥ 30% and ≥ 10 pts above members; casual median ≥ 5 min longer than member | Avoids low-intent leisure trips; picks launch season | L1; L3 timing |
 
 *Thresholds are proposed decision rules, set before the data was seen to prevent moving goalposts. Any change after data review goes in the Decision Log.*
+*Tested on **2025** trips. 2024 is used only for the stability table (§5), not to confirm or reject a hypothesis.*
+*Moreno is a case-study stakeholder: in a real engagement these thresholds would be confirmed with the marketing director before analysis.*
 
 Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing → kept as check inside H1. v1 H5 (casual spend vs price) needs rider IDs → "data Cyclistic needs" (L3).
 
@@ -62,7 +64,7 @@ Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing �
 | 6 | **Publish 3:** Level 3 + final report |
 
 ## 8. Scope
-**In:** 2025 Divvy trips (primary), 2024 (stability check), 13 provided columns.
+**In:** 2025 Divvy trips (primary — all hypothesis tests), 2024 (stability check only: one table of H1–H3 metrics), 13 provided columns.
 **Out:** e-scooter trips (case is bike share; excluded and counted in Process); revenue or $ value; rider-level counts; why riders buy (Q2); digital media (Q3); external data (weather, demographics); running the campaign.
 
 ## 9. Limitations & risks
@@ -70,8 +72,9 @@ Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing �
 |---|---|---|
 | No rider IDs → trip share ≠ people share | Limitation [E] | Report trips only; list data Cyclistic needs |
 | Member-like behaviour = intent to convert (frequent casual commuters may still not buy: price, visitors, other schemes) | Assumption [A] | State in findings; confirm via Q2 research or the proposed test |
-| Marketing channels (station ads, app offers) assumed available | Assumption [A] | Raise with Moreno |
-| Station nulls, mostly e-bikes; size unknown | Limitation [U] | Measure in R8; report reachability on stations with data |
+| Marketing channels (station ads, app offers) assumed available | Assumption [A] | Stated as assumption; would be confirmed with the director in a real engagement |
+| Station nulls, mostly e-bikes (~33% of e-bike trips) | Limitation [E] (R8) | H2 and reachability measured on trips with stations; coverage stated |
+| 2024 vs 2025 not like-for-like: e-bike share, pricing and stations may have changed | Limitation [A] | Stability table reports held / shifted only; differences not over-interpreted |
 | Azure cost for ~11M rows (O4) | Risk | Closed: B1ms, 32 GiB fits; currently $0 under the 12-month free offer. Watch the offer end date; fallback: local PostgreSQL |
 | Colab → Azure connection (O3) | Risk | Deferred to Share; default none — viewer notebook uses exports + sample (plan §3.1) |
 | Over-planning delays data work | Risk | No new planning docs until R1–R10 run |
@@ -82,7 +85,7 @@ All assumptions also live in the decision & assumptions log (single home; this t
 | Item | Status |
 |---|---|
 | Charter reviewed by me | ☑ 2026-11-30 |
-| [A] items to raise with Moreno | Conversion measurable by Cyclistic; marketing channels exist; H1–H3 thresholds (§6) |
+| [A] items — proposed by analyst; in a real engagement, confirmed with the marketing director before analysis | Conversion measurable by Cyclistic; marketing channels exist; H1–H3 thresholds (§6) |
 
 ## 11. Glossary (terms used above)
 | Term | Meaning |
