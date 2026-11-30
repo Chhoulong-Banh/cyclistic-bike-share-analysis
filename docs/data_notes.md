@@ -108,3 +108,30 @@ Built by `scripts/03_clean.py` (`sql/03_clean.sql`, rules C1–C8) on 2026-11-30
 - Reconciliation exact: raw = removed + kept, in total and for each rider type. [E]
 - Coordinates present but not numeric: 0. Unreviewed operational-looking stations: none. [E]
 - **Cleaning removed casual trips more than member trips:** 5.7% of casual vs 2.7% of member trips (3.8% overall). Main drivers: scooters (59% casual) and the > 24 h limit. Casual shares in Analyse are therefore of *valid bike trips*, and this is stated with every casual metric. [E]
+
+## 10. Post-clean validation (Process sign-off)
+Counts reconciling (§9) proves nothing was lost; these checks prove the clean rows are right. Run 2026-12-01 on `clean.trips`.
+
+**Rule checks — all must be 0** [E]
+| Check | Result |
+|---|---:|
+| ride_length outside 1 min – 24 h | 0 |
+| e-scooters | 0 |
+| null ride_id / started_at / member_casual | 0 |
+| day_of_week outside 1–7 | 0 |
+| duplicate ride_id | 0 |
+| years present | 2024, 2025 only |
+
+**Trace-back — 5 random clean rows vs their raw row** [E]
+Joined on `ride_id` + `src_file`. In all 5: clean start time = raw start time, and `day_of_week` matches the weekday (1 = Sunday). Weekdays also checked by hand against a calendar (e.g. 2024-08-25 = Sunday → 1; 2025-11-06 = Thursday → 5).
+
+**Independent cross-checks** [E]
+| Number | From raw checks | From a different step | Match |
+|---|---|---|---|
+| Rows per file (24 files) | R1 (DuckDB) | Loader's own CSV row count | ✅ all 24 |
+| Duplicate trips across files | R3: 211 | C2 removed: 211 | ✅ |
+| E-scooter trips | R5: 144,337 | C1 removed: 144,337 | ✅ |
+
+**Known definitions, recorded not changed**
+- Weekdays include US public holidays (e.g. 4 July). Small effect; stated with H1.
+- Trip times assumed Chicago local time [A] — standard for this source and consistent with R7 (no trips in the non-existent spring hour).
