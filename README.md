@@ -59,7 +59,8 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `sql/01_load.sql` | Raw tables `raw.trips`, `raw.load_log` (run by `00_setup_db.py`) | Prepare |
 | **AI evidence** | | |
 | [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
-| [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, …) | All |
+| [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, …) | All |
+| [`docs/before_after_v1_v2.md`](docs/before_after_v1_v2.md) | v1 vs v2 comparison: method, proof, where AI helped / was wrong | Prepare → |
 | **Config** | | |
 | `requirements.txt` | Python packages and which script uses each | All |
 | `.env.example` | Template for database settings → copy to `private/.env` | All |
