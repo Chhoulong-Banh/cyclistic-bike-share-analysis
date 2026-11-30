@@ -4,6 +4,7 @@
 
 ## 1. Challenge the business question
 **Phase / task:** Ask — test whether the question fits my role and the data.
+**Used for:** [charter §1 Business task](../docs/project_charter.md#1-business-task) · [Decision Log](../docs/MASTER_PLAN.md#8-decision-log) (North Star, trips not riders) · [ai_log](../ai_log.md) rows 1–2
 
 **Prompt template**
 ```
@@ -19,6 +20,7 @@ Label every claim [E] evidence / [A] assumption / [U] unknown.
 
 ## 2. Surface hidden assumptions
 **Phase / task:** Ask — list what must be true for the recommendation to work.
+**Used for:** [charter §9 Limitations & risks](../docs/project_charter.md#9-limitations--risks) (behaviour ≠ intent, no $ value) · [ai_log](../ai_log.md) row 4
 
 **Prompt template**
 ```
@@ -32,6 +34,7 @@ Rank by impact. Max 8.
 
 ## 3. Stress-test hypotheses
 **Phase / task:** Ask — keep only hypotheses that change a decision.
+**Used for:** [charter §6 Hypotheses](../docs/project_charter.md#6-hypotheses-written-before-data-each-will-be-confirmed-or-rejected) (H4 dropped, H5 moved, thresholds) · [ai_log](../ai_log.md) rows 3, 5
 
 **Prompt template**
 ```

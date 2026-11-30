@@ -6,6 +6,7 @@ Format per prompt:
 - **Phase / task**
 - **Prompt template** (with `<placeholders>`)
 - **Why it works / what to check in the output**
+- **Used for** — links to the files this prompt produced and the `ai_log.md` row where the output was checked (prompt → output → check)
 
 | Phase | File |
 |---|---|
