@@ -11,6 +11,10 @@ Requires:     pip install -r requirements.txt; private/.env (see .env.example)
 
 Why generic DB_* names: the same names work in .env and in Colab Secrets, and for
 other databases (set DB_DIALECT). Note: the project's SQL is written for PostgreSQL.
+
+DB_TIMEZONE (optional, e.g. Australia/Melbourne): every connection shows AUDIT times
+(loaded_at, logged_at, built_at) in this zone. Trip times are stored without a zone
+(Chicago local) and are never shifted by this setting.
 """
 import os
 from pathlib import Path
@@ -26,6 +30,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # Where settings files are looked for, in order. The first value found for a name wins.
 ENV_FILES = [REPO_ROOT / "private" / ".env", REPO_ROOT / ".env"]
+
+# Public template listing every setting name (no values). Used to warn about missing settings.
+ENV_TEMPLATE = REPO_ROOT / ".env.example"
 
 
 # ---------------------------------------------------------------------------
@@ -47,6 +54,33 @@ def parse_env_value(raw_value: str) -> str:
         return value[1:-1]
     # Unquoted value: drop a trailing ' # comment' if there is one.
     return value.split(" #", 1)[0].strip()
+
+
+def setting_names(path: Path) -> set:
+    """Return the setting NAMES in a .env-style file (values are never read)."""
+    names = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            names.add(line.split("=", 1)[0].strip())
+    return names
+
+
+def warn_missing_settings() -> None:
+    """Warn if the template has settings that the local settings file does not.
+
+    Why: private/.env is never edited by scripts (it holds the password), so a new
+    setting added to .env.example after a `git pull` would otherwise be missed silently.
+    Warning only — required settings are enforced separately in get_engine().
+    """
+    local = next((p for p in ENV_FILES if p.exists()), None)
+    if local is None or not ENV_TEMPLATE.exists():
+        return
+    missing = sorted(setting_names(ENV_TEMPLATE) - setting_names(local))
+    if missing:
+        print(f"Note: {local.relative_to(REPO_ROOT).as_posix()} is missing settings listed in "
+              f".env.example: {', '.join(missing)}\n"
+              "      Copy them from .env.example (see docs/SETUP.md step 3).")
 
 
 def load_env() -> None:
@@ -85,6 +119,7 @@ def get_engine():
     from sqlalchemy.engine import URL
 
     load_env()
+    warn_missing_settings()
 
     # Stop early with a clear message instead of a confusing driver error.
     missing = [name for name in REQUIRED_SETTINGS if not os.environ.get(name)]
@@ -106,7 +141,21 @@ def get_engine():
         query=query,
     )
     # pool_pre_ping: test a connection before using it, so a dropped connection is replaced.
-    return create_engine(url, pool_pre_ping=True)
+    engine = create_engine(url, pool_pre_ping=True)
+
+    # Display time zone for audit timestamps, applied to every new connection.
+    timezone = os.environ.get("DB_TIMEZONE")
+    if timezone:
+        from sqlalchemy import event
+
+        @event.listens_for(engine, "connect")
+        def set_timezone(dbapi_con, _record):
+            # Runs once per new connection. An invalid zone name fails here, early and clearly.
+            with dbapi_con.cursor() as cur:
+                cur.execute("SELECT set_config('TimeZone', %s, false)", (timezone,))
+            dbapi_con.commit()
+
+    return engine
 
 
 # ---------------------------------------------------------------------------
@@ -119,7 +168,8 @@ if __name__ == "__main__":
         with get_engine().connect() as con:
             # version() returns e.g. "PostgreSQL 18.6 on x86_64-pc-linux-gnu, compiled by ..."
             version = con.execute(text("SELECT version()")).scalar().split(",")[0]
-            print(f"Connected. {version}")
+            zone = con.execute(text("SHOW TimeZone")).scalar()
+            print(f"Connected. {version} · display time zone: {zone}")
     except Exception as exc:
         # Print the error TYPE only: full error messages can contain the host name.
         print(f"Connection failed: {type(exc).__name__}. "
