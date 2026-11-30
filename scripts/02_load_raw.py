@@ -15,6 +15,7 @@ Rules
 - Every attempt is logged in raw.load_log as ok / mismatch / failed.
 """
 import csv
+import re
 import sys
 import time
 from pathlib import Path
@@ -32,6 +33,10 @@ EXPECTED_HEADER = [
     "start_station_name", "start_station_id", "end_station_name", "end_station_id",
     "start_lat", "start_lng", "end_lat", "end_lng", "member_casual",
 ]
+# Only official monthly file names are accepted. This stops a renamed copy
+# (e.g. "202512-divvy-tripdata (1).csv") from being loaded as a second, separate file.
+FILE_NAME_PATTERN = re.compile(r"^\d{6}-divvy-tripdata\.csv$")
+
 # Target columns for COPY: the 13 source columns + the lineage column.
 TARGET_COLUMNS = ", ".join(EXPECTED_HEADER + ["src_file"])
 
@@ -72,6 +77,13 @@ def load_file(csv_path: str) -> None:
     """
     path = Path(csv_path)
     src_file = path.name
+
+    # --- Duplicate guard 1: only official file names --------------------------
+    # (Guard 2 is in the loader logic: a re-run replaces the file's rows.
+    #  Guard 3 is in the database: UNIQUE (src_file, ride_id) refuses any repeat.)
+    if not FILE_NAME_PATTERN.match(src_file):
+        sys.exit(f"{src_file}: refused — name must be YYYYMM-divvy-tripdata.csv "
+                 "(a renamed copy would load the same trips twice).")
     start = time.time()
     csv_rows = None  # stays None if we fail before reading any rows
 
