@@ -74,16 +74,8 @@
 | 6 | L3 + Act | Assumptions sheet, scenario model, test design, final report | **Publish milestone 3** |
 
 ## 6. Repo Structure
-```
-README.md            # 2-minute summary: question, answer, 3 findings, links
-docs/                # MASTER_PLAN, project_charter, data_notes, raw_checks_results, final_report
-scripts/             # 01_raw_checks.py, db.py (connection via env vars)
-sql/                 # 01_load, 02_clean, 03_metrics, 04_segments (numbered, run in order)
-notebooks/           # analysis.ipynb (single notebook)
-dashboard/           # Tableau link + screenshots
-ai_log.md            # every material AI use (summarised)
-prompts/             # reusable prompt templates by phase
-```
+The single source of truth is the **[Repository map in the README](../README.md#repository-map)** — one line per file, with read and run order. It is not repeated here, so it cannot go out of date.
+Rule: any new file or folder is added to that map in the same change.
 
 ## 7. AI-Augmented Analyst Workflow
 The project demonstrates how an analyst **directs and verifies** AI at each phase. Evidence: prompt library, AI log, one before/after case.

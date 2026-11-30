@@ -31,9 +31,41 @@ AI is used as a working tool at every phase — directed and verified by the ana
 ## Environment
 Work runs **locally** (VS Code + Python) against **Azure PostgreSQL**. A **Colab** notebook is the public viewer at the Share stage; it uses exported results and a small sample, with no live database connection ([plan §3.1](docs/MASTER_PLAN.md#31-working-environment--local-vs-hybrid)). Raw data is not republished — download it from the [official Divvy source](https://divvy-tripdata.s3.amazonaws.com/index.html). Setup steps: [`docs/SETUP.md`](docs/SETUP.md).
 
-## Structure (to be built)
-- `docs/` — charter, decisions, data notes, raw-check results
-- `scripts/` — raw checks and database connection
-- `sql/` — numbered PostgreSQL files, run in order
-- `notebooks/` — single analysis / viewer notebook
-- `dashboard/` — Tableau Public links and screenshots
+## Repository map
+The single list of what is in this repo. Every new file is added here in the same change.
+
+**Read in this order:** README → `docs/project_charter.md` → `docs/data_notes.md` → (later) final report.
+**Run in this order:** follow [`docs/SETUP.md`](docs/SETUP.md) — scripts are numbered `00` → `01` → `02`.
+
+| Path | What it is | Phase |
+|---|---|---|
+| **Start here** | | |
+| `README.md` | Question, answer, environment, this map | All |
+| **Plan** | | |
+| [`docs/project_charter.md`](docs/project_charter.md) | Business task, stakeholders, hypotheses + thresholds, scope, approval | Ask |
+| [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) | How the project runs: tools, levels, milestones, AI workflow, **Decision Log** | All |
+| **Data** | | |
+| [`docs/data_notes.md`](docs/data_notes.md) | Source, licence, ROCCC, definitions, limitations, R1–R10 summary | Prepare |
+| [`docs/raw_checks_results.md`](docs/raw_checks_results.md) | Full R1–R10 output (counts only) — evidence behind `data_notes.md` | Prepare |
+| **How-to guides** | | |
+| [`docs/SETUP.md`](docs/SETUP.md) | Step-by-step setup and run guide (Windows / macOS) | All |
+| [`docs/CODING_STANDARDS.md`](docs/CODING_STANDARDS.md) | Header, comment and style rules for all code | All |
+| **Code — Python** (`scripts/`, run in number order) | | |
+| `scripts/db.py` | Shared database connection; reads `DB_*` settings. Imported by other scripts | All |
+| `scripts/00_setup_db.py` | Creates schema `raw` and its tables; safe to re-run | Prepare |
+| `scripts/01_raw_checks.py` | R1–R10 checks on the CSV files (read-only) → `docs/raw_checks_results.md` | Prepare |
+| `scripts/02_load_raw.py` | Loads one CSV into `raw.trips`, all-or-nothing, logged | Prepare |
+| **Code — SQL** (`sql/`, run in number order) | | |
+| `sql/01_load.sql` | Raw tables `raw.trips`, `raw.load_log` (run by `00_setup_db.py`) | Prepare |
+| **AI evidence** | | |
+| [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
+| [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, …) | All |
+| **Config** | | |
+| `requirements.txt` | Python packages and which script uses each | All |
+| `.env.example` | Template for database settings → copy to `private/.env` | All |
+| `.gitignore`, `LICENSE` | Files git ignores; project licence | — |
+| **Not in the repo (local only)** | | |
+| `private/` | Personal notes, credentials (`.env`) — excluded from git | — |
+| Raw CSV files | Download from the official source (licence) — see `docs/SETUP.md` step 5 | — |
+
+**Planned, not created yet:** `sql/02_clean.sql`… (Process), `notebooks/` (analysis + viewer), `dashboard/` (Tableau links), `docs/final_report.md` (Act).
