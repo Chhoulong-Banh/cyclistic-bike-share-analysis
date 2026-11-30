@@ -1,19 +1,19 @@
 # Data Notes — Cyclistic (Divvy) Trip Data
 
-> DRAFT — Prepare phase. Tags: [E] evidence · [A] assumption · [U] unknown.
+> Prepare phase — signed off 2026-11-30. Tags: [E] evidence · [A] assumption · [U] unknown.
 
 ## 1. Source
 | Item | Value | Tag |
 |---|---|---|
-| Publisher | "Bikeshare" (Divvy operator, Chicago) — confirm legal name on licence page | [U] verify |
+| Publisher | Lyft Bikes and Scooters, LLC ("Bikeshare"), operator of Chicago's Divvy service | [E] licence page |
 | Data owner | City of Chicago | [E] licence page |
-| Download page | https://divvy-tripdata.s3.amazonaws.com/index.html | [U] verify link opens |
+| Download page | https://divvy-tripdata.s3.amazonaws.com/index.html | [E] verified by analyst 2026-11-30 |
 | Case framing | Cyclistic = fictional company; Divvy data used as proxy (Google Data Analytics capstone) | [E] case brief |
 | Download dates (local file dates) | 2024 files: monthly, Feb 2024 – Jan 2025 · 2025 files: all 2026-06-23 | [E] file metadata |
-| Same version as current download page? | Not checked — Divvy may revise files | [U] |
+| Same version as current download page? | Yes — checked by analyst against the download page, 2026-11-30 | [E] analyst check |
 
 ## 2. Licence
-- Licence: [Divvy Data License Agreement](https://divvybikes.com/data-license-agreement). Allows copying, modifying and distributing the data within your own product, service or analysis. [E]
+- Licence: [Divvy Data License Agreement](https://www.divvybikes.com/data-license-agreement) (verified 2026-11-30). Allows copying, modifying and distributing the data within your own product, service or analysis. [E]
 - Prohibited: hosting or distributing the data **as a stand-alone dataset**. [E]
 - Licence can be revoked at any time. [E]
 - **This project:** raw files are **not** republished. Viewers are linked to the download page above. The repo holds only a small sample and aggregates used within this study. (Decision Log, 2026-11-30)
@@ -31,7 +31,7 @@
 ## 4. ROCCC
 | Criterion | Assessment | Tag |
 |---|---|---|
-| Reliable | First-party operational data from the operator; quality issues → R3–R10 | [A] until R-checks |
+| Reliable | First-party operational data; R1–R10 found no structural faults (columns, parsing, categories all clean); known issues are measured and listed in §7 | [E] R1–R10 |
 | Original | Primary source (operator) | [E] |
 | Comprehensive | All trips, but no rider ID, demographics, pricing paid or trip purpose | [E] |
 | Current | Covers to Dec 2025; analysis Nov 2026 | [E] |
@@ -63,8 +63,8 @@ Full output: `docs/raw_checks_results.md` · script: `scripts/01_raw_checks.py` 
 | R2 | 13 columns, same order | All 24 files match | None |
 | R3 | `ride_id` null / duplicate | 0 null; 0 within-file; **211 across files** — all in both 202405 and 202406; same trip, only timestamp precision differs (ms added from Jun 2024) | Keep one copy (by trip start month) |
 | R4 | Timestamps | All parse. 256 with `ended_at` < `started_at` (72 on DST fall-back days); 496 zero-length | Exclude negative + zero; count each |
-| R5 | Category values | `rideable_type`: electric_bike, classic_bike, electric_scooter · `member_casual`: member, casual — no nulls or stray values | Decide whether scooters are in scope [U] |
-| R6 | Duration range | < 1 min: 277,923 · > 24 h: 13,181 (82% casual) · max 26.2 h | Set min/max duration rule before Process |
+| R5 | Category values | `rideable_type`: electric_bike, classic_bike, electric_scooter · `member_casual`: member, casual — no nulls or stray values | **Decided:** e-scooters out of scope (144,337 trips) — excluded and counted in Process |
+| R6 | Duration range | < 1 min: 277,923 · > 24 h: 13,181 (82% casual) · max 26.2 h | **Decided:** keep 1 min ≤ ride_length ≤ 24 h (1,440 min); also removes R4 negatives/zeros and R7 DST negatives |
 | R7 | Daylight saving | 0 trips in non-existent spring hour; 72 negative durations on fall-back days | Treated under R4 rule |
 | R8 | Station / coord blanks | Electric bike: ~33% blank start station, ~34% blank end · scooter: ~47–49% · classic: 13,122 blank end station + 12,767 blank end coords | **Major limit for H2** — station analysis covers only trips with stations; state coverage |
 | R9 | Station name ↔ ID | 2024: 48 names with >1 ID · **2025: 1,511 of 1,893** — IDs re-coded in 2025 (e.g. numeric → `CHI…` format) | Use station **name** as key, not ID; check renames |

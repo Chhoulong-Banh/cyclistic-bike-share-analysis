@@ -63,7 +63,7 @@ Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing �
 
 ## 8. Scope
 **In:** 2025 Divvy trips (primary), 2024 (stability check), 13 provided columns.
-**Out:** revenue or $ value; rider-level counts; why riders buy (Q2); digital media (Q3); external data (weather, demographics); running the campaign.
+**Out:** e-scooter trips (case is bike share; excluded and counted in Process); revenue or $ value; rider-level counts; why riders buy (Q2); digital media (Q3); external data (weather, demographics); running the campaign.
 
 ## 9. Limitations & risks
 | Item | Type | Mitigation |
@@ -72,7 +72,7 @@ Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing �
 | Member-like behaviour = intent to convert (frequent casual commuters may still not buy: price, visitors, other schemes) | Assumption [A] | State in findings; confirm via Q2 research or the proposed test |
 | Marketing channels (station ads, app offers) assumed available | Assumption [A] | Raise with Moreno |
 | Station nulls, mostly e-bikes; size unknown | Limitation [U] | Measure in R8; report reachability on stations with data |
-| Azure cost for ~11M rows (O4) | Risk | Storage checked: B1ms, 32 GiB (v1 ~4.9 GB + v2 raw) — fits. Cost check still open before Process; fallback: local PostgreSQL |
+| Azure cost for ~11M rows (O4) | Risk | Closed: B1ms, 32 GiB fits; currently $0 under the 12-month free offer. Watch the offer end date; fallback: local PostgreSQL |
 | Colab → Azure connection (O3) | Risk | Deferred to Share; default none — viewer notebook uses exports + sample (plan §3.1) |
 | Over-planning delays data work | Risk | No new planning docs until R1–R10 run |
 
@@ -91,7 +91,7 @@ All assumptions also live in the decision & assumptions log (single home; this t
 | L1 / L2 / L3 | Analysis levels: 1 Describe (usage differences), 2 Segment (member-like casual trips), 3 Recommend (ranked targets + test) |
 | Q1 / Q2 / Q3 | Case questions: Q1 how members and casuals ride differently (this project); Q2 why casuals would buy; Q3 digital media |
 | R1–R10 | Raw-data checks run before cleaning, changing nothing: row counts, columns, duplicate/null `ride_id`, timestamps, category values, durations, daylight saving, station/coordinate nulls (R8), station name↔ID, month edges |
-| O3 / O4 | Open items: Colab → Azure connection (deferred to Share, default none); Azure storage/cost check |
+| O3 / O4 | Open items: Colab → Azure connection (deferred to Share, default none); Azure storage/cost (closed — free offer) |
 | The Answer | The one-sentence result in `MASTER_PLAN.md` §1, filled with verified numbers at the end |
 | Trip | One row of Divvy data. The unit of analysis — never a rider |
 | Member-like casual trip | A casual trip matching member patterns (commute hours, member-dense stations); exact rules set in L2 |

@@ -125,6 +125,9 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 | 2026-11-30 | Raw load = local `COPY`, one file per run, all-or-nothing, logged in `raw.load_log` | Simple, re-runnable, reconcilable; v1 Colab row inserts were slow and needed an open firewall |
 | 2026-11-30 | v1 tables (`public`, `stg`) kept untouched alongside v2 | 32 GiB storage fits both; v1 stays available as before/after evidence and a 2025 cross-check |
 | 2026-11-30 | Prepare closed: 24/24 files, 11,413,562 rows = R1 | Exit criterion "raw row count recorded per month" met (`raw.load_log`, data_notes §8) |
+| 2026-11-30 | Prepare signed off: source and licence verified by analyst; O4 closed ($0, 12-month free offer) | MASTER_PLAN §7.1 — analyst owns source & licence facts |
+| 2026-11-30 | E-scooters out of scope: 144,337 trips (1.3%) excluded, counted as a Process rule | Case is a bike-share company; scooters have ~47–49% blank stations, which would distort the station (H2) test |
+| 2026-11-30 | Valid trip length: ≥ 1 min and ≤ 24 h (1,440 min), boundaries included | < 1 min = false starts / re-docks (incl. 256 negative, 496 zero); > 24 h = likely lost or unreturned bikes, not marketable rides. Note: > 24 h is 82% casual — effect reported in cleaning log |
 | 2026-11-29 | Levels renamed Describe / Segment / Decide (was Junior / Mid / Senior) | Labels describe the work, not a rank; consistent with Role |
 | 2026-11-29 | Role: Data Analyst working at a senior standard (not a 'Senior' title) | Shows senior thinking without overclaiming seniority |
 | 2026-11-29 | v1 reused as reference only (charter, hypotheses H1–H5, stakeholder matrix, cleaning view); no v1 code or infrastructure ported | Keep v1's thinking, drop its complexity |

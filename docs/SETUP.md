@@ -108,7 +108,7 @@ Safe to run again. It creates schema `raw` and its tables only if missing, and n
 
 ## 5. Get the data
 Raw data is **not** included (licence). Download the monthly files from the [official Divvy source](https://divvy-tripdata.s3.amazonaws.com/index.html):
-`202401-divvy-tripdata.zip` … `202512-divvy-tripdata.zip` (24 files). Unzip all CSVs into one folder **outside the repo**.
+the 24 monthly files for **January 2024 – December 2025**. Unzip all CSVs into one folder **outside the repo**; each is named `YYYYMM-divvy-tripdata.csv` (e.g. `202512-divvy-tripdata.csv`).
 
 ## 6. Run raw checks (Prepare, R1–R10)
 Read-only on the CSVs. Replace `<data_dir>` with your data folder and `<work_dir>` with any scratch folder outside the repo.
