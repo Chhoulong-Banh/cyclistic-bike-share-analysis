@@ -22,7 +22,8 @@ Everything else (git, pip, the scripts) is the same. Where a step differs, it sh
 | Python 3.10+ | `python --version` |
 | Git | `git --version` |
 | VS Code (+ PostgreSQL extension, optional) | — |
-| A PostgreSQL database you can reach (this project: Azure Database for PostgreSQL, Flexible Server) | — |
+| A PostgreSQL **server** you can reach (this project: Azure Database for PostgreSQL, Flexible Server) | — |
+| An empty **database** on it, and a user allowed to create schemas in it | see step 4 |
 
 ## 1. Get the code
 ```
@@ -80,6 +81,31 @@ python3 scripts/db.py
 Expected: `Connected. PostgreSQL <version> ...`
 If it fails: it prints the error type only. Check `private/.env` values and that your current IP is allowed in the database firewall.
 
+### 4b. If you have no database yet
+On a new server only the admin database (`postgres`) exists. Connect to it once (VS Code extension → server → `postgres` → **New Query**) and run:
+```sql
+CREATE DATABASE cyclistic;   -- any name; then set DB_NAME=cyclistic in private/.env
+```
+If you are not the server admin, ask the admin to create it and run `GRANT CREATE ON DATABASE cyclistic TO <your_user>;`. Then repeat step 4.
+
+### 4c. Create the project tables
+**🪟 Windows**
+```
+python scripts\00_setup_db.py
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/00_setup_db.py
+```
+Expected:
+```
+Step 1 ok: connected to database '<name>'
+Step 2 ok: permission to create schemas
+Step 3 ok: ran sql/01_load.sql
+Step 4 ok: raw.trips, raw.load_log ready
+```
+Safe to run again. It creates schema `raw` and its tables only if missing, and never touches other schemas. If a step fails it stops and says what to do.
+
 ## 5. Get the data
 Raw data is **not** included (licence). Download the monthly files from the [official Divvy source](https://divvy-tripdata.s3.amazonaws.com/index.html):
 `202401-divvy-tripdata.zip` … `202512-divvy-tripdata.zip` (24 files). Unzip all CSVs into one folder **outside the repo**.
@@ -100,7 +126,7 @@ python3 scripts/01_raw_checks.py check "<data_dir>" "<work_dir>/raw.duckdb" docs
 Compare your results with `docs/raw_checks_results.md` (total 11,413,562 rows).
 
 ## 7. Load raw data to the database (Prepare)
-**7a. Create the raw tables (once).** In VS Code: database extension → your database → **New Query** → paste the contents of `sql/01_load.sql` → run. Safe to run again.
+**7a.** Tables must exist first: step 4c (`scripts/00_setup_db.py`). The loader checks this and stops with a message if they are missing.
 
 **7b. Load one file per run.** Start with the smallest month to test:
 
@@ -144,3 +170,6 @@ SELECT count(*) FROM raw.trips;   -- expected after all 24 files: 11,413,562 (R1
 | PowerShell blocks `activate` ("running scripts is disabled") | Run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
 | `Missing settings: ...` | A `DB_*` value is blank in `private/.env` |
 | `Connection failed: OperationalError` | Wrong host/user/password, or IP not in firewall |
+| `Not set up yet: raw.trips / raw.load_log missing` | Run step 4c |
+| `Step 2 FAILED: this user cannot create schemas` | Ask the admin for `GRANT CREATE ON DATABASE ...` (step 4b) |
+| `database "<name>" does not exist` | Step 4b, or fix `DB_NAME` |
