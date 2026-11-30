@@ -63,7 +63,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `sql/03_clean.sql` | Cleaning rules C1–C8 → `clean.trips_all`, `clean.trips` (view), `clean.rule_log` | Process |
 | **AI evidence** | | |
 | [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
-| [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, …) | All |
+| [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, `03_process.md`, …) | All |
 | [`docs/before_after_v1_v2.md`](docs/before_after_v1_v2.md) | v1 vs v2 comparison: method, proof, where AI helped / was wrong | Prepare → |
 | **Config** | | |
 | `requirements.txt` | Python packages and which script uses each | All |
