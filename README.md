@@ -58,6 +58,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `scripts/02_load_raw.py` | Loads one CSV into `raw.trips`, all-or-nothing, logged | Prepare |
 | `scripts/run_sql.py` | Runs a `.sql` file in the database named on its line 1 (`-- database: DB_NAME` = your project database), read-only by default — PostgreSQL's answer to `USE` | All |
 | `scripts/03_clean.py` | Runs `sql/03_clean.sql` in one transaction, checks raw = removed + kept, lists stations to review | Process |
+| `scripts/04_export_l1.py` | Exports the Level 1 summary tables to `exports/` (read-only; checks the files add up to all clean trips) | Analyse → Share |
 | **Code — SQL** (`sql/`, run in number order) | | |
 | `sql/00_schemas.sql` | Schemas: `raw` (as received), `ref` (decisions), `clean` (results, incl. Analyse summary tables `l1_*`) | Prepare |
 | `sql/01_load.sql` | Raw tables `raw.trips`, `raw.load_log` + duplicate guard (run by `00_setup_db.py`) | Prepare |
@@ -70,6 +71,9 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `sql/checks/03_temp_station_distance.sql` | Temporary vs permanent dock distance → no-merge decisions | Process |
 | `sql/checks/04_post_clean_validation.sql` | Clean-table rule checks + trace-back to raw → data_notes §10 | Process |
 | `sql/checks/05_db_size.sql` | Database and schema sizes (storage check) | Prepare |
+| **Data exports** (`exports/`, for Tableau Public) | | |
+| `exports/l1_trip_counts.csv` | Trips per year × month × weekday × hour × rider type × bike type × station flags (counts only) | Share |
+| `exports/l1_ride_length.csv` | Ride-length quartiles per year × rider type × slice | Share |
 | **AI evidence** | | |
 | [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
 | [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, `03_process.md`, …) | All |

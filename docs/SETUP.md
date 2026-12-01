@@ -237,6 +237,26 @@ Expected output: no `STOPPED:` line, then 7 result tables (M1 trips · M2 ride l
 - `STOPPED: Check 3a…3d failed` means the summary does not match `clean.trips` — do not use the numbers; the message says which check and by how much.
 - Re-running is safe: only the two `l1_` tables are rebuilt; `clean.trips` is never changed.
 
+## 11. Export Level 1 for Tableau (Share)
+Tableau Public reads files, not databases. This writes the two Level 1 summary tables to `exports/` as CSV. Read-only in the database; it refuses to export if the summary no longer matches `clean.trips`, and a failed run leaves the old files unchanged.
+
+**🪟 Windows**
+```
+python scripts\04_export_l1.py
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/04_export_l1.py
+```
+Expected output (actual run, 2026-12-01):
+```
+exports/l1_trip_counts.csv: 40,394 rows, 10,983,564 trips (= clean.trips ✅)
+exports/l1_ride_length.csv: 28 rows, 'all' slices = 10,983,564 trips ✅
+```
+- In Tableau Public: **Connect → Text file** → `exports/l1_trip_counts.csv`; add `l1_ride_length.csv` as a second data source for medians.
+- Shares must be computed from `trip_count` (e.g. `SUM([trip_count])` as % of total per rider type), never typed in. Check: 2025 casual weekend share = 37.2% (`docs/analysis_results.md` §1.1).
+- Re-run after any re-run of step 10. Unchanged data gives identical files.
+
 ## Troubleshooting
 | Symptom | Fix |
 |---|---|

@@ -1,0 +1,29 @@
+trip_year,member_casual,slice_type,slice,trips,p25_min,median_min,p75_min
+2024,casual,all,All trips,1998645,7.20,12.63,23.54
+2024,casual,day_type,Weekday,1238132,6.68,11.45,21.00
+2024,casual,day_type,Weekend,760513,8.34,14.91,27.79
+2024,casual,season,Winter,107025,5.32,8.68,15.33
+2024,casual,season,Spring,431038,7.15,12.88,24.77
+2024,casual,season,Summer,906932,7.96,13.82,25.28
+2024,casual,season,Autumn,553650,6.69,11.54,21.37
+2024,member,all,All trips,3585096,5.28,8.88,15.01
+2024,member,day_type,Weekday,2719070,5.18,8.65,14.48
+2024,member,day_type,Weekend,866026,5.62,9.69,16.83
+2024,member,season,Winter,426926,4.70,7.65,12.70
+2024,member,season,Spring,861053,5.20,8.78,14.97
+2024,member,season,Summer,1254179,5.75,9.72,16.32
+2024,member,season,Autumn,1042938,5.12,8.58,14.43
+2025,casual,all,All trips,1915756,6.82,11.89,21.68
+2025,casual,day_type,Weekday,1203210,6.39,10.92,19.66
+2025,casual,day_type,Weekend,712546,7.78,13.81,25.16
+2025,casual,season,Winter,77478,4.70,7.40,12.40
+2025,casual,season,Spring,363779,6.49,11.40,21.27
+2025,casual,season,Summer,910681,7.67,13.27,23.82
+2025,casual,season,Autumn,563818,6.37,10.93,19.80
+2025,member,all,All trips,3484067,5.21,8.74,14.67
+2025,member,day_type,Weekday,2669693,5.15,8.57,14.26
+2025,member,day_type,Weekend,814374,5.44,9.35,16.11
+2025,member,season,Winter,343748,4.43,7.11,11.75
+2025,member,season,Spring,780375,4.91,8.28,13.96
+2025,member,season,Summer,1253047,5.73,9.60,15.96
+2025,member,season,Autumn,1106897,5.21,8.69,14.59

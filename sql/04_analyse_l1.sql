@@ -14,7 +14,8 @@
                and the previous tables stay as they were.
  Reads:        clean.trips, clean.rule_log (never changed)
  Writes:       clean.l1_trip_counts  — trips per year x rider type x month x weekday x hour
-                                       x bike type x station flags (counts only, max ~32k rows)
+                                       x bike type x station flags (counts only; at most 64,512 rows,
+                                       40,394 in the 2026-12-01 build)
                clean.l1_ride_length  — exact ride-length quartiles per year x rider type x slice
  Expected:     every check passes (otherwise the file STOPS with the check's message);
                then 7 result tables: M1–M6 and the H3 verdict

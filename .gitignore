@@ -13,6 +13,9 @@ venv/
 *.xlsx
 *.parquet
 *.json
+# Exception: small aggregate exports for Tableau Public (counts and medians only —
+# no trip rows, no station names; allowed by the data licence). Made by scripts/04_export_l1.py
+!exports/*.csv
 
 # --- Sensitive Information ---
 .env
