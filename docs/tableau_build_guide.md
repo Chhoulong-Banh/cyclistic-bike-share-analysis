@@ -1,6 +1,6 @@
 # Tableau Build Guide — Dashboard Page 1 (Level 1)
 
-Status: **Sheet 1 built and checked (2026-12-01)** · Sheets 2–3 and dashboard layout to follow
+Status: **Sheet 1 built and checked · Sheet 2 built, check pending (2026-12-01)** · Sheet 3 and dashboard layout to follow
 Tool: **Tableau Public desktop app** (Windows). The browser editor has fewer menus — differences noted where known.
 Data: `exports/l1_trip_counts.csv` (+ `exports/l1_ride_length.csv` for medians), made by `scripts/04_export_l1.py` (SETUP step 11).
 
@@ -69,8 +69,27 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 
 ---
 
-## Part D — Sheet 2 "Day of week"
-_To add after it is built and checked._
+## Part D — Sheet 2 "Day of week" — built 2026-12-01 · ⏳ check values not yet confirmed
+
+**Shows:** % of each rider type's trips on each day of the week (grouped bars, all days).
+
+1. **New sheet:** bottom bar → **New Worksheet** icon (sheet with +), or menu **Worksheet → New Worksheet**.
+2. **Days across:** drag `day_name` to **Columns** (text → blue pill, no fix needed).
+3. **Casual and member side by side:** drag `member_casual` to **Columns** too, to the **right of** `day_name`.
+4. **Share up:** drag `Share of rider type` to **Rows** (not "within day type").
+5. **Colour:** drag `member_casual` onto **Color** (Marks card).
+6. **2025 only:** drag `trip_year` to **Filters** → *All values* → **Next** → min **2025**, max **2025** → **OK**. No `is_weekend` filter — this chart needs all 7 days.
+7. **Calendar order:** `day_name` pill **▼ → Sort…** → Sort By **Field** → **Ascending** → Field Name **day_of_week**, Aggregation **Minimum** → close. Order becomes Sun … Sat.
+8. **Bars:** Marks dropdown → **Bar** (usually already bars).
+9. **Check:** casual **Sat 20.6%**, casual **Sun 16.5%**, member **Tue 15.9%** (analysis_results §1.2, M3). Casual Sat + Sun = 37.1% (≈ the 37.2% weekend share in §1.1; difference is rounding).
+10. **Rename:** double-click the tab → `Day of week`.
+
+| You see | Fix |
+|---|---|
+| Casual Saturday ≈ 7% | Wrong field on Rows — use *Share of rider type* |
+| Days alphabetical | Step 7 |
+| One bar per day | Step 3 — `member_casual` must also be on Columns |
+| All one colour | Step 5 |
 
 ## Part E — Sheet 3 "Month"
 _To add after it is built and checked._
