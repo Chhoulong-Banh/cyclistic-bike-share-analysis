@@ -1,6 +1,6 @@
 # Tableau Build Guide — Dashboard Page 1 (Level 1)
 
-Status: **Sheet 1 built and checked · Sheets 2–3 built, checks pending (2026-12-01)** · Dashboard layout to follow
+Status: **Sheets 1–3 built and checked (2026-12-01)** · Dashboard layout and publishing to follow
 Tool: **Tableau Public desktop app** (Windows). The browser editor has fewer menus — differences noted where known.
 Data: `exports/l1_trip_counts.csv` (+ `exports/l1_ride_length.csv` for medians), made by `scripts/04_export_l1.py` (SETUP step 11).
 
@@ -69,7 +69,7 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 
 ---
 
-## Part D — Sheet 2 "Day of week" — built 2026-12-01 · ⏳ check values not yet confirmed
+## Part D — Sheet 2 "Day of week" ✅ checked 2026-12-01
 
 **Shows:** % of each rider type's trips on each day of the week (grouped bars, all days).
 
@@ -81,7 +81,7 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 6. **2025 only:** drag `trip_year` to **Filters** → *All values* → **Next** → min **2025**, max **2025** → **OK**. No `is_weekend` filter — this chart needs all 7 days.
 7. **Calendar order:** `day_name` pill **▼ → Sort…** → Sort By **Field** → **Ascending** → Field Name **day_of_week**, Aggregation **Minimum** → close. Order becomes Sun … Sat.
 8. **Bars — optional, only if you don't already see bars:** Marks card dropdown (*Automatic*) → **Bar**.
-9. **Check:** casual **Sat 20.6%**, casual **Sun 16.5%**, member **Tue 15.9%** (analysis_results §1.2, M3). Casual Sat + Sun = 37.1% (≈ the 37.2% weekend share in §1.1; difference is rounding).
+9. **Check:** casual **Sat 20.6%**, casual **Sun 16.5%**, member **Tue 15.9%** (analysis_results §1.2, M3). ✅ matched 2026-12-01. Casual Sat + Sun = 37.1% (≈ the 37.2% weekend share in §1.1; difference is rounding).
 10. **Rename:** double-click the tab → `Day of week`.
 
 | You see | Fix |
@@ -91,7 +91,7 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 | One bar per day | Step 3 — `member_casual` must also be on Columns |
 | All one colour | Step 5 |
 
-## Part E — Sheet 3 "Month" — built 2026-12-01 · ⏳ check values not yet confirmed
+## Part E — Sheet 3 "Month" ✅ checked 2026-12-01
 
 **Shows:** % of each rider type's trips in each month (2 lines, all days).
 
@@ -105,7 +105,7 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
    - **Already 2 lines?** Skip this step.
    - **Bars or squares?** Click the **Automatic ▼** dropdown → pick **Line**.
    - **`month` pill is blue and no Line option?** On the `month` pill **▼ → Continuous** (turns green), then Line becomes available.
-7. **Check:** casual **Aug 16.9%**, member **Aug 12.7%**, casual **Jan 1.2%** (analysis_results §1.2, M4).
+7. **Check:** casual **Aug 16.9%**, member **Aug 12.7%**, casual **Jan 1.2%** (analysis_results §1.2, M4). ✅ matched 2026-12-01.
 8. **Rename:** double-click the tab → `Month`.
 
 | You see | Fix |
