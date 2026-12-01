@@ -220,6 +220,23 @@ python3 scripts/run_sql.py sql/checks/01_load_reconciliation.sql
 - `private/.env` is read by the Python scripts only — VS Code's PostgreSQL extension does not use it.
 - Each file lists its expected result and an actual example in its comments.
 
+## 10. Level 1 analysis (Analyse)
+Builds two small summary tables from `clean.trips` (`clean.l1_trip_counts`, `clean.l1_ride_length`), checks them, then prints metrics M1–M6 and the H3 verdict for 2025. One transaction: if a check fails, the file stops and the previous summary tables stay as they were. Expect several minutes on Azure B1ms (it reads ~11M rows three times).
+
+`--allow-write` is required because the file rebuilds the two tables (without it the database refuses the change).
+
+**🪟 Windows**
+```
+python scripts\run_sql.py sql\04_analyse_l1.sql --allow-write
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/run_sql.py sql/04_analyse_l1.sql --allow-write
+```
+Expected output: no `STOPPED:` line, then 7 result tables (M1 trips · M2 ride length · M3 day of week · M4 month · M5 start hour · M6 bike type + stations · H3 verdict). Your numbers should match `docs/analysis_results.md` §1 exactly if you use the same 24 source files.
+- `STOPPED: Check 3a…3d failed` means the summary does not match `clean.trips` — do not use the numbers; the message says which check and by how much.
+- Re-running is safe: only the two `l1_` tables are rebuilt; `clean.trips` is never changed.
+
 ## Troubleshooting
 | Symptom | Fix |
 |---|---|

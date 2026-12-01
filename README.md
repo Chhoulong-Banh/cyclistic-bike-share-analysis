@@ -34,7 +34,7 @@ Work runs **locally** (VS Code + Python) against **Azure PostgreSQL**. A **Colab
 ## Repository map
 The single list of what is in this repo. Every new file is added here in the same change.
 
-**Read in this order:** README → `docs/project_charter.md` → `docs/data_notes.md` → (later) final report.
+**Read in this order:** README → `docs/project_charter.md` → `docs/data_notes.md` → `docs/analysis_results.md` → (later) final report.
 **Run in this order:** follow [`docs/SETUP.md`](docs/SETUP.md) — scripts are numbered `00` → `01` → `02`.
 
 | Path | What it is | Phase |
@@ -47,6 +47,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | **Data** | | |
 | [`docs/data_notes.md`](docs/data_notes.md) | Source, licence, ROCCC, definitions, limitations, R1–R10 summary | Prepare |
 | [`docs/raw_checks_results.md`](docs/raw_checks_results.md) | Full R1–R10 output (counts only) — evidence behind `data_notes.md` | Prepare |
+| [`docs/analysis_results.md`](docs/analysis_results.md) | Analyse results: H1–H3 verdicts and every metric, each traced to its SQL file and run date (Level 1 recorded) | Analyse |
 | **How-to guides** | | |
 | [`docs/SETUP.md`](docs/SETUP.md) | Step-by-step setup and run guide (Windows / macOS) | All |
 | [`docs/CODING_STANDARDS.md`](docs/CODING_STANDARDS.md) | Header, comment and style rules for all code | All |
@@ -58,10 +59,11 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `scripts/run_sql.py` | Runs a `.sql` file in the database named on its line 1 (`-- database: DB_NAME` = your project database), read-only by default — PostgreSQL's answer to `USE` | All |
 | `scripts/03_clean.py` | Runs `sql/03_clean.sql` in one transaction, checks raw = removed + kept, lists stations to review | Process |
 | **Code — SQL** (`sql/`, run in number order) | | |
-| `sql/00_schemas.sql` | Schemas: `raw` (as received), `ref` (decisions), `clean` (results) | Prepare |
+| `sql/00_schemas.sql` | Schemas: `raw` (as received), `ref` (decisions), `clean` (results, incl. Analyse summary tables `l1_*`) | Prepare |
 | `sql/01_load.sql` | Raw tables `raw.trips`, `raw.load_log` + duplicate guard (run by `00_setup_db.py`) | Prepare |
 | `sql/02_ref_station_map.sql` | Station decisions as data: exclude depots (C8), keep temporary docks, with reasons | Process |
 | `sql/03_clean.sql` | Cleaning rules C1–C8 → `clean.trips_all`, `clean.trips` (view), `clean.rule_log` | Process |
+| `sql/04_analyse_l1.sql` | Level 1: summary tables `clean.l1_trip_counts`, `clean.l1_ride_length` + built-in checks → metrics M1–M6 and H3 verdict (2025). Run with `run_sql.py --allow-write` | Analyse |
 | **Code — check queries** (`sql/checks/`, read-only, run by hand) | | |
 | `sql/checks/01_load_reconciliation.sql` | Raw load complete? rows per file vs R1 → data_notes §8 | Prepare |
 | `sql/checks/02_station_review.sql` | Operational-looking station names → C8 decisions | Process |
@@ -80,4 +82,4 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `private/` | Personal notes, credentials (`.env`) — excluded from git | — |
 | Raw CSV files | Download from the official source (licence) — see `docs/SETUP.md` step 5 | — |
 
-**Planned, not created yet:** `sql/03_metrics.sql`… (Analyse), `notebooks/` (analysis + viewer), `dashboard/` (Tableau links), `docs/final_report.md` (Act).
+**Planned, not created yet:** `sql/05_…` (Level 2 segments), `notebooks/` (analysis + viewer), `dashboard/` (Tableau links), `docs/final_report.md` (Act).

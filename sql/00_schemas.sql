@@ -7,7 +7,8 @@
 
  Layout:  raw   = data exactly as received (never changed)
           ref   = analyst decisions and lookup lists (e.g. station decisions)
-          clean = results built from raw + ref (rebuilt, never edited by hand)
+          clean = results built from raw + ref (rebuilt, never edited by hand),
+                  plus Analyse summary tables built from clean.trips (prefix l1_ = Level 1)
 */
 CREATE SCHEMA IF NOT EXISTS raw;
 CREATE SCHEMA IF NOT EXISTS ref;

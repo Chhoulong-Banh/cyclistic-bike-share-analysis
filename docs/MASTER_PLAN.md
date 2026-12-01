@@ -57,7 +57,7 @@
 ## 4. The Three Levels
 | Level | Question | Deliverable | Done when |
 |---|---|---|---|
-| **1 Describe** | How do casuals and members ride differently? | Clean dataset, 4–6 core metrics, dashboard page 1 | Row counts reconcile raw→clean; every exclusion counted and justified |
+| **1 Describe** | How do casuals and members ride differently? | Clean dataset, 4–6 core metrics, dashboard page 1 | H3 verdict (3 parts, pass/fail) and metrics M1–M6 recorded in `docs/analysis_results.md`, each with its source query and run date · every casual figure labelled "share of valid casual bike trips" · dashboard page 1 shows only numbers from that file · README status updated → Publish milestone 1 |
 | **2 Segment** | Which casual trips already look like member trips, and what share are they? | Rule-based segmentation of casual trips (e.g. weekday commute-hour, high-member stations/corridors) | Segment definitions in plain English; size stated as share of casual **trips** (never riders) |
 | **3 Recommend** | Which segments are the strongest conversion targets for Moreno, and how could she test them? | Segments scored on size × reachability (shown separately, not combined); A/B or geo test design; list of data Cyclistic needs to measure real conversion | Criterion fixed before analysis; every assumption labelled; recommendation to Moreno includes a success metric |
 
@@ -104,6 +104,8 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-01 | Level 1 reads clean.trips once into two summary tables (`clean.l1_trip_counts`: counts; `clean.l1_ride_length`: exact quartiles); all L1 metrics, H3 verdict and later the 2024 stability table read from them. Tables live in schema `clean` with prefix `l1_` (no new schema) | One expensive pass instead of ~20 full scans on B1ms; exact medians because H3 uses a 5-min cut-off; schema kept simple, prefix separates analysis tables from cleaned data |
+| 2026-12-01 | Level 1 "Done when" replaced: was the Process criterion (raw→clean reconciliation, already met); now H3 verdict + M1–M6 recorded with source queries, labelled shares, dashboard page 1 from that file only. Charter status DRAFT → Approved 2026-11-30, last amended 2026-12-01 (thresholds unchanged since approval) | Level 1 had no checkable finish line; a results run against a "draft" charter would weaken the thresholds-fixed-before-data rule |
 | 2026-11-30 | Plain-language question added; README leads with question + Answer | Meet 2-minute / first-5-lines test for non-analyst readers |
 | 2026-11-30 | Title → "From Usage Patterns to Conversion Targets"; branch to be renamed `v2` | Remove rank wording; describe the work |
 | 2026-11-30 | Role stated as ownership (me / Moreno / execs); junior/senior wording removed from Role | One stable role; no rank flipping |

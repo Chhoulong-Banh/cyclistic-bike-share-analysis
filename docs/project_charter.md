@@ -1,6 +1,6 @@
 # Project Charter — Cyclistic Bike-Share
 
-Status: **DRAFT for review** · Date: 2026-11-30 · Plan: [`MASTER_PLAN.md`](MASTER_PLAN.md) §1, §4
+Status: **Approved 2026-11-30** · last amended 2026-12-01 (test year = 2025, H2 counting rule, wording — thresholds unchanged since approval) · Changes only via a Decision Log row · Plan: [`MASTER_PLAN.md`](MASTER_PLAN.md) §1, §4
 Tags: **[E]** case brief / evidence · **[A]** assumption, needs approval · **[U]** unknown
 
 ## 1. Business task
