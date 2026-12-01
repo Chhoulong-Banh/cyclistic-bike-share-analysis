@@ -132,14 +132,62 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 
 ---
 
-## Part G — Review fixes for v2 (review 2026-12-01, desktop + phone view)
+## Part G — Fixes for version 2
 
-| # | Problem in v1 | Why it matters | Fix |
-|---|---|---|---|
-| 1 | **No colour legend** — blue/orange are not explained | A reader cannot tell casual from member: the chart cannot be read | Click the **Weekday hours** chart on the dashboard → its **▼** (top-right of its border) → **Legends → Color Legend** → drag the legend to the top right |
-| 2 | Axis titles show field names (`start_hour`, `Share within day type`, `month`, `day_name / member_casual`) | Looks unfinished; field names mean nothing to a stakeholder | Right-click each axis → **Edit Axis…** → *Title*: "Start hour (Chicago time)", "% of weekday trips", "Month", "% of trips" |
-| 3 | Hour axis runs −2 to 24; month axis 0 to 13 | Empty space, invites "what is hour −2?" | **Edit Axis… → Range: Fixed** → hours 0 to 23; months 1 to 12 |
-| 4 | Day-of-week chart repeats "casual / member" under all 14 bars | Clutter; the legend already says it | Right-click one *casual* label under the bars → untick **Show Header**; right-click the `day_name / member_casual` label → **Hide Field Labels for Columns** |
-| 5 | **Phone view unusable**: charts collapse to empty boxes, titles overlap axes (checked at 375 px width) | Many people open portfolio links from LinkedIn on a phone | After fixes 1–4: add a **Phone layout** (Device Designer) — steps to be added once done |
+**Why:** review of v1 on 2026-12-01 found 4 problems — no colour legend (readers can't tell casual from member), raw field names on the axes, odd axis ranges (hour −2), and repeated labels under the bars. Do the fixes **sheet by sheet**, in this order. Each takes 2–3 minutes.
 
-After fixes: **File → Save to Tableau Public** (same name overwrites) → re-check the three values.
+### G1. Sheet "Weekday hours"
+
+Open the **Weekday hours** tab at the bottom.
+
+1. **Right-click** the numbers along the **bottom** of the chart (0, 2, 4 … 24) → **Edit Axis…**
+2. A box opens. Find **Range** → choose **Fixed**.
+3. Type **0** in *Fixed start* and **23** in *Fixed end*.
+4. In the same box, find **Axis Titles → Title** → type `Start hour (Chicago time)`.
+5. Close the box (**×** or **OK**).
+6. **Right-click** the numbers on the **left side** (0.0%, 5.0%, 10.0%) → **Edit Axis…**
+7. **Title** → type `% of weekday trips` → close.
+
+✅ **Check:** the bottom axis now starts at 0 and ends at 23, and both axis titles are in plain words.
+
+### G2. Sheet "Day of week"
+
+Open the **Day of week** tab.
+
+1. Below the bars you see the words *casual* and *member* repeated 14 times. **Right-click** any one of them → untick **Show Header**. They all disappear.
+2. At the top of the chart there is a grey label `day_name / member_casual`. **Right-click** it → **Hide Field Labels for Columns**.
+3. **Right-click** the numbers on the **left side** → **Edit Axis…** → **Title** → type `% of trips` → close.
+
+✅ **Check:** only the day names (Sun … Sat) remain above the bars; the left axis says "% of trips".
+
+### G3. Sheet "Month"
+
+Open the **Month** tab.
+
+1. **Right-click** the numbers along the **bottom** → **Edit Axis…**
+2. **Range → Fixed** → start **1**, end **12**.
+3. **Title** → type `Month (1 = January)` → close.
+4. **Right-click** the numbers on the **left side** → **Edit Axis…** → **Title** → `% of trips` → close.
+
+✅ **Check:** the bottom axis runs from 1 to 12.
+
+### G4. Dashboard — add the colour legend (the most important fix)
+
+Open the **Level 1 - Casual vs member** dashboard tab.
+
+1. **Click once** on the big **Weekday hours** chart. A grey border appears around it, with small icons on its top-right edge.
+2. Click the small **▼** icon (*More Options*) on that border.
+3. Choose **Legends → Color Legend (member_casual)**.
+4. A small legend box appears showing **casual** and **member** with their colours.
+5. Drag it by its **top edge** to the top right of the dashboard, under the headline.
+
+✅ **Check:** the legend shows **casual = blue** and **member = orange**, matching all three charts.
+
+### G5. Republish and check
+
+1. Menu **File → Save to Tableau Public**. It saves over v1 under the same name.
+2. Open the link in your browser and hover the three check points: hour 17 casual **11.0%**, Saturday casual **20.6%**, August casual **16.9%**.
+
+### G6. Phone layout — after G1–G5
+
+v1 is unusable on a phone (checked at 375 px width: charts collapse, titles overlap). Steps will be added here once G1–G5 are done, because a phone layout copies the desktop dashboard.
