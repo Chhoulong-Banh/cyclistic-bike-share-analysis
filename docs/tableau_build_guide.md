@@ -125,69 +125,62 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 5. **Headline:** Objects → drag **Text** to the **top edge** → *Casual riders aren't just weekend riders: 62.8% of their 2025 trips were on weekdays, and their weekday evenings already look like members'.* (size 16, bold). 62.8% is copied from analysis_results §1.3.
 6. **Footnote:** Objects → drag **Text** to the **bottom edge** → *Shares of valid 2025 bike trips (cleaned; e-scooters excluded). Trips, not riders. Times: Chicago local. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement). Method & SQL: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis* (size 9).
 7. **Chart titles:** double-click each title → *When weekday trips start (% of each rider type's weekday trips)* · *Trips by day of week (% of each rider type's trips)* · *Trips by month (% of each rider type's trips)*.
-8. **Legends:** keep **one** colour legend (see Part G — v1 removed all of them).
+8. **Legends:** keep **one** colour legend (v1 removed all of them — fixed in Part G, Tab: dashboard, step 3).
 9. **Name:** double-click the dashboard tab → `Level 1 - Casual vs member`.
 10. **Check on the dashboard:** hour 17 casual 11.0%, Saturday casual 20.6%, August casual 16.9%.
 11. **Publish:** **File → Save to Tableau Public As…** → sign in → `Cyclistic - Level 1: How casual riders and members ride (2025)` → Save. Everything on Tableau Public is public (data included — aggregates only, allowed).
 
 ---
 
-## Part G — Fixes for version 2
+## Part G — Version 2 fixes (from the 2026-12-01 review)
 
-**Why:** review of v1 on 2026-12-01 found 4 problems — no colour legend (readers can't tell casual from member), raw field names on the axes, odd axis ranges (hour −2), and repeated labels under the bars. Do the fixes **sheet by sheet**, in this order. Each takes 2–3 minutes.
+**Fixes:** colour legend, plain-word titles, hour and month labels without empty space, month names instead of numbers, no repeated bar labels. Renaming a field in the Data pane changes it on every sheet that uses it.
 
-### G1. Sheet "Weekday hours"
+**Tab: Weekday hours**
+1. **Open the tab:** click **Weekday hours** at the bottom.
+2. **Hours as categories:** on the **Columns** shelf, click **▼** on the hour pill → **Discrete** (pill turns blue; labels show 0–23).
+3. **Keep lines — optional, only if the chart turned into bars:** Marks card dropdown → **Line**.
+4. **Hide the hour label:** right-click the grey `start_hour` label under the numbers → **Hide Field Labels for Columns**.
+5. **Rename share:** in the Data pane (left list), right-click `Share within day type` → **Rename** → `% of weekday trips` → **Enter**.
 
-Open the **Weekday hours** tab at the bottom.
+**Tab: Day of week**
+1. **Open the tab:** click **Day of week** at the bottom.
+2. **Remove repeated labels:** at the top of the chart, right-click the `member_casual` label → untick **Show Header**. The *casual / member* labels under the bars disappear.
+3. **Remove field label:** right-click the remaining grey label at the top → **Hide Field Labels for Columns**.
+4. **Rename share:** in the Data pane, right-click `Share of rider type` → **Rename** → `% of trips` → **Enter**. The left axis title changes here *and* on the Month tab.
 
-1. **Right-click** the numbers along the **bottom** of the chart (0, 2, 4 … 24) → **Edit Axis…**
-2. A box opens. Find **Range** → choose **Fixed**.
-3. Type **0** in *Fixed start* and **23** in *Fixed end*.
-4. In the same box, find **Axis Titles → Title** → type `Start hour (Chicago time)`.
-5. Close the box (**×** or **OK**).
-6. **Right-click** the numbers on the **left side** (0.0%, 5.0%, 10.0%) → **Edit Axis…**
-7. **Title** → type `% of weekday trips` → close.
+**Tab: Month**
+1. **Open the tab:** click **Month** at the bottom.
+2. **Remove the number pill:** drag the `month` pill off the **Columns** shelf and drop it on the grey area outside the chart. It disappears.
+3. **Add the date:** drag `month_start` from the Data pane to **Columns**. The pill shows `YEAR(month_start)`.
+4. **Show month names:** click **▼** on that pill → in the **upper** list of date options, choose **Month** (example *May*). Labels read *January … December*, in calendar order.
+5. **Keep lines — optional, only if the chart turned into bars:** Marks card dropdown → **Line**.
+6. **Hide the field label:** right-click the grey `Month of month_start` label → **Hide Field Labels for Columns**.
+7. **Short names — optional:** right-click any month name → **Format…** → under **Dates** choose **Abbreviation** (*Jan, Feb …*).
 
-✅ **Check:** the bottom axis now starts at 0 and ends at 23, and both axis titles are in plain words.
+**Tab: dashboard (Level 1 - Casual vs member)**
+1. **Open the tab:** click the dashboard tab at the bottom.
+2. **Chart titles:** double-click each title and set:
+   - *When weekday trips start, by hour 0–23, Chicago time (% of each rider type's weekday trips)*
+   - *Trips by day of week (% of each rider type's trips)*
+   - *Trips by month (% of each rider type's trips)*
+3. **Colour legend:** click once on the **Weekday hours** chart (a grey border appears) → click **▼** on the border's top-right edge → **Legends → Color Legend (member_casual)** → drag the legend to the top right, under the headline.
+4. **Republish:** menu **File → Save to Tableau Public** (saves over v1, same name).
+5. **Check:** titles in plain words · hours 0–23 · month names January–December · legend shows casual = blue, member = orange · hour 17 casual **11.0%** · Saturday casual **20.6%** · August casual **16.9%**.
 
-### G2. Sheet "Day of week"
+**If something looks wrong**
+| You see | Cause | Fix |
+|---|---|---|
+| Can't rename the hour label | Discrete pills have a field label, not an axis title | Hide it (Weekday hours step 4); the chart title carries the unit |
+| No **Rename** in the menu | Right-clicked a pill or the chart, not the Data pane | Right-click the field in the **Data pane** (left list) |
+| A chart became bars after switching to Discrete or adding the date | Discrete fields default to bars | Weekday hours step 3 / Month step 5 |
+| `month_start` has an **Abc** icon, not a calendar | Read as text | Data pane → right-click `month_start` → **Change Data Type → Date** |
+| Only one point, labelled *2025* | Month step 4 not done (still YEAR) | Pill **▼ → Month** from the upper list |
+| 24 months / two years | `trip_year` filter lost | Re-add `trip_year` filter = 2025 |
+| No **Legends** option | Chart not selected | Dashboard step 3: click the chart first so its grey border shows |
+| Check values changed | Renaming never changes values — a filter was lost | Re-check `trip_year` = 2025 (and `is_weekend` = false on Weekday hours) |
 
-Open the **Day of week** tab.
+---
 
-1. Below the bars you see the words *casual* and *member* repeated 14 times. **Right-click** any one of them → untick **Show Header**. They all disappear.
-2. At the top of the chart there is a grey label `day_name / member_casual`. **Right-click** it → **Hide Field Labels for Columns**.
-3. **Right-click** the numbers on the **left side** → **Edit Axis…** → **Title** → type `% of trips` → close.
-
-✅ **Check:** only the day names (Sun … Sat) remain above the bars; the left axis says "% of trips".
-
-### G3. Sheet "Month"
-
-Open the **Month** tab.
-
-1. **Right-click** the numbers along the **bottom** → **Edit Axis…**
-2. **Range → Fixed** → start **1**, end **12**.
-3. **Title** → type `Month (1 = January)` → close.
-4. **Right-click** the numbers on the **left side** → **Edit Axis…** → **Title** → `% of trips` → close.
-
-✅ **Check:** the bottom axis runs from 1 to 12.
-
-### G4. Dashboard — add the colour legend (the most important fix)
-
-Open the **Level 1 - Casual vs member** dashboard tab.
-
-1. **Click once** on the big **Weekday hours** chart. A grey border appears around it, with small icons on its top-right edge.
-2. Click the small **▼** icon (*More Options*) on that border.
-3. Choose **Legends → Color Legend (member_casual)**.
-4. A small legend box appears showing **casual** and **member** with their colours.
-5. Drag it by its **top edge** to the top right of the dashboard, under the headline.
-
-✅ **Check:** the legend shows **casual = blue** and **member = orange**, matching all three charts.
-
-### G5. Republish and check
-
-1. Menu **File → Save to Tableau Public**. It saves over v1 under the same name.
-2. Open the link in your browser and hover the three check points: hour 17 casual **11.0%**, Saturday casual **20.6%**, August casual **16.9%**.
-
-### G6. Phone layout — after G1–G5
-
-v1 is unusable on a phone (checked at 375 px width: charts collapse, titles overlap). Steps will be added here once G1–G5 are done, because a phone layout copies the desktop dashboard.
+## Part H — Phone layout
+_To add after Part G is done — a phone layout copies the desktop dashboard. v1 was unusable at phone width (375 px: charts collapse, titles overlap)._
