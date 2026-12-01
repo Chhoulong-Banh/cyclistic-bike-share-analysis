@@ -48,6 +48,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | [`docs/data_notes.md`](docs/data_notes.md) | Source, licence, ROCCC, definitions, limitations, R1–R10 summary | Prepare |
 | [`docs/raw_checks_results.md`](docs/raw_checks_results.md) | Full R1–R10 output (counts only) — evidence behind `data_notes.md` | Prepare |
 | [`docs/analysis_results.md`](docs/analysis_results.md) | Analyse results: H1–H3 verdicts and every metric, each traced to its SQL file and run date (Level 1 recorded) | Analyse |
+| [`docs/tableau_build_guide.md`](docs/tableau_build_guide.md) | Click-by-click guide to rebuild dashboard page 1 in Tableau Public, with a check value per sheet | Share |
 | **How-to guides** | | |
 | [`docs/SETUP.md`](docs/SETUP.md) | Step-by-step setup and run guide (Windows / macOS) | All |
 | [`docs/CODING_STANDARDS.md`](docs/CODING_STANDARDS.md) | Header, comment and style rules for all code | All |
