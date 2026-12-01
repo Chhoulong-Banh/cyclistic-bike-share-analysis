@@ -1,6 +1,6 @@
 # Tableau Build Guide — Dashboard Page 1 (Level 1)
 
-Status: **Sheets 1–3 built and checked (2026-12-01)** · Dashboard layout and publishing to follow
+Status: **Sheets 1–3 checked · dashboard v1 published (2026-12-01)** · v2 review fixes (Part G) to do
 Tool: **Tableau Public desktop app** (Windows). The browser editor has fewer menus — differences noted where known.
 Data: `exports/l1_trip_counts.csv` (+ `exports/l1_ride_length.csv` for medians), made by `scripts/04_export_l1.py` (SETUP step 11).
 
@@ -114,5 +114,32 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 | August ≈ 8% | Wrong field — use *Share of rider type* |
 | Values about half of expected | 2024 included — Step 5 |
 
-## Part F — Dashboard layout and publishing
-_To add after it is built and checked._
+## Part F — Dashboard layout and publishing ✅ published 2026-12-01 (v1)
+
+**Live:** [Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember](https://public.tableau.com/app/profile/chhoulong.banh/viz/Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember)
+
+1. **New dashboard:** bottom bar → **New Dashboard** icon (grid with +), or **Dashboard → New Dashboard**.
+2. **Size:** left pane → **Size** → **Fixed size → Desktop Browser (1000 × 800)**.
+3. **Main chart:** drag **Weekday hours** onto the canvas (fills the page).
+4. **Two charts below:** drag **Day of week** until the grey shaded area covers the **bottom half** → drop; drag **Month** until the grey covers the **right half of that bottom area** → drop.
+5. **Headline:** Objects → drag **Text** to the **top edge** → *Casual riders aren't just weekend riders: 62.8% of their 2025 trips were on weekdays, and their weekday evenings already look like members'.* (size 16, bold). 62.8% is copied from analysis_results §1.3.
+6. **Footnote:** Objects → drag **Text** to the **bottom edge** → *Shares of valid 2025 bike trips (cleaned; e-scooters excluded). Trips, not riders. Times: Chicago local. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement). Method & SQL: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis* (size 9).
+7. **Chart titles:** double-click each title → *When weekday trips start (% of each rider type's weekday trips)* · *Trips by day of week (% of each rider type's trips)* · *Trips by month (% of each rider type's trips)*.
+8. **Legends:** keep **one** colour legend (see Part G — v1 removed all of them).
+9. **Name:** double-click the dashboard tab → `Level 1 - Casual vs member`.
+10. **Check on the dashboard:** hour 17 casual 11.0%, Saturday casual 20.6%, August casual 16.9%.
+11. **Publish:** **File → Save to Tableau Public As…** → sign in → `Cyclistic - Level 1: How casual riders and members ride (2025)` → Save. Everything on Tableau Public is public (data included — aggregates only, allowed).
+
+---
+
+## Part G — Review fixes for v2 (review 2026-12-01, desktop + phone view)
+
+| # | Problem in v1 | Why it matters | Fix |
+|---|---|---|---|
+| 1 | **No colour legend** — blue/orange are not explained | A reader cannot tell casual from member: the chart cannot be read | Click the **Weekday hours** chart on the dashboard → its **▼** (top-right of its border) → **Legends → Color Legend** → drag the legend to the top right |
+| 2 | Axis titles show field names (`start_hour`, `Share within day type`, `month`, `day_name / member_casual`) | Looks unfinished; field names mean nothing to a stakeholder | Right-click each axis → **Edit Axis…** → *Title*: "Start hour (Chicago time)", "% of weekday trips", "Month", "% of trips" |
+| 3 | Hour axis runs −2 to 24; month axis 0 to 13 | Empty space, invites "what is hour −2?" | **Edit Axis… → Range: Fixed** → hours 0 to 23; months 1 to 12 |
+| 4 | Day-of-week chart repeats "casual / member" under all 14 bars | Clutter; the legend already says it | Right-click one *casual* label under the bars → untick **Show Header**; right-click the `day_name / member_casual` label → **Hide Field Labels for Columns** |
+| 5 | **Phone view unusable**: charts collapse to empty boxes, titles overlap axes (checked at 375 px width) | Many people open portfolio links from LinkedIn on a phone | After fixes 1–4: add a **Phone layout** (Device Designer) — steps to be added once done |
+
+After fixes: **File → Save to Tableau Public** (same name overwrites) → re-check the three values.

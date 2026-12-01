@@ -8,6 +8,8 @@ _To be filled with verified numbers on completion (see plan, Section 1)._
 > **Plan:** [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) is the source of truth.
 > **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (stability check only).
 >
+> **Dashboard (Level 1, v1 — fixes in progress):** [Tableau Public](https://public.tableau.com/app/profile/chhoulong.banh/viz/Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember)
+>
 > Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Next: Analyse (Level 1). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
 
 ## Role
