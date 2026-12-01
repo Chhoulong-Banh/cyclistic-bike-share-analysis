@@ -16,6 +16,10 @@ Side effects: <what it changes; "none" if read-only>
 Requires:     <setup steps that must run first>
 ```
 SQL — the same fields in a `/* ... */` block, plus **Run order** and **Re-run safe**.
+Check queries (`sql/checks/`) also state **Expected** and **Result recorded in: <doc §> on <date>**.
+
+## Evidence rule
+Every number recorded in the docs must come from a saved query or script — never from a query that exists only in a chat. Ad-hoc queries that produce recorded evidence go into `sql/checks/`.
 
 ## Inside the code
 | Rule | Example |

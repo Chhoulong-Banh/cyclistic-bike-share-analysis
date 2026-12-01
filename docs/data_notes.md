@@ -50,6 +50,7 @@
 
 ## 5b. Station decisions (reference data)
 Stored as rows in `ref.station_map` (seed: `sql/02_ref_station_map.sql`), each with reason, evidence and date. The cleaning SQL contains no station names.
+Queries: [`sql/checks/02_station_review.sql`](../sql/checks/02_station_review.sql), [`sql/checks/03_temp_station_distance.sql`](../sql/checks/03_temp_station_distance.sql).
 
 | Decision | Stations | Evidence |
 |---|---|---|
@@ -81,7 +82,7 @@ Full output: `docs/raw_checks_results.md` · script: `scripts/01_raw_checks.py` 
 | R10 | Month edges | File assignment changed mid-2024: Jan–May 2024 files hold trips by **start** month; from Jun 2024 by **end** month (trips starting previous month). Causes the R3 overlap | Assign month by `started_at` in Process |
 
 ## 8. Raw load to PostgreSQL (Prepare exit)
-Loaded with `scripts/02_load_raw.py` into `raw.trips` (all columns as text, one transaction per file). Evidence: `raw.load_log`.
+Loaded with `scripts/02_load_raw.py` into `raw.trips` (all columns as text, one transaction per file). Load log (re-checked 2026-12-01): 24 attempts, one per file, all ok; files loaded in parallel between 15:15 and 15:28 (~13 min wall clock). Evidence: `raw.load_log`. Query: [`sql/checks/01_load_reconciliation.sql`](../sql/checks/01_load_reconciliation.sql).
 
 | Check | Result | Tag |
 |---|---|---|
@@ -110,7 +111,7 @@ Built by `scripts/03_clean.py` (`sql/03_clean.sql`, rules C1–C8) on 2026-11-30
 - **Cleaning removed casual trips more than member trips:** 5.7% of casual vs 2.7% of member trips (3.8% overall). Main drivers: scooters (59% casual) and the > 24 h limit. Casual shares in Analyse are therefore of *valid bike trips*, and this is stated with every casual metric. [E]
 
 ## 10. Post-clean validation (Process sign-off)
-Counts reconciling (§9) proves nothing was lost; these checks prove the clean rows are right. Run 2026-12-01 on `clean.trips`.
+Counts reconciling (§9) proves nothing was lost; these checks prove the clean rows are right. Run 2026-12-01 on `clean.trips`. Query: [`sql/checks/04_post_clean_validation.sql`](../sql/checks/04_post_clean_validation.sql).
 
 **Rule checks — all must be 0** [E]
 | Check | Result |

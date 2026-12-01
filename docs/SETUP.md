@@ -199,6 +199,27 @@ Your numbers should match exactly if you use the same 24 source files (see `docs
 - Use `clean.trips` for analysis. Excluded rows stay in `clean.trips_all` with their reason.
 - **Stations to REVIEW:** names that look operational but have no decision yet. Nothing is excluded automatically — add a row to `sql/02_ref_station_map.sql`, re-run step 4c, then this step.
 
+## 9. Run a check query (any time)
+Check files in `sql/checks/` are read-only and declare their database on line 1: `-- database: DB_NAME` means *your project database*, taken from `private/.env` (this project: `demo_db`).
+PostgreSQL has no `USE` statement, so a file cannot switch database by itself. **Use one of two ways:**
+
+| Way | Steps | Database used |
+|---|---|---|
+| **A. Terminal** (recommended for evidence) | Run the command below | From the file's line 1 (`DB_NAME` in your `.env`) — automatically |
+| **B. VS Code extension** | Right-click **your project database** (e.g. `demo_db`) → **New Query** → paste the **whole** file → Run | The one you right-clicked |
+
+**A — 🪟 Windows**
+```
+python scripts\run_sql.py sql\checks\01_load_reconciliation.sql
+```
+**A — 🍎 macOS / Linux**
+```
+python3 scripts/run_sql.py sql/checks/01_load_reconciliation.sql
+```
+- **B — don't** open the `.sql` file from the file explorer and press Run: it then connects to the extension's default database (often `postgres`), and the file's guard stops with `No project tables in database ...`.
+- `private/.env` is read by the Python scripts only — VS Code's PostgreSQL extension does not use it.
+- Each file lists its expected result and an actual example in its comments.
+
 ## Troubleshooting
 | Symptom | Fix |
 |---|---|

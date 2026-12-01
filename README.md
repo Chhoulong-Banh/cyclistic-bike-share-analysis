@@ -8,7 +8,7 @@ _To be filled with verified numbers on completion (see plan, Section 1)._
 > **Plan:** [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) is the source of truth.
 > **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (stability check only).
 >
-> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Next: Process. The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
+> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Next: Analyse (Level 1). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
 
 ## Role
 **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
@@ -55,12 +55,19 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `scripts/00_setup_db.py` | Creates schemas `raw`/`ref`/`clean`, raw tables and station decisions; safe to re-run | Prepare |
 | `scripts/01_raw_checks.py` | R1–R10 checks on the CSV files (read-only) → `docs/raw_checks_results.md` | Prepare |
 | `scripts/02_load_raw.py` | Loads one CSV into `raw.trips`, all-or-nothing, logged | Prepare |
+| `scripts/run_sql.py` | Runs a `.sql` file in the database named on its line 1 (`-- database: DB_NAME` = your project database), read-only by default — PostgreSQL's answer to `USE` | All |
 | `scripts/03_clean.py` | Runs `sql/03_clean.sql` in one transaction, checks raw = removed + kept, lists stations to review | Process |
 | **Code — SQL** (`sql/`, run in number order) | | |
 | `sql/00_schemas.sql` | Schemas: `raw` (as received), `ref` (decisions), `clean` (results) | Prepare |
 | `sql/01_load.sql` | Raw tables `raw.trips`, `raw.load_log` + duplicate guard (run by `00_setup_db.py`) | Prepare |
 | `sql/02_ref_station_map.sql` | Station decisions as data: exclude depots (C8), keep temporary docks, with reasons | Process |
 | `sql/03_clean.sql` | Cleaning rules C1–C8 → `clean.trips_all`, `clean.trips` (view), `clean.rule_log` | Process |
+| **Code — check queries** (`sql/checks/`, read-only, run by hand) | | |
+| `sql/checks/01_load_reconciliation.sql` | Raw load complete? rows per file vs R1 → data_notes §8 | Prepare |
+| `sql/checks/02_station_review.sql` | Operational-looking station names → C8 decisions | Process |
+| `sql/checks/03_temp_station_distance.sql` | Temporary vs permanent dock distance → no-merge decisions | Process |
+| `sql/checks/04_post_clean_validation.sql` | Clean-table rule checks + trace-back to raw → data_notes §10 | Process |
+| `sql/checks/05_db_size.sql` | Database and schema sizes (storage check) | Prepare |
 | **AI evidence** | | |
 | [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
 | [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, `03_process.md`, …) | All |
