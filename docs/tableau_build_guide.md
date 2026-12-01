@@ -1,6 +1,6 @@
 # Tableau Build Guide — Dashboard Page 1 (Level 1)
 
-Status: **Sheet 1 built and checked · Sheet 2 built, check pending (2026-12-01)** · Sheet 3 and dashboard layout to follow
+Status: **Sheet 1 built and checked · Sheets 2–3 built, checks pending (2026-12-01)** · Dashboard layout to follow
 Tool: **Tableau Public desktop app** (Windows). The browser editor has fewer menus — differences noted where known.
 Data: `exports/l1_trip_counts.csv` (+ `exports/l1_ride_length.csv` for medians), made by `scripts/04_export_l1.py` (SETUP step 11).
 
@@ -54,7 +54,7 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 3. **Split by rider type:** drag `member_casual` onto **Color** (Marks card).
 4. **2025 only:** drag `trip_year` to **Filters** → *All values* → **Next** → range min **2025**, max **2025** → **OK**.
 5. **Weekdays only:** drag `is_weekend` to **Filters** → tick only **false** → **OK**.
-6. **Line chart:** Marks dropdown (*Automatic*) → **Line**.
+6. **Line chart — optional, only if you don't already see 2 lines:** Marks card dropdown (*Automatic*) → **Line** (see Part E step 6 for details).
 7. **Check:** hover hour **17** → casual **11.0%**, member **11.9%** (analysis_results §1.2, M5). ✅ matched 2026-12-01.
 8. **Rename:** double-click the sheet tab → `Weekday hours`.
 
@@ -80,7 +80,7 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 5. **Colour:** drag `member_casual` onto **Color** (Marks card).
 6. **2025 only:** drag `trip_year` to **Filters** → *All values* → **Next** → min **2025**, max **2025** → **OK**. No `is_weekend` filter — this chart needs all 7 days.
 7. **Calendar order:** `day_name` pill **▼ → Sort…** → Sort By **Field** → **Ascending** → Field Name **day_of_week**, Aggregation **Minimum** → close. Order becomes Sun … Sat.
-8. **Bars:** Marks dropdown → **Bar** (usually already bars).
+8. **Bars — optional, only if you don't already see bars:** Marks card dropdown (*Automatic*) → **Bar**.
 9. **Check:** casual **Sat 20.6%**, casual **Sun 16.5%**, member **Tue 15.9%** (analysis_results §1.2, M3). Casual Sat + Sun = 37.1% (≈ the 37.2% weekend share in §1.1; difference is rounding).
 10. **Rename:** double-click the tab → `Day of week`.
 
@@ -91,8 +91,28 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 | One bar per day | Step 3 — `member_casual` must also be on Columns |
 | All one colour | Step 5 |
 
-## Part E — Sheet 3 "Month"
-_To add after it is built and checked._
+## Part E — Sheet 3 "Month" — built 2026-12-01 · ⏳ check values not yet confirmed
+
+**Shows:** % of each rider type's trips in each month (2 lines, all days).
+
+1. **New sheet:** **New Worksheet** icon at the bottom, or **Worksheet → New Worksheet**.
+2. **Months across:** drag `month` to **Columns**. Pill shows `SUM(month)` → **▼ → Dimension**.
+3. **Share up:** drag `Share of rider type` to **Rows** (same field as Sheet 2).
+4. **Split by rider type:** drag `member_casual` onto **Color**.
+5. **2025 only:** drag `trip_year` to **Filters** → *All values* → **Next** → min **2025**, max **2025** → **OK**. No weekend filter — all days.
+6. **Line chart — optional, only if you don't already see 2 lines.**
+   The chart type is set in the **Marks card** (box on the left, under Filters): the dropdown at its top shows **Automatic**. "Automatic" lets Tableau choose; with a green (continuous) `month` pill it usually draws lines by itself.
+   - **Already 2 lines?** Skip this step.
+   - **Bars or squares?** Click the **Automatic ▼** dropdown → pick **Line**.
+   - **`month` pill is blue and no Line option?** On the `month` pill **▼ → Continuous** (turns green), then Line becomes available.
+7. **Check:** casual **Aug 16.9%**, member **Aug 12.7%**, casual **Jan 1.2%** (analysis_results §1.2, M4).
+8. **Rename:** double-click the tab → `Month`.
+
+| You see | Fix |
+|---|---|
+| A single dot | Step 2 — `month` still SUM → ▼ → Dimension |
+| August ≈ 8% | Wrong field — use *Share of rider type* |
+| Values about half of expected | 2024 included — Step 5 |
 
 ## Part F — Dashboard layout and publishing
 _To add after it is built and checked._
