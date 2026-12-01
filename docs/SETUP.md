@@ -254,6 +254,7 @@ exports/l1_trip_counts.csv: 40,394 rows, 10,983,564 trips (= clean.trips ✅)
 exports/l1_ride_length.csv: 28 rows, 'all' slices = 10,983,564 trips ✅
 ```
 - In Tableau Public: **Connect → Text file** → `exports/l1_trip_counts.csv`; add `l1_ride_length.csv` as a second data source for medians.
+- First time in Tableau? Click-by-click steps with a check value per sheet: [`docs/tableau_build_guide.md`](tableau_build_guide.md).
 - Shares must be computed from `trip_count` (e.g. `SUM([trip_count])` as % of total per rider type), never typed in. Check: 2025 casual weekend share = 37.2% (`docs/analysis_results.md` §1.1).
 - Re-run after any re-run of step 10. Unchanged data gives identical files.
 

@@ -1,6 +1,6 @@
 # Tableau Build Guide — Dashboard Page 1 (Level 1)
 
-Status: **Sheets 1–3 checked · dashboard v1 published (2026-12-01)** · v2 review fixes (Part G) to do
+Status: **Sheets 1–3 checked · dashboard v2 published and checked · phone layout confirmed on a real phone (2026-12-01)**
 Tool: **Tableau Public desktop app** (Windows). The browser editor has fewer menus — differences noted where known.
 Data: `exports/l1_trip_counts.csv` (+ `exports/l1_ride_length.csv` for medians), made by `scripts/04_export_l1.py` (SETUP step 11).
 
@@ -123,9 +123,11 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 3. **Main chart:** drag **Weekday hours** onto the canvas (fills the page).
 4. **Two charts below:** drag **Day of week** until the grey shaded area covers the **bottom half** → drop; drag **Month** until the grey covers the **right half of that bottom area** → drop.
 5. **Headline:** Objects → drag **Text** to the **top edge** → *Casual riders aren't just weekend riders: 62.8% of their 2025 trips were on weekdays, and their weekday evenings already look like members'.* (size 16, bold). 62.8% is copied from analysis_results §1.3.
-6. **Footnote:** Objects → drag **Text** to the **bottom edge** → *Shares of valid 2025 bike trips (cleaned; e-scooters excluded). Trips, not riders. Times: Chicago local. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement). Method & SQL: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis* (size 9).
-7. **Chart titles:** double-click each title → *When weekday trips start (% of each rider type's weekday trips)* · *Trips by day of week (% of each rider type's trips)* · *Trips by month (% of each rider type's trips)*.
-8. **Legends:** keep **one** colour legend (v1 removed all of them — fixed in Part G, Tab: dashboard, step 3).
+6. **Footnote:** Objects → drag **Text** to the **bottom edge** → type two lines (size 9):
+   - *Each colour adds up to 100%: bars and lines show the share of the rider type's own trips.*
+   - *Shares of valid 2025 bike trips (cleaned; e-scooters excluded). Trips, not riders. Times: Chicago local. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement). Method & SQL: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis*
+7. **Chart titles:** double-click each title → *Weekday trips by start hour* · *Trips by day of week* · *Trips by month*. (The left axis already says what the % is; the footnote says each colour adds up to 100%.)
+8. **Legends:** keep **one** colour legend (v1 removed all of them — fixed in Part G, Tab: dashboard, step 4).
 9. **Name:** double-click the dashboard tab → `Level 1 - Casual vs member`.
 10. **Check on the dashboard:** hour 17 casual 11.0%, Saturday casual 20.6%, August casual 16.9%.
 11. **Publish:** **File → Save to Tableau Public As…** → sign in → `Cyclistic - Level 1: How casual riders and members ride (2025)` → Save. Everything on Tableau Public is public (data included — aggregates only, allowed).
@@ -148,6 +150,7 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 2. **Remove repeated labels:** at the top of the chart, right-click the `member_casual` label → untick **Show Header**. The *casual / member* labels under the bars disappear.
 3. **Remove field label:** right-click the remaining grey label at the top → **Hide Field Labels for Columns**.
 4. **Rename share:** in the Data pane, right-click `Share of rider type` → **Rename** → `% of trips` → **Enter**. The left axis title changes here *and* on the Month tab.
+5. **Rename rider type:** in the Data pane, right-click `member_casual` → **Rename** → `Rider type` → **Enter**. The legend title on the dashboard changes too; calculated fields update automatically.
 
 **Tab: Month**
 1. **Open the tab:** click **Month** at the bottom.
@@ -160,27 +163,54 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 
 **Tab: dashboard (Level 1 - Casual vs member)**
 1. **Open the tab:** click the dashboard tab at the bottom.
-2. **Chart titles:** double-click each title and set:
-   - *When weekday trips start, by hour 0–23, Chicago time (% of each rider type's weekday trips)*
-   - *Trips by day of week (% of each rider type's trips)*
-   - *Trips by month (% of each rider type's trips)*
-3. **Colour legend:** click once on the **Weekday hours** chart (a grey border appears) → click **▼** on the border's top-right edge → **Legends → Color Legend (member_casual)** → drag the legend to the top right, under the headline.
-4. **Republish:** menu **File → Save to Tableau Public** (saves over v1, same name).
-5. **Check:** titles in plain words · hours 0–23 · month names January–December · legend shows casual = blue, member = orange · hour 17 casual **11.0%** · Saturday casual **20.6%** · August casual **16.9%**.
+2. **Short chart titles:** double-click each title → **Ctrl+A** → type the new title → **OK**:
+   - *Weekday trips by start hour*
+   - *Trips by day of week*
+   - *Trips by month*
+3. **Footnote first line:** double-click the footnote → click at the very start → type *Each colour adds up to 100%: bars and lines show the share of the rider type's own trips.* → **Enter** (new line) → **OK**. The full final footnote is in Part F step 6.
+4. **Colour legend:** click once on the **Weekday hours** chart (a grey border appears) → click **▼** on the border's top-right edge → **Legends → Color Legend (Rider type)** → drag the legend to the top right, next to the headline.
+5. **Republish:** menu **File → Save to Tableau Public** (saves over v1, same name).
+6. **Check:** short titles · hours 0–23 · month names Jan–Dec · legend titled **Rider type**: casual = blue, member = orange · footnote starts with *Each colour adds up to 100%* · hour 17 casual **11.0%** · Saturday casual **20.6%** · August casual **16.9%**. ✅ checked 2026-12-01 (v2).
 
 **If something looks wrong**
 | You see | Cause | Fix |
 |---|---|---|
-| Can't rename the hour label | Discrete pills have a field label, not an axis title | Hide it (Weekday hours step 4); the chart title carries the unit |
+| Can't rename the hour label | Discrete pills have a field label, not an axis title | Hide it (Weekday hours step 4); the title says *by start hour* and the footnote says Chicago time |
 | No **Rename** in the menu | Right-clicked a pill or the chart, not the Data pane | Right-click the field in the **Data pane** (left list) |
 | A chart became bars after switching to Discrete or adding the date | Discrete fields default to bars | Weekday hours step 3 / Month step 5 |
 | `month_start` has an **Abc** icon, not a calendar | Read as text | Data pane → right-click `month_start` → **Change Data Type → Date** |
 | Only one point, labelled *2025* | Month step 4 not done (still YEAR) | Pill **▼ → Month** from the upper list |
 | 24 months / two years | `trip_year` filter lost | Re-add `trip_year` filter = 2025 |
-| No **Legends** option | Chart not selected | Dashboard step 3: click the chart first so its grey border shows |
+| No **Legends** option | Chart not selected | Dashboard step 4: click the chart first so its grey border shows |
+| Legend still says `member_casual` | Rename not saved | Day of week step 5, press **Enter** |
+| Title box shows `<Sheet Name>` | Default title text | **Ctrl+A** and type the full title over it |
 | Check values changed | Renaming never changes values — a filter was lost | Re-check `trip_year` = 2025 (and `is_weekend` = false on Weekday hours) |
 
 ---
 
-## Part H — Phone layout
-_To add after Part G is done — a phone layout copies the desktop dashboard. v1 was unusable at phone width (375 px: charts collapse, titles overlap)._
+## Part H — Phone layout ✅ phone view confirmed on a real phone 2026-12-01
+
+**Why:** v1 was unusable at phone width (375 px: charts collapse, titles overlap). A phone layout stacks the same charts vertically so the page scrolls.
+
+**Tab: dashboard (Level 1 - Casual vs member)**
+1. **Open the tab:** click the dashboard tab at the bottom.
+2. **Device Preview:** in the left **Dashboard** pane, at the top, click **Device Preview**.
+3. **Choose phone:** in the grey bar that appears above the dashboard, **Device type → Phone**.
+4. **Add the layout:** click **Add Phone Layout** (top right of the left pane). A **Phone** entry appears in the left pane under *Default*.
+5. **Take control of the layout:** with **Phone** selected, change **Layout** from *Automatic* to **Custom**. If you don't see this option, skip — your version is already custom.
+6. **Stack in this order:** in the left pane, open the **Layout** tab → **Item hierarchy** → drag the items into this order, top to bottom: headline text → legend → Weekday hours → Day of week → Month → footnote text.
+7. **Fit each chart:** click a chart → **Layout** tab → **Fit: Fit Width** → **Height: 350**. Do this for all 3 charts.
+8. **Fit the text:** click the headline → **Fit Width**; same for the footnote and the legend.
+9. **Preview:** scroll the phone preview top to bottom — every chart has its title, the lines/bars are visible, the legend sits above the first chart.
+10. **Exit preview:** click **Device Preview** again. Your desktop layout is unchanged.
+11. **Republish:** menu **File → Save to Tableau Public**.
+12. **Check on a real phone:** open the dashboard link on your phone → scroll → hover is a tap: tap hour 17 on the casual line → **11.0%**.
+
+**If something looks wrong**
+| You see | Cause | Fix |
+|---|---|---|
+| No **Add Phone Layout** button | Device Preview not on, or Phone not chosen | Steps 2–3 |
+| Desktop dashboard changed too | Edited while **Default** was selected | Select **Phone** in the left pane before steps 5–8 |
+| A chart is missing on the phone | Item removed from the phone layout | Drag the sheet from the left pane into the phone canvas |
+| Charts still squashed | Height too small | Step 7: raise Height to 400 |
+| Phone link still shows the old view | Not republished, or browser cache | Step 11, then refresh on the phone |

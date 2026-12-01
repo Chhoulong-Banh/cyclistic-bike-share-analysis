@@ -15,6 +15,7 @@ Tags: **[E]** number from a saved query · **[A]** analyst interpretation
 
 Source: [`sql/04_analyse_l1.sql`](../sql/04_analyse_l1.sql) · run 2026-12-01 on Azure PostgreSQL 18.6 · built-in checks 3a–3d passed (summary = all 10,983,564 clean trips, medians verified).
 Dashboard data: [`exports/`](../exports/) via [`scripts/04_export_l1.py`](../scripts/04_export_l1.py), exported 2026-12-01 (40,394 + 28 rows; recomputing §1.1 from the CSVs gives the same values).
+Dashboard: [Tableau Public — Level 1](https://public.tableau.com/app/profile/chhoulong.banh/viz/Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember) (v2, 2026-12-01; check values match §1.2).
 
 ### 1.1 H3 verdict — not confirmed (2 of 3 parts pass) [E]
 | Part | Casual | Member | Gap | Rule (charter §6) | Result |

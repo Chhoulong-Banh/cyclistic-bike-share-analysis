@@ -8,9 +8,9 @@ _To be filled with verified numbers on completion (see plan, Section 1)._
 > **Plan:** [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) is the source of truth.
 > **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (stability check only).
 >
-> **Dashboard (Level 1, v1 — fixes in progress):** [Tableau Public](https://public.tableau.com/app/profile/chhoulong.banh/viz/Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember)
+> **Dashboard (Level 1):** [Tableau Public](https://public.tableau.com/app/profile/chhoulong.banh/viz/Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember)
 >
-> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Next: Analyse (Level 1). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
+> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Next: Level 2 (member-like casual trip segments). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
 
 ## Role
 **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
@@ -79,7 +79,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `exports/l1_ride_length.csv` | Ride-length quartiles per year × rider type × slice | Share |
 | **AI evidence** | | |
 | [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
-| [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, `03_process.md`, …) | All |
+| [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, `03_process.md`, `04_analyse.md`, `05_share.md`, …) | All |
 | [`docs/before_after_v1_v2.md`](docs/before_after_v1_v2.md) | v1 vs v2 comparison: method, proof, where AI helped / was wrong | Prepare → |
 | **Config** | | |
 | `requirements.txt` | Python packages and which script uses each | All |
