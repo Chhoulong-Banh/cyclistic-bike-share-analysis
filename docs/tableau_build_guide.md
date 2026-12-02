@@ -1,6 +1,6 @@
 # Tableau Build Guide — Dashboard Page 1 (Level 1)
 
-Status: **Sheets 1–3 checked · dashboard v2 published and checked · phone layout confirmed on a real phone (2026-12-01)**
+Status: **Page 1: sheets 1–3 checked, published, phone layout confirmed (2026-12-01) · Page 2: sheets 4–5 checked (2026-12-02); sheet 6 and layout to follow**
 Tool: **Tableau Public desktop app** (Windows). The browser editor has fewer menus — differences noted where known.
 Data: `exports/l1_trip_counts.csv` (+ `exports/l1_ride_length.csv` for medians), made by `scripts/04_export_l1.py` (SETUP step 11).
 
@@ -214,3 +214,78 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 | A chart is missing on the phone | Item removed from the phone layout | Drag the sheet from the left pane into the phone canvas |
 | Charts still squashed | Height too small | Step 7: raise Height to 400 |
 | Phone link still shows the old view | Not republished, or browser cache | Step 11, then refresh on the phone |
+
+---
+
+# Dashboard page 2 (Level 2)
+Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l2_scorecard.csv`, made by `scripts/05_export_l2.py` (SETUP step 13). Check values come from [`analysis_results.md`](analysis_results.md) §2.
+
+## Part I — Connect the page 2 data ✅ done 2026-12-02
+
+**Tab: any worksheet**
+1. **Open your workbook:** in Tableau Public desktop, menu **File → Open from Tableau Public…** → sign in → choose *Cyclistic - Level 1: How casual riders and members ride (2025)*. Skip if it's already open.
+2. **Add the segment file:** menu **Data → New Data Source → Text file** → `exports\l2_segment_sizes.csv` → **Open**.
+3. **Add the station file:** repeat step 2 with `exports\l2_station_stats.csv`.
+4. **Add the scorecard file:** repeat step 2 with `exports\l2_scorecard.csv`.
+5. **Check:** open any worksheet → the top of the **Data pane** lists your Level 1 file **and** the 3 new files. Clicking a name switches the fields shown below it.
+
+## Part J — Sheet 4 "Segments" ✅ checked 2026-12-02
+
+**Shows:** for each segment, % of casual trips vs % of member trips (2025), with both H1 windows.
+
+**Tab: new worksheet**
+1. **New sheet:** click the **New Worksheet** icon at the bottom.
+2. **Pick the data:** at the top of the Data pane, click **l2_segment_sizes**.
+3. **Create the share:** menu **Analysis → Create Calculated Field…** → name `% of rider type's trips` → formula
+   `SUM([trips]) / SUM([rider_type_trips])` → **OK**.
+4. **Format as %:** right-click `% of rider type's trips` in the Data pane → **Default Properties → Number Format… → Percentage → 1 decimal** → **OK**.
+5. **Create the label:** **Analysis → Create Calculated Field…** → name `Segment label` → formula
+   `[segment] + IF [h1_window] = "n/a" THEN "" ELSE " (" + [h1_window] + ")" END` → **OK**.
+6. **Segments down the side:** drag `Segment label` to **Rows**.
+7. **Casual and member side by side:** drag `member_casual` to **Rows** too, to the **right of** `Segment label`.
+8. **Share across:** drag `% of rider type's trips` to **Columns**.
+9. **Colour:** drag `member_casual` onto **Color** (Marks card).
+10. **2025 only:** drag `trip_year` to **Filters** → *All values* → **Next** → min **2025**, max **2025** → **OK**.
+11. **Segment order:** `Segment label` pill **▼ → Sort…** → Sort By **Field** → **Ascending** → Field Name **seg_order**, Aggregation **Minimum** → close.
+12. **Hide repeated labels:** right-click any *casual* label next to the bars → untick **Show Header**.
+13. **Legend title:** in the Data pane, right-click `member_casual` → **Rename** → `Rider type` → **Enter**. The legend now reads **Rider type**, like page 1 (this file has its own copy of the field).
+14. **Check:** hover the bars → S1 *(decided 7-9 / 16-18)* casual **25.4%** · S1 *(literal 7-8 / 16-17)* casual **17.3%** · Unique total *(decided)* casual **33.5%** · Unique total *(literal)* casual **26.6%** · S4 *(decided)* member **9.9%**. ✅ matched 2026-12-02.
+15. **Rename:** double-click the sheet tab → `Segments`.
+
+**If something looks wrong**
+| You see | Cause | Fix |
+|---|---|---|
+| Shares over 100% or about 2× too high | `trip_year` filter missing (both years added together) | Step 10 |
+| One bar per segment with two colours stacked | `member_casual` not on Rows | Step 7 |
+| Calculated field shows an error | Typo, or a field name differs | Copy the formula exactly; field names must match the Data pane |
+| Segments in alphabetical order | Sort not set | Step 11 |
+| Fields from the Level 1 file are listed | Wrong data source selected | Step 2 |
+
+## Part K — Sheet 5 "Member-heavy stations" ✅ checked 2026-12-02
+
+**Shows:** the 22 stations in the H2 set (busiest 50 with member share ≥ 70%), by casual trips, 2025.
+
+**Tab: new worksheet**
+1. **New sheet:** click the **New Worksheet** icon at the bottom.
+2. **Pick the data:** at the top of the Data pane, click **l2_station_stats**. The field list below now shows `station`, `trips_casual`, `in_h2_set` and others.
+3. **Member-heavy only:** drag `in_h2_set` to **Filters** → tick only **true** → **OK**. Nothing changes on the canvas yet — that's normal; filters only decide which rows will show.
+4. **2025 only:** drag `trip_year` to **Filters** → *All values* → **Next** → min **2025**, max **2025** → **OK**. Still nothing on the canvas; two pills now sit in the Filters box.
+5. **Stations down the side:** drag `station` from the Data pane onto the **Rows** shelf (the strip labelled *Rows* at the top).
+   - Tableau may warn that `station` has **more than 1,000 members**. This is a speed warning, not an error: it counts every station name in the file before applying your filters. Click **Add all members** (or **OK**).
+   - You should then see **22 station names** down the left, each followed by "Abc" (no numbers yet).
+6. **Casual trips across:** drag `trips_casual` onto the **Columns** shelf. It shows as `SUM(trips_casual)` — correct here, one row per station. The "Abc" turns into **horizontal bars**, one per station.
+7. **Biggest first:** `station` pill **▼ → Sort…** → Sort By **Field** → **Descending** → Field Name **trips_casual**, Aggregation **Sum** → close. The longest bar moves to the top.
+8. **Numbers on the bars — optional:** drag `trips_casual` onto **Label** (Marks card).
+9. **Check:** status bar at the bottom left says **22 marks** · top bar **Kingsbury St & Kinzie St 17,634** · second **Clark St & Elm St 16,653** · bottom **Franklin St & Monroe St 6,798**. ✅ matched 2026-12-02.
+10. **Rename:** double-click the sheet tab → `Member-heavy stations`.
+
+**If something looks wrong**
+| You see | Cause | Fix |
+|---|---|---|
+| Warning: more than 1,000 members, when adding `station` | Tableau counts all names in the file first | Click **Add all members** — the filters still apply (step 5) |
+| Hundreds of station names after the warning | A filter isn't working | Filters box: **▼ on `in_h2_set` → Edit Filter…** → only **true** ticked; **▼ on `trip_year` → Edit Filter…** → range 2025 to 2025 |
+| Station names appear as colours, or in the Filters box | `station` dropped on the wrong shelf | Drag that pill off (drop it outside the shelves), then drop `station` on **Rows** |
+| 40 marks, or values about double | Both years included | Step 4 |
+| Bars in alphabetical order | Sort not set | Step 7 |
+| No `in_h2_set` field | Wrong data source | Step 2 |
+
