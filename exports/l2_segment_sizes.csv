@@ -1,0 +1,33 @@
+trip_year,member_casual,seg_order,segment,h1_window,trips,rider_type_trips
+2024,casual,1,S1 When: weekday rush hours,decided 7-9 / 16-18,497493,1998645
+2024,casual,2,S1 When: weekday rush hours,literal 7-8 / 16-17,340567,1998645
+2024,casual,3,S2 Where: H2 station set,n/a,210661,1998645
+2024,casual,4,S3 Route: member corridor,n/a,47298,1998645
+2024,casual,5,S4 Where + when,decided 7-9 / 16-18,78326,1998645
+2024,casual,6,S4 Where + when,literal 7-8 / 16-17,57703,1998645
+2024,casual,7,Unique total: any segment,decided 7-9 / 16-18,652596,1998645
+2024,casual,8,Unique total: any segment,literal 7-8 / 16-17,516293,1998645
+2024,member,1,S1 When: weekday rush hours,decided 7-9 / 16-18,1338680,3585096
+2024,member,2,S1 When: weekday rush hours,literal 7-8 / 16-17,975909,3585096
+2024,member,3,S2 Where: H2 station set,n/a,614784,3585096
+2024,member,4,S3 Route: member corridor,n/a,224627,3585096
+2024,member,5,S4 Where + when,decided 7-9 / 16-18,333156,3585096
+2024,member,6,S4 Where + when,literal 7-8 / 16-17,254854,3585096
+2024,member,7,Unique total: any segment,decided 7-9 / 16-18,1744697,3585096
+2024,member,8,Unique total: any segment,literal 7-8 / 16-17,1460228,3585096
+2025,casual,1,S1 When: weekday rush hours,decided 7-9 / 16-18,486091,1915756
+2025,casual,2,S1 When: weekday rush hours,literal 7-8 / 16-17,332381,1915756
+2025,casual,3,S2 Where: H2 station set,n/a,226128,1915756
+2025,casual,4,S3 Route: member corridor,n/a,28651,1915756
+2025,casual,5,S4 Where + when,decided 7-9 / 16-18,82512,1915756
+2025,casual,6,S4 Where + when,literal 7-8 / 16-17,61406,1915756
+2025,casual,7,Unique total: any segment,decided 7-9 / 16-18,641409,1915756
+2025,casual,8,Unique total: any segment,literal 7-8 / 16-17,508805,1915756
+2025,member,1,S1 When: weekday rush hours,decided 7-9 / 16-18,1344294,3484067
+2025,member,2,S1 When: weekday rush hours,literal 7-8 / 16-17,985737,3484067
+2025,member,3,S2 Where: H2 station set,n/a,685829,3484067
+2025,member,4,S3 Route: member corridor,n/a,121819,3484067
+2025,member,5,S4 Where + when,decided 7-9 / 16-18,345753,3484067
+2025,member,6,S4 Where + when,literal 7-8 / 16-17,269479,3484067
+2025,member,7,Unique total: any segment,decided 7-9 / 16-18,1734151,3484067
+2025,member,8,Unique total: any segment,literal 7-8 / 16-17,1451868,3484067

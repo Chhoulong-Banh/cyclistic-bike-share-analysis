@@ -274,7 +274,7 @@ Expected output: no `STOPPED:` line, then 8 result tables, L2-1 … L2-8. Your n
 - Re-running is safe: only the three `l2_` tables are rebuilt; `clean.trips` is never changed. Re-run only if `clean.trips` is rebuilt or a Level 2 definition changes (Decision Log).
 
 ## 13. Export Level 2 for Tableau (Share)
-Writes the three Level 2 summary tables to `exports/` as CSV. Read-only in the database; refuses to export if the tables no longer match `clean.trips`; a failed run leaves the old files unchanged.
+Writes the three Level 2 summary tables, plus two ready-to-chart files (segment sizes, scorecard), to `exports/` as CSV. Read-only in the database; refuses to export if the tables no longer match `clean.trips`; a failed run leaves the old files unchanged.
 
 **🪟 Windows**
 ```
@@ -289,6 +289,8 @@ Expected output (actual run, 2026-12-02):
 exports/l2_segment_counts.csv: 84 rows, 10,983,564 trips (= clean.trips ✅)
 exports/l2_station_stats.csv: 3,708 rows (stations per year, 50 flagged top-50 each ✅)
 exports/l2_member_corridors.csv: 244 rows (member corridors only) ✅
+exports/l2_segment_sizes.csv: 32 rows (8 segments per year × rider type) ✅
+exports/l2_scorecard.csv: 12 rows (6 verdicts per year) ✅
 ```
 - Re-run after any re-run of step 12. Unchanged data gives identical files.
 

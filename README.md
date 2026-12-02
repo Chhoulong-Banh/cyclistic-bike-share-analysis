@@ -82,6 +82,8 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `exports/l2_segment_counts.csv` | Trips per year × rider type × segment flags (S1–S4, any segment, coverage) | Share |
 | `exports/l2_station_stats.csv` | Trips per station per year (either end), rank, top-50 and H2-set flags, member share | Share |
 | `exports/l2_member_corridors.csv` | Member corridors per year (≥ 1,000 trips, member share ≥ 70%) | Share |
+| `exports/l2_segment_sizes.csv` | Ready to chart: trips per year × rider type × segment (S1–S4, unique total), decided and literal H1 window | Share |
+| `exports/l2_scorecard.csv` | Ready to chart: every hypothesis verdict for 2024 and 2025 (computed in SQL), held/shifted | Share |
 | **AI evidence** | | |
 | [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
 | [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, `03_process.md`, `04_analyse.md`, `05_share.md`, …) | All |

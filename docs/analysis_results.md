@@ -138,7 +138,15 @@ Definitions: fixed in the MASTER_PLAN Decision Log on 2026-12-02, before the run
 | Overlap S2 and S3 | 16,949 | 0.9 | 2.1 |
 
 Coverage: 90.1% of casual trips have a station at one end or both; 62.8% can be judged on corridors (both stations, not a round trip).
-_Pending: literal-window sensitivity for S4 and the unique total (L2-5b)._
+**Literal-window sensitivity** (hours 7–8, 16–17; source [`exports/l2_segment_sizes.csv`](../exports/l2_segment_sizes.csv) via [`scripts/05_export_l2.py`](../scripts/05_export_l2.py), 2026-12-02):
+
+| Segment | Casual trips | % of casual trips | % of member trips |
+|---|---:|---:|---:|
+| S1 When (literal) | 332,381 | 17.3 | 28.3 |
+| S4 Where + when (literal) | 61,406 | 3.2 | 7.7 |
+| Unique total (literal) | 508,805 | 26.6 | 41.7 |
+
+The unique total is 26.6% with the literal window and 33.5% with the decided window, so any headline uses the range or states both.
 
 ### 2.3 Where — the H2 station set (2025) [E]
 | Rank (of 50 busiest) | Station | Trips (all) | Casual trips | Member share |

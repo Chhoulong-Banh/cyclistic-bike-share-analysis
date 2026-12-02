@@ -136,3 +136,15 @@ Joined on `ride_id` + `src_file`. In all 5: clean start time = raw start time, a
 **Known definitions, recorded not changed**
 - Weekdays include US public holidays (e.g. 4 July). Small effect; stated with H1.
 - Trip times assumed Chicago local time [A] — standard for this source and consistent with R7 (no trips in the non-existent spring hour).
+
+## 11. Known issues found after Process (exploration of exports, 2026-12-02)
+Found by profiling the exported summaries; **recorded, not changed** — none affects a verdict.
+
+| Issue | Size | Effect | Decision |
+|---|---|---|---|
+| Station spelling variants in the same year (e.g. "Navy Pier" / "NAVY PIER", "Leavitt St & North Ave" / "Leavitt St/North Ave", names with and without "*") | 2025: 20 groups, 26,440 trips under the minor spelling (0.3%); 2024: 6 groups, 46,943 | H2 station set unchanged (2025 rank-50 cut-off 34,792 trips; no merged variant reaches it); corridors may be slightly undercounted | Not merged: a "*" name may be a separate dock — merges need evidence (§5b rule) |
+| Possible operational names not in `ref.station_map`: "Hastings LWS", "NEW HASTINGS " | 661 + 42 trips (≈ 0.006%) | Negligible | Not excluded; candidates if `clean.trips` is ever rebuilt |
+| Station names with stray spaces | 13 names | Counted as separate names | As above |
+| E-bike trips without a start station | 31.7% of 2025 e-bike trips (0% for classic bikes) | Limits station and corridor coverage (§2 coverage lines) | Stated with every station-based result |
+
+Source: profiling of `exports/l2_station_stats.csv` and `exports/l1_trip_counts.csv`, 2026-12-02.
