@@ -1,6 +1,6 @@
 # Analysis Results — Cyclistic Case Study
 
-Status: **Level 1 recorded** · Level 2, Level 3 and the 2024 stability table to come
+Status: **Levels 1 and 2 recorded, with the 2024 stability table** · Level 3 to come
 Tags: **[E]** number from a saved query · **[A]** analyst interpretation
 
 **Rules for every number in this file**
@@ -110,8 +110,112 @@ H3 needed all three parts. The duration threshold stays as set before the data; 
 
 ---
 
-## 2. Level 2 — Member-like casual trip segments
-_To come: H1 and H2 verdicts, segment sizes as share of casual trips._
+## 2. Level 2 — Which casual trips already look like member trips? (2025)
 
-## 3. Stability — 2024 beside 2025
-_To come: H1–H3 metrics for 2024, each marked held / shifted (charter §5)._
+Source: [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql) · run 2026-12-02 on Azure PostgreSQL 18.6 · built-in checks 4a–4g passed (all 10,983,564 clean trips covered).
+Definitions: fixed in the MASTER_PLAN Decision Log on 2026-12-02, before the run — H1 window, corridor rule, segments S1–S4, H2 denominator.
+
+### 2.1 Verdicts [E]
+| Hypothesis | Measure | Casual | Member | Rule (charter §6) | Result |
+|---|---|---:|---:|---|---|
+| **H1** — decided window (hours 7–9, 16–18) | Weekday trips starting in the window | 25.4% | 38.6% | casual ≥ 20% | **PASS** |
+| H1 — literal window (hours 7–8, 16–17), sensitivity | same | 17.3% | 28.3% | casual ≥ 20% | FAIL |
+| **H2** | Trips starting or ending at the 22 member-heavy stations among the 50 busiest | 11.8% | 19.7% | casual ≥ 15% of all casual trips | **FAIL** |
+
+- H1 passes only under the window decided **after** the Level 1 hour profile was seen; under the literal window it fails. Both are reported together.
+- H2 also fails among casual trips that have a station (13.1%; station coverage 90.1%), so the denominator choice did not decide the result.
+
+### 2.2 Segments [E]
+| Segment | Casual trips | % of casual trips | % of member trips |
+|---|---:|---:|---:|
+| S1 When: weekday 7–9 / 16–18 | 486,091 | 25.4 | 38.6 |
+| S2 Where: H2 station set | 226,128 | 11.8 | 19.7 |
+| S3 Route: member corridor | 28,651 | 1.5 | 3.5 |
+| **S4 Where + when: S1 and (S2 or S3)** | **82,512** | **4.3** | **9.9** |
+| **Unique total: S1 or S2 or S3** | **641,409** | **33.5** | **49.8** |
+| Overlap S1 and S2 | 78,598 | 4.1 | 9.4 |
+| Overlap S1 and S3 | 9,715 | 0.5 | 1.4 |
+| Overlap S2 and S3 | 16,949 | 0.9 | 2.1 |
+
+Coverage: 90.1% of casual trips have a station at one end or both; 62.8% can be judged on corridors (both stations, not a round trip).
+_Pending: literal-window sensitivity for S4 and the unique total (L2-5b)._
+
+### 2.3 Where — the H2 station set (2025) [E]
+| Rank (of 50 busiest) | Station | Trips (all) | Casual trips | Member share |
+|---:|---|---:|---:|---:|
+| 1 | Kingsbury St & Kinzie St | 79,491 | 17,634 | 77.8% |
+| 6 | Clinton St & Washington Blvd | 60,561 | 10,654 | 82.4% |
+| 7 | Clark St & Elm St | 57,992 | 16,653 | 71.3% |
+| 8 | Canal St & Madison St | 57,725 | 14,034 | 75.7% |
+| 9 | Clinton St & Madison St | 57,288 | 13,098 | 77.1% |
+| 13 | Wells St & Elm St | 52,058 | 15,188 | 70.8% |
+| 15 | State St & Chicago Ave | 51,317 | 13,379 | 73.9% |
+| 16 | Wells St & Huron St | 48,406 | 14,117 | 70.8% |
+| 18 | Clinton St & Jackson Blvd | 46,616 | 10,751 | 76.9% |
+| 22 | Canal St & Adams St | 42,723 | 9,246 | 78.4% |
+| 26 | Daley Center Plaza | 42,422 | 10,453 | 75.4% |
+| 29 | University Ave & 57th St | 41,189 | 9,320 | 77.4% |
+| 31 | Desplaines St & Kinzie St | 40,489 | 11,044 | 72.7% |
+| 32 | Orleans St & Merchandise Mart Plaza | 39,795 | 10,647 | 73.2% |
+| 37 | Kingsbury St & Erie St | 38,558 | 8,661 | 77.5% |
+| 41 | Larrabee St & Kingsbury St | 36,951 | 7,772 | 79.0% |
+| 43 | Broadway & Waveland Ave | 36,344 | 10,042 | 72.4% |
+| 44 | Clark St & Lake St | 36,296 | 10,509 | 71.0% |
+| 45 | Clinton St & Lake St | 36,010 | 8,107 | 77.5% |
+| 47 | Franklin St & Monroe St | 35,565 | 6,798 | 80.9% |
+| 49 | Green St & Madison St | 35,276 | 10,008 | 71.6% |
+| 50 | Ellis Ave & 60th St | 34,792 | 7,632 | 78.1% |
+
+### 2.4 Route — member corridors (2025) [E]
+90 corridors meet the rule (≥ 1,000 trips, member share ≥ 70%). The 20 with most casual trips:
+
+| Station A | Station B | Trips (all) | Casual trips | Member share |
+|---|---|---:|---:|---:|
+| Ellis Ave & 55th St | Ellis Ave & 60th St | 8,673 | 1,974 | 77.2% |
+| Ellis Ave & 60th St | University Ave & 57th St | 7,546 | 1,421 | 81.2% |
+| Kimbark Ave & 53rd St | University Ave & 57th St | 3,983 | 1,103 | 72.3% |
+| Ellis Ave & 55th St | Kimbark Ave & 53rd St | 3,286 | 740 | 77.5% |
+| Lake Park Ave & 56th St | University Ave & 57th St | 3,104 | 719 | 76.8% |
+| Loomis St & Lexington St | Morgan St & Polk St | 3,155 | 640 | 79.7% |
+| Kimbark Ave & 53rd St | Woodlawn Ave & 58th St | 1,860 | 535 | 71.2% |
+| Blackstone Ave & 59th St | University Ave & 57th St | 3,610 | 530 | 85.3% |
+| Calumet Ave & 33rd St | State St & 33rd St | 3,022 | 521 | 82.8% |
+| Greenview Ave & Fullerton Ave | Sheffield Ave & Fullerton Ave | 1,922 | 501 | 73.9% |
+| Shore Dr & 55th St | University Ave & 57th St | 1,695 | 488 | 71.2% |
+| Desplaines St & Kinzie St | Kingsbury St & Kinzie St | 2,136 | 447 | 79.1% |
+| Wells St & Concord Ln | Wells St & Elm St | 1,989 | 444 | 77.7% |
+| Sheffield Ave & Fullerton Ave | Southport Ave & Wrightwood Ave | 2,218 | 424 | 80.9% |
+| Ellis Ave & 53rd St | University Ave & 57th St | 1,775 | 414 | 76.7% |
+| Wabash Ave & 16th St | Wabash Ave & Roosevelt Rd | 1,448 | 390 | 73.1% |
+| Ellis Ave & 55th St | Shore Dr & 55th St | 1,867 | 385 | 79.4% |
+| Dearborn Pkwy & Delaware Pl | Kingsbury St & Kinzie St | 1,297 | 375 | 71.1% |
+| Lake Park Ave & 53rd St | University Ave & 57th St | 1,247 | 368 | 70.5% |
+| Broadway & Cornelia Ave | Wilton Ave & Belmont Ave | 1,589 | 348 | 78.1% |
+
+### 2.5 What it means [A]
+1. **Timing is the strong signal; place is weak.** About a quarter of casual trips fall in rush hours (wider window), but only about 1 in 8 touch the member-heavy busy stations, against 1 in 5 for members.
+2. **The member-heavy stations form two clusters:** West Loop / River North (Clinton and Canal Streets, the commuter-rail area) and Hyde Park (around University Ave & 57th St). The top corridors are almost all in Hyde Park. Who rides them (for example students or staff) cannot be shown from trip data.
+3. **S4 is the actionable segment:** 4.3% of casual trips (82,512) combine a place and a time — rush hours at those stations or on those corridors. Small, but it is the only segment that tells marketing where *and* when.
+4. **The segments pick out member-like riding:** 33.5% of casual trips fall in at least one segment, against 49.8% of member trips. Most of the casual share comes from S1, the window-dependent part.
+
+### 2.6 Limits of these numbers
+- Station coverage 90.1%, corridor coverage 62.8% (e-bike trips often lack a station).
+- The H1 window was decided after the hour profile was seen; the literal window is reported beside it.
+- The 1,000-trip corridor floor and the 70% member share are judgement thresholds, fixed before the run.
+- Trips, not riders; member-like behaviour does not show intent to buy a membership (charter §9).
+
+## 3. Stability — 2024 beside 2025 [E]
+Source: [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql) (L2-7, L2-8) · same rules applied to each year's own data (Decision Log 2026-12-02) · held = same verdict in both years.
+
+| Measure | 2024 | Verdict | 2025 | Verdict | Status |
+|---|---:|---|---:|---|---|
+| H1 casual % in hours 7–9 / 16–18 (≥ 20) | 24.9 | PASS | 25.4 | PASS | held |
+| H1 literal, hours 7–8 / 16–17 (≥ 20) | 17.0 | FAIL | 17.3 | FAIL | held |
+| H2 casual % at H2 station set (≥ 15) | 10.5 | FAIL | 11.8 | FAIL | held |
+| H3 weekend casual % (≥ 33, gap ≥ 10) | 38.1 | PASS | 37.2 | PASS | held |
+| H3 Jun–Aug casual % (≥ 30, gap ≥ 10) | 45.4 | PASS | 47.5 | PASS | held |
+| H3 median gap, minutes (≥ 5) | 3.75 | FAIL | 3.15 | FAIL | held |
+
+H2 station set: 18 stations in 2024, 22 in 2025, 16 in both.
+Member corridors: 154 in 2024, 90 in 2025 (from [`exports/l2_member_corridors.csv`](../exports/l2_member_corridors.csv), 2026-12-02). Not one of the H1–H3 measures; recorded as context. The drop may reflect changed routes or station renaming between years (raw check R9: station IDs re-coded in 2025).
+**Interpretation [A]:** all six verdicts held, so these are lasting patterns rather than a one-year effect. The member-heavy station set shifted slightly, but most of it stayed the same.

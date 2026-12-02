@@ -10,7 +10,7 @@ _To be filled with verified numbers on completion (see plan, Section 1)._
 >
 > **Dashboard (Level 1):** [Tableau Public](https://public.tableau.com/app/profile/chhoulong.banh/viz/Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember)
 >
-> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Next: Level 2 (member-like casual trip segments). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
+> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Analyse Level 2 ✅ (segments and verdicts recorded) · Next: dashboard page 2 → **Publish milestone 2**. The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
 
 ## Role
 **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
@@ -62,12 +62,14 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `scripts/run_sql.py` | Runs a `.sql` file in the database named on its line 1 (`-- database: DB_NAME` = your project database), read-only by default — PostgreSQL's answer to `USE` | All |
 | `scripts/03_clean.py` | Runs `sql/03_clean.sql` in one transaction, checks raw = removed + kept, lists stations to review | Process |
 | `scripts/04_export_l1.py` | Exports the Level 1 summary tables to `exports/` (read-only; checks the files add up to all clean trips) | Analyse → Share |
+| `scripts/05_export_l2.py` | Exports the Level 2 summary tables to `exports/` (read-only; checks the files add up to all clean trips) | Analyse → Share |
 | **Code — SQL** (`sql/`, run in number order) | | |
 | `sql/00_schemas.sql` | Schemas: `raw` (as received), `ref` (decisions), `clean` (results, incl. Analyse summary tables `l1_*`) | Prepare |
 | `sql/01_load.sql` | Raw tables `raw.trips`, `raw.load_log` + duplicate guard (run by `00_setup_db.py`) | Prepare |
 | `sql/02_ref_station_map.sql` | Station decisions as data: exclude depots (C8), keep temporary docks, with reasons | Process |
 | `sql/03_clean.sql` | Cleaning rules C1–C8 → `clean.trips_all`, `clean.trips` (view), `clean.rule_log` | Process |
 | `sql/04_analyse_l1.sql` | Level 1: summary tables `clean.l1_trip_counts`, `clean.l1_ride_length` + built-in checks → metrics M1–M6 and H3 verdict (2025). Run with `run_sql.py --allow-write` | Analyse |
+| `sql/05_analyse_l2.sql` | Level 2: station, corridor and segment tables (`clean.l2_*`) + built-in checks 4a–4g → H1/H2 verdicts, segments S1–S4, unique total, 2024 stability. Run with `run_sql.py --allow-write` | Analyse |
 | **Code — check queries** (`sql/checks/`, read-only, run by hand) | | |
 | `sql/checks/01_load_reconciliation.sql` | Raw load complete? rows per file vs R1 → data_notes §8 | Prepare |
 | `sql/checks/02_station_review.sql` | Operational-looking station names → C8 decisions | Process |
@@ -77,6 +79,9 @@ The single list of what is in this repo. Every new file is added here in the sam
 | **Data exports** (`exports/`, for Tableau Public) | | |
 | `exports/l1_trip_counts.csv` | Trips per year × month × weekday × hour × rider type × bike type × station flags (counts only) | Share |
 | `exports/l1_ride_length.csv` | Ride-length quartiles per year × rider type × slice | Share |
+| `exports/l2_segment_counts.csv` | Trips per year × rider type × segment flags (S1–S4, any segment, coverage) | Share |
+| `exports/l2_station_stats.csv` | Trips per station per year (either end), rank, top-50 and H2-set flags, member share | Share |
+| `exports/l2_member_corridors.csv` | Member corridors per year (≥ 1,000 trips, member share ≥ 70%) | Share |
 | **AI evidence** | | |
 | [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
 | [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, `03_process.md`, `04_analyse.md`, `05_share.md`, …) | All |
@@ -89,4 +94,4 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `private/` | Personal notes, credentials (`.env`) — excluded from git | — |
 | Raw CSV files | Download from the official source (licence) — see `docs/SETUP.md` step 5 | — |
 
-**Planned, not created yet:** `sql/05_…` (Level 2 segments), `notebooks/` (analysis + viewer), `dashboard/` (Tableau links), `docs/final_report.md` (Act).
+**Planned, not created yet:** `notebooks/` (analysis + viewer), `dashboard/` (Tableau links), `docs/final_report.md` (Act).

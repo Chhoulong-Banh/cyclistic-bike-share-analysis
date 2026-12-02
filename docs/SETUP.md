@@ -258,6 +258,40 @@ exports/l1_ride_length.csv: 28 rows, 'all' slices = 10,983,564 trips ✅
 - Shares must be computed from `trip_count` (e.g. `SUM([trip_count])` as % of total per rider type), never typed in. Check: 2025 casual weekend share = 37.2% (`docs/analysis_results.md` §1.1).
 - Re-run after any re-run of step 10. Unchanged data gives identical files.
 
+## 12. Level 2 analysis (Analyse)
+Builds the station, corridor and segment tables from `clean.trips`, checks them (4a–4g), then prints the H1 and H2 verdicts, segments S1–S4, the unique total, the station and corridor lists and the 2024 stability table. One transaction: if a check fails, the file stops and the previous tables stay as they were. Roughly 10–20 min on Azure B1ms. Same style as step 10.
+
+**🪟 Windows**
+```
+python scripts\run_sql.py sql\05_analyse_l2.sql --allow-write
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/run_sql.py sql/05_analyse_l2.sql --allow-write
+```
+Expected output: no `STOPPED:` line, then 8 result tables, L2-1 … L2-8. Your numbers should match `docs/analysis_results.md` §2–§3 exactly if you use the same 24 source files.
+- `STOPPED: Check 4… failed` means a summary does not match the data — do not use the numbers; the message says which check and by how much.
+- Re-running is safe: only the three `l2_` tables are rebuilt; `clean.trips` is never changed. Re-run only if `clean.trips` is rebuilt or a Level 2 definition changes (Decision Log).
+
+## 13. Export Level 2 for Tableau (Share)
+Writes the three Level 2 summary tables to `exports/` as CSV. Read-only in the database; refuses to export if the tables no longer match `clean.trips`; a failed run leaves the old files unchanged.
+
+**🪟 Windows**
+```
+python scripts\05_export_l2.py
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/05_export_l2.py
+```
+Expected output (actual run, 2026-12-02):
+```
+exports/l2_segment_counts.csv: 84 rows, 10,983,564 trips (= clean.trips ✅)
+exports/l2_station_stats.csv: 3,708 rows (stations per year, 50 flagged top-50 each ✅)
+exports/l2_member_corridors.csv: 244 rows (member corridors only) ✅
+```
+- Re-run after any re-run of step 12. Unchanged data gives identical files.
+
 ## Troubleshooting
 | Symptom | Fix |
 |---|---|

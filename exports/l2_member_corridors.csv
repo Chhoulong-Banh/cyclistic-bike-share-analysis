@@ -1,0 +1,245 @@
+trip_year,station_a,station_b,corridor,trips_all,trips_casual,trips_member,member_share_pct
+2024,Ellis Ave & 55th St,Ellis Ave & 60th St,Ellis Ave & 55th St <-> Ellis Ave & 60th St,10543,2749,7794,73.9
+2024,Ellis Ave & 60th St,University Ave & 57th St,Ellis Ave & 60th St <-> University Ave & 57th St,10008,2080,7928,79.2
+2024,Kimbark Ave & 53rd St,University Ave & 57th St,Kimbark Ave & 53rd St <-> University Ave & 57th St,4795,1185,3610,75.3
+2024,Lake Park Ave & 56th St,University Ave & 57th St,Lake Park Ave & 56th St <-> University Ave & 57th St,4505,1153,3352,74.4
+2024,Ellis Ave & 55th St,Kimbark Ave & 53rd St,Ellis Ave & 55th St <-> Kimbark Ave & 53rd St,3682,788,2894,78.6
+2024,Blackstone Ave & 59th St,University Ave & 57th St,Blackstone Ave & 59th St <-> University Ave & 57th St,3807,763,3044,80.0
+2024,Calumet Ave & 33rd St,State St & 33rd St,Calumet Ave & 33rd St <-> State St & 33rd St,11505,694,10811,94.0
+2024,Wells St & Concord Ln,Wells St & Elm St,Wells St & Concord Ln <-> Wells St & Elm St,2544,659,1885,74.1
+2024,Kimbark Ave & 53rd St,Woodlawn Ave & 58th St,Kimbark Ave & 53rd St <-> Woodlawn Ave & 58th St,2066,569,1497,72.5
+2024,Desplaines St & Kinzie St,Kingsbury St & Kinzie St,Desplaines St & Kinzie St <-> Kingsbury St & Kinzie St,2153,556,1597,74.2
+2024,Halsted St & Maxwell St,Halsted St & Polk St,Halsted St & Maxwell St <-> Halsted St & Polk St,2693,555,2138,79.4
+2024,Sheffield Ave & Fullerton Ave,Southport Ave & Wrightwood Ave,Sheffield Ave & Fullerton Ave <-> Southport Ave & Wrightwood Ave,2233,511,1722,77.1
+2024,Halsted St & Fulton St,Kingsbury St & Kinzie St,Halsted St & Fulton St <-> Kingsbury St & Kinzie St,1672,499,1173,70.2
+2024,Blackstone Ave & 59th St,Ellis Ave & 60th St,Blackstone Ave & 59th St <-> Ellis Ave & 60th St,2420,492,1928,79.7
+2024,Greenview Ave & Fullerton Ave,Sheffield Ave & Fullerton Ave,Greenview Ave & Fullerton Ave <-> Sheffield Ave & Fullerton Ave,2404,481,1923,80.0
+2024,Canal St & Madison St,Michigan Ave & Washington St,Canal St & Madison St <-> Michigan Ave & Washington St,1860,478,1382,74.3
+2024,Federal St & Polk St,Wabash Ave & Roosevelt Rd,Federal St & Polk St <-> Wabash Ave & Roosevelt Rd,1569,459,1110,70.7
+2024,Clark St & Elm St,Wells St & Concord Ln,Clark St & Elm St <-> Wells St & Concord Ln,1836,454,1382,75.3
+2024,Loomis St & Lexington St,Morgan St & Polk St,Loomis St & Lexington St <-> Morgan St & Polk St,5165,444,4721,91.4
+2024,Wabash Ave & 16th St,Wabash Ave & Roosevelt Rd,Wabash Ave & 16th St <-> Wabash Ave & Roosevelt Rd,1819,437,1382,76.0
+2024,Cornell Ave & Hyde Park Blvd,University Ave & 57th St,Cornell Ave & Hyde Park Blvd <-> University Ave & 57th St,2331,419,1912,82.0
+2024,Ellis Ave & 55th St,Shore Dr & 55th St,Ellis Ave & 55th St <-> Shore Dr & 55th St,1514,403,1111,73.4
+2024,Michigan Ave & 18th St,Wabash Ave & Roosevelt Rd,Michigan Ave & 18th St <-> Wabash Ave & Roosevelt Rd,1437,402,1035,72.0
+2024,State St & Chicago Ave,Wells St & Elm St,State St & Chicago Ave <-> Wells St & Elm St,1639,392,1247,76.1
+2024,University Ave & 57th St,Woodlawn Ave & 55th St,University Ave & 57th St <-> Woodlawn Ave & 55th St,2061,392,1669,81.0
+2024,Ellis Ave & 55th St,Lake Park Ave & 56th St,Ellis Ave & 55th St <-> Lake Park Ave & 56th St,1715,374,1341,78.2
+2024,Ellis Ave & 53rd St,University Ave & 57th St,Ellis Ave & 53rd St <-> University Ave & 57th St,1938,371,1567,80.9
+2024,Clinton St & Washington Blvd,Larrabee St & Kingsbury St,Clinton St & Washington Blvd <-> Larrabee St & Kingsbury St,1598,370,1228,76.8
+2024,Ellis Ave & 58th St,Ellis Ave & 60th St,Ellis Ave & 58th St <-> Ellis Ave & 60th St,2918,370,2548,87.3
+2024,Broadway & Barry Ave,Broadway & Waveland Ave,Broadway & Barry Ave <-> Broadway & Waveland Ave,1564,355,1209,77.3
+2024,Blackstone Ave & 59th St,University Ave & 59th St,Blackstone Ave & 59th St <-> University Ave & 59th St,1726,354,1372,79.5
+2024,Dearborn Pkwy & Delaware Pl,LaSalle St & Illinois St,Dearborn Pkwy & Delaware Pl <-> LaSalle St & Illinois St,1217,353,864,71.0
+2024,Ellis Ave & 55th St,Ellis Ave & 58th St,Ellis Ave & 55th St <-> Ellis Ave & 58th St,1957,347,1610,82.3
+2024,Kimbark Ave & 53rd St,Woodlawn Ave & 55th St,Kimbark Ave & 53rd St <-> Woodlawn Ave & 55th St,1710,342,1368,80.0
+2024,Ashland Ave & Wrightwood Ave,Sheffield Ave & Fullerton Ave,Ashland Ave & Wrightwood Ave <-> Sheffield Ave & Fullerton Ave,1464,339,1125,76.8
+2024,Broadway & Waveland Ave,Sheridan Rd & Montrose Ave,Broadway & Waveland Ave <-> Sheridan Rd & Montrose Ave,1377,333,1044,75.8
+2024,Ellis Ave & 53rd St,Ellis Ave & 55th St,Ellis Ave & 53rd St <-> Ellis Ave & 55th St,1876,332,1544,82.3
+2024,Drexel Ave & 60th St,University Ave & 57th St,Drexel Ave & 60th St <-> University Ave & 57th St,1413,325,1088,77.0
+2024,Dearborn St & Monroe St,Federal St & Polk St,Dearborn St & Monroe St <-> Federal St & Polk St,1189,320,869,73.1
+2024,Green St & Madison St,Kingsbury St & Kinzie St,Green St & Madison St <-> Kingsbury St & Kinzie St,1372,319,1053,76.7
+2024,Clinton St & Jackson Blvd,Clinton St & Lake St,Clinton St & Jackson Blvd <-> Clinton St & Lake St,1915,318,1597,83.4
+2024,Broadway & Cornelia Ave,Wilton Ave & Belmont Ave,Broadway & Cornelia Ave <-> Wilton Ave & Belmont Ave,1762,315,1447,82.1
+2024,Clark St & Elm St,Dearborn St & Erie St,Clark St & Elm St <-> Dearborn St & Erie St,1173,311,862,73.5
+2024,Clark St & Winnemac Ave,Ravenswood Ave & Lawrence Ave,Clark St & Winnemac Ave <-> Ravenswood Ave & Lawrence Ave,2253,307,1946,86.4
+2024,Broadway & Berwyn Ave,Clark St & Berwyn Ave,Broadway & Berwyn Ave <-> Clark St & Berwyn Ave,1227,299,928,75.6
+2024,Halsted St & Maxwell St,Morgan St & Polk St,Halsted St & Maxwell St <-> Morgan St & Polk St,1564,299,1265,80.9
+2024,Broadway & Belmont Ave,Wilton Ave & Belmont Ave,Broadway & Belmont Ave <-> Wilton Ave & Belmont Ave,1725,298,1427,82.7
+2024,Lake Park Ave & 56th St,Woodlawn Ave & 58th St,Lake Park Ave & 56th St <-> Woodlawn Ave & 58th St,1230,297,933,75.9
+2024,Canal St & Madison St,LaSalle St & Jackson Blvd,Canal St & Madison St <-> LaSalle St & Jackson Blvd,1547,293,1254,81.1
+2024,Kingsbury St & Erie St,Kingsbury St & Kinzie St,Kingsbury St & Erie St <-> Kingsbury St & Kinzie St,2322,293,2029,87.4
+2024,Clarendon Ave & Gordon Ter,Sheridan Rd & Irving Park Rd,Clarendon Ave & Gordon Ter <-> Sheridan Rd & Irving Park Rd,1932,290,1642,85.0
+2024,900 W Harrison St,Loomis St & Lexington St,900 W Harrison St <-> Loomis St & Lexington St,1418,289,1129,79.6
+2024,Sheffield Ave & Waveland Ave,Sheridan Rd & Irving Park Rd,Sheffield Ave & Waveland Ave <-> Sheridan Rd & Irving Park Rd,1014,289,725,71.5
+2024,Clark St & Armitage Ave,Wells St & Concord Ln,Clark St & Armitage Ave <-> Wells St & Concord Ln,1346,288,1058,78.6
+2024,Daley Center Plaza,Federal St & Polk St,Daley Center Plaza <-> Federal St & Polk St,1345,288,1057,78.6
+2024,Pine Grove Ave & Irving Park Rd,Sheffield Ave & Waveland Ave,Pine Grove Ave & Irving Park Rd <-> Sheffield Ave & Waveland Ave,1014,288,726,71.6
+2024,Blackstone Ave & 59th St,Ellis Ave & 55th St,Blackstone Ave & 59th St <-> Ellis Ave & 55th St,1143,287,856,74.9
+2024,Ellis Ave & 55th St,University Ave & 59th St,Ellis Ave & 55th St <-> University Ave & 59th St,1419,287,1132,79.8
+2024,Ellis Ave & 58th St,Kimbark Ave & 53rd St,Ellis Ave & 58th St <-> Kimbark Ave & 53rd St,1169,287,882,75.4
+2024,Kingsbury St & Kinzie St,Wells St & Elm St,Kingsbury St & Kinzie St <-> Wells St & Elm St,1305,287,1018,78.0
+2024,Cornell Ave & Hyde Park Blvd,Ellis Ave & 55th St,Cornell Ave & Hyde Park Blvd <-> Ellis Ave & 55th St,1077,284,793,73.6
+2024,Dearborn St & Erie St,Kingsbury St & Kinzie St,Dearborn St & Erie St <-> Kingsbury St & Kinzie St,1028,283,745,72.5
+2024,Clinton St & Lake St,Kingsbury St & Kinzie St,Clinton St & Lake St <-> Kingsbury St & Kinzie St,1114,278,836,75.0
+2024,Sheridan Rd & Irving Park Rd,Sheridan Rd & Montrose Ave,Sheridan Rd & Irving Park Rd <-> Sheridan Rd & Montrose Ave,1199,278,921,76.8
+2024,Cityfront Plaza Dr & Pioneer Ct,Michigan Ave & Lake St,Cityfront Plaza Dr & Pioneer Ct <-> Michigan Ave & Lake St,1233,276,957,77.6
+2024,Woodlawn Ave & 55th St,Woodlawn Ave & 58th St,Woodlawn Ave & 55th St <-> Woodlawn Ave & 58th St,1170,275,895,76.5
+2024,Ellis Ave & 60th St,Woodlawn Ave & 58th St,Ellis Ave & 60th St <-> Woodlawn Ave & 58th St,1188,273,915,77.0
+2024,Drexel Ave & 60th St,Ellis Ave & 55th St,Drexel Ave & 60th St <-> Ellis Ave & 55th St,1376,269,1107,80.5
+2024,Kingsbury St & Kinzie St,Larrabee St & Kingsbury St,Kingsbury St & Kinzie St <-> Larrabee St & Kingsbury St,1506,269,1237,82.1
+2024,Kingsbury St & Kinzie St,Wells St & Huron St,Kingsbury St & Kinzie St <-> Wells St & Huron St,1263,268,995,78.8
+2024,Sheffield Ave & Wellington Ave,Southport Ave & Wellington Ave,Sheffield Ave & Wellington Ave <-> Southport Ave & Wellington Ave,1241,267,974,78.5
+2024,Aberdeen St & Jackson Blvd,Loomis St & Lexington St,Aberdeen St & Jackson Blvd <-> Loomis St & Lexington St,1438,265,1173,81.6
+2024,Blackstone Ave & 59th St,Ellis Ave & 58th St,Blackstone Ave & 59th St <-> Ellis Ave & 58th St,1234,265,969,78.5
+2024,Broadway & Barry Ave,Broadway & Cornelia Ave,Broadway & Barry Ave <-> Broadway & Cornelia Ave,1374,262,1112,80.9
+2024,Broadway & Barry Ave,Wilton Ave & Belmont Ave,Broadway & Barry Ave <-> Wilton Ave & Belmont Ave,1220,262,958,78.5
+2024,Broadway & Waveland Ave,Clarendon Ave & Junior Ter,Broadway & Waveland Ave <-> Clarendon Ave & Junior Ter,1413,259,1154,81.7
+2024,Clark St & Wrightwood Ave,Sheffield Ave & Fullerton Ave,Clark St & Wrightwood Ave <-> Sheffield Ave & Fullerton Ave,1491,259,1232,82.6
+2024,Ellis Ave & 55th St,University Ave & 57th St,Ellis Ave & 55th St <-> University Ave & 57th St,2332,256,2076,89.0
+2024,Clark St & Elm St,Clark St & Schiller St,Clark St & Elm St <-> Clark St & Schiller St,1376,255,1121,81.5
+2024,Kingsbury St & Erie St,Orleans St & Merchandise Mart Plaza,Kingsbury St & Erie St <-> Orleans St & Merchandise Mart Plaza,1013,254,759,74.9
+2024,Clinton St & Washington Blvd,Kingsbury St & Kinzie St,Clinton St & Washington Blvd <-> Kingsbury St & Kinzie St,2184,253,1931,88.4
+2024,Halsted St & Roscoe St,Wilton Ave & Belmont Ave,Halsted St & Roscoe St <-> Wilton Ave & Belmont Ave,1131,251,880,77.8
+2024,California Ave & Milwaukee Ave,Kedzie Ave & Palmer Ct,California Ave & Milwaukee Ave <-> Kedzie Ave & Palmer Ct,1036,248,788,76.1
+2024,Cornell Ave & Hyde Park Blvd,Kimbark Ave & 53rd St,Cornell Ave & Hyde Park Blvd <-> Kimbark Ave & 53rd St,1238,246,992,80.1
+2024,Aberdeen St & Jackson Blvd,Peoria St & Jackson Blvd,Aberdeen St & Jackson Blvd <-> Peoria St & Jackson Blvd,1234,244,990,80.2
+2024,Southport Ave & Belmont Ave,Wilton Ave & Belmont Ave,Southport Ave & Belmont Ave <-> Wilton Ave & Belmont Ave,1098,244,854,77.8
+2024,Clinton St & Jackson Blvd,Clinton St & Madison St,Clinton St & Jackson Blvd <-> Clinton St & Madison St,1339,241,1098,82.0
+2024,Broadway & Waveland Ave,Clarendon Ave & Gordon Ter,Broadway & Waveland Ave <-> Clarendon Ave & Gordon Ter,1830,238,1592,87.0
+2024,Broadway & Barry Ave,Sheffield Ave & Wellington Ave,Broadway & Barry Ave <-> Sheffield Ave & Wellington Ave,1112,237,875,78.7
+2024,Ellis Ave & 58th St,Lake Park Ave & 56th St,Ellis Ave & 58th St <-> Lake Park Ave & 56th St,1134,237,897,79.1
+2024,Halsted St & Polk St,Loomis St & Lexington St,Halsted St & Polk St <-> Loomis St & Lexington St,2903,237,2666,91.8
+2024,Clinton St & Madison St,Kingsbury St & Kinzie St,Clinton St & Madison St <-> Kingsbury St & Kinzie St,1542,234,1308,84.8
+2024,Southport Ave & Irving Park Rd,Southport Ave & Roscoe St,Southport Ave & Irving Park Rd <-> Southport Ave & Roscoe St,1230,233,997,81.1
+2024,Broadway & Barry Ave,Pine Grove Ave & Waveland Ave,Broadway & Barry Ave <-> Pine Grove Ave & Waveland Ave,1095,226,869,79.4
+2024,Kingsbury St & Kinzie St,Sedgwick St & Huron St,Kingsbury St & Kinzie St <-> Sedgwick St & Huron St,1442,225,1217,84.4
+2024,Canal St & Madison St,Wabash Ave & Adams St,Canal St & Madison St <-> Wabash Ave & Adams St,1304,220,1084,83.1
+2024,Ellis Ave & 58th St,Woodlawn Ave & 55th St,Ellis Ave & 58th St <-> Woodlawn Ave & 55th St,1005,220,785,78.1
+2024,Blackstone Ave & 59th St,Woodlawn Ave & 58th St,Blackstone Ave & 59th St <-> Woodlawn Ave & 58th St,1326,217,1109,83.6
+2024,Clinton St & Washington Blvd,State St & Kinzie St,Clinton St & Washington Blvd <-> State St & Kinzie St,1455,211,1244,85.5
+2024,Ellis Ave & 53rd St,Kimbark Ave & 53rd St,Ellis Ave & 53rd St <-> Kimbark Ave & 53rd St,1315,207,1108,84.3
+2024,Broadway & Wilson Ave,Sheridan Rd & Lawrence Ave,Broadway & Wilson Ave <-> Sheridan Rd & Lawrence Ave,1000,205,795,79.5
+2024,Loomis St & Lexington St,Wolcott Ave & Polk St,Loomis St & Lexington St <-> Wolcott Ave & Polk St,2442,205,2237,91.6
+2024,Larrabee St & Division St,Larrabee St & Kingsbury St,Larrabee St & Division St <-> Larrabee St & Kingsbury St,1087,202,885,81.4
+2024,Morgan St & Polk St,Throop St & Taylor St,Morgan St & Polk St <-> Throop St & Taylor St,1547,202,1345,86.9
+2024,Broadway & Waveland Ave,Sheridan Rd & Irving Park Rd,Broadway & Waveland Ave <-> Sheridan Rd & Irving Park Rd,1088,200,888,81.6
+2024,Dearborn Pkwy & Delaware Pl,Kingsbury St & Kinzie St,Dearborn Pkwy & Delaware Pl <-> Kingsbury St & Kinzie St,1045,200,845,80.9
+2024,Broadway & Sheridan Rd,Sheridan Rd & Irving Park Rd,Broadway & Sheridan Rd <-> Sheridan Rd & Irving Park Rd,1074,199,875,81.5
+2024,Ellis Ave & 55th St,Woodlawn Ave & 55th St,Ellis Ave & 55th St <-> Woodlawn Ave & 55th St,1141,199,942,82.6
+2024,Clinton St & Madison St,Desplaines St & Kinzie St,Clinton St & Madison St <-> Desplaines St & Kinzie St,1440,197,1243,86.3
+2024,Kimbark Ave & 53rd St,Lake Park Ave & 53rd St,Kimbark Ave & 53rd St <-> Lake Park Ave & 53rd St,1097,196,901,82.1
+2024,Clark St & Elm St,State St & Chicago Ave,Clark St & Elm St <-> State St & Chicago Ave,1333,195,1138,85.4
+2024,Clinton St & Washington Blvd,Michigan Ave & Washington St,Clinton St & Washington Blvd <-> Michigan Ave & Washington St,1491,194,1297,87.0
+2024,Racine Ave & Fullerton Ave,Sheffield Ave & Fullerton Ave,Racine Ave & Fullerton Ave <-> Sheffield Ave & Fullerton Ave,1059,194,865,81.7
+2024,Wabash Ave & 9th St,Wabash Ave & Roosevelt Rd,Wabash Ave & 9th St <-> Wabash Ave & Roosevelt Rd,1113,192,921,82.7
+2024,Clinton St & Washington Blvd,Columbus Dr & Randolph St,Clinton St & Washington Blvd <-> Columbus Dr & Randolph St,1009,189,820,81.3
+2024,MLK Jr Dr & 29th St,State St & 33rd St,MLK Jr Dr & 29th St <-> State St & 33rd St,3546,189,3357,94.7
+2024,Kingsbury St & Kinzie St,Morgan St & Lake St*,Kingsbury St & Kinzie St <-> Morgan St & Lake St*,1064,186,878,82.5
+2024,Kingsbury St & Kinzie St,Milwaukee Ave & Grand Ave,Kingsbury St & Kinzie St <-> Milwaukee Ave & Grand Ave,1052,183,869,82.6
+2024,Ravenswood Ave & Irving Park Rd,Ravenswood Ave & Lawrence Ave,Ravenswood Ave & Irving Park Rd <-> Ravenswood Ave & Lawrence Ave,1032,175,857,83.0
+2024,May St & Taylor St,Morgan St & Polk St,May St & Taylor St <-> Morgan St & Polk St,1524,172,1352,88.7
+2024,Sheffield Ave & Fullerton Ave,Sheffield Ave & Wrightwood Ave,Sheffield Ave & Fullerton Ave <-> Sheffield Ave & Wrightwood Ave,1182,170,1012,85.6
+2024,Clinton St & Jackson Blvd,Clinton St & Washington Blvd,Clinton St & Jackson Blvd <-> Clinton St & Washington Blvd,1128,169,959,85.0
+2024,University Ave & 57th St,University Ave & 59th St,University Ave & 57th St <-> University Ave & 59th St,1051,168,883,84.0
+2024,Morgan St & Polk St,Wolcott Ave & Polk St,Morgan St & Polk St <-> Wolcott Ave & Polk St,1145,161,984,85.9
+2024,Southport Ave & Irving Park Rd,Southport Ave & Waveland Ave,Southport Ave & Irving Park Rd <-> Southport Ave & Waveland Ave,1057,161,896,84.8
+2024,Sheridan Rd & Buena Ave,Sheridan Rd & Irving Park Rd,Sheridan Rd & Buena Ave <-> Sheridan Rd & Irving Park Rd,1709,158,1551,90.8
+2024,Clark St & Wrightwood Ave,Wilton Ave & Diversey Pkwy,Clark St & Wrightwood Ave <-> Wilton Ave & Diversey Pkwy,1130,152,978,86.5
+2024,Clinton St & Washington Blvd,Rush St & Hubbard St,Clinton St & Washington Blvd <-> Rush St & Hubbard St,1214,152,1062,87.5
+2024,Halsted St & Polk St,May St & Taylor St,Halsted St & Polk St <-> May St & Taylor St,2435,152,2283,93.8
+2024,Carpenter St & Huron St,Kingsbury St & Kinzie St,Carpenter St & Huron St <-> Kingsbury St & Kinzie St,1068,150,918,86.0
+2024,Southport Ave & Roscoe St,Southport Ave & Waveland Ave,Southport Ave & Roscoe St <-> Southport Ave & Waveland Ave,1242,148,1094,88.1
+2024,Columbus Dr & Randolph St,Michigan Ave & Lake St,Columbus Dr & Randolph St <-> Michigan Ave & Lake St,1189,141,1048,88.1
+2024,Pine Grove Ave & Irving Park Rd,Pine Grove Ave & Waveland Ave,Pine Grove Ave & Irving Park Rd <-> Pine Grove Ave & Waveland Ave,1224,138,1086,88.7
+2024,Pine Grove Ave & Irving Park Rd,Sheridan Rd & Irving Park Rd,Pine Grove Ave & Irving Park Rd <-> Sheridan Rd & Irving Park Rd,1327,138,1189,89.6
+2024,Clark St & Leland Ave,Ravenswood Ave & Lawrence Ave,Clark St & Leland Ave <-> Ravenswood Ave & Lawrence Ave,1258,132,1126,89.5
+2024,Clinton St & Washington Blvd,Morgan St & Lake St*,Clinton St & Washington Blvd <-> Morgan St & Lake St*,1053,126,927,88.0
+2024,Ellis Ave & 60th St,University Ave & 59th St,Ellis Ave & 60th St <-> University Ave & 59th St,1810,125,1685,93.1
+2024,Rhodes Ave & 32nd St,State St & 33rd St,Rhodes Ave & 32nd St <-> State St & 33rd St,3122,125,2997,96.0
+2024,Clinton St & Madison St,Clinton St & Tilden St,Clinton St & Madison St <-> Clinton St & Tilden St,1047,124,923,88.2
+2024,Calumet Ave & 33rd St,State St & 35th St,Calumet Ave & 33rd St <-> State St & 35th St,1726,122,1604,92.9
+2024,Calumet Ave & 33rd St,MLK Jr Dr & 29th St,Calumet Ave & 33rd St <-> MLK Jr Dr & 29th St,2301,120,2181,94.8
+2024,Halsted St & Roosevelt Rd,Morgan St & Polk St,Halsted St & Roosevelt Rd <-> Morgan St & Polk St,1099,119,980,89.2
+2024,Aberdeen St & Jackson Blvd,Morgan St & Polk St,Aberdeen St & Jackson Blvd <-> Morgan St & Polk St,1031,117,914,88.7
+2024,Halsted St & Polk St,Throop St & Taylor St,Halsted St & Polk St <-> Throop St & Taylor St,1885,114,1771,94.0
+2024,Michigan Ave & 14th St,Wabash Ave & Roosevelt Rd,Michigan Ave & 14th St <-> Wabash Ave & Roosevelt Rd,1162,114,1048,90.2
+2024,Broadway & Waveland Ave,Pine Grove Ave & Irving Park Rd,Broadway & Waveland Ave <-> Pine Grove Ave & Irving Park Rd,1031,111,920,89.2
+2024,900 W Harrison St,Morgan St & Polk St,900 W Harrison St <-> Morgan St & Polk St,1190,102,1088,91.4
+2024,Emerald Ave & 31st St,Shields Ave & 31st St,Emerald Ave & 31st St <-> Shields Ave & 31st St,1091,101,990,90.7
+2024,Clinton St & Jackson Blvd,Sangamon St & Lake St,Clinton St & Jackson Blvd <-> Sangamon St & Lake St,1191,97,1094,91.9
+2024,Indiana Ave & 31st St,MLK Jr Dr & 29th St,Indiana Ave & 31st St <-> MLK Jr Dr & 29th St,1852,91,1761,95.1
+2024,Shields Ave & 31st St,Wentworth Ave & 33rd St,Shields Ave & 31st St <-> Wentworth Ave & 33rd St,1339,79,1260,94.1
+2024,MLK Jr Dr & 29th St,Rhodes Ave & 32nd St,MLK Jr Dr & 29th St <-> Rhodes Ave & 32nd St,1857,78,1779,95.8
+2024,Shields Ave & 31st St,State St & 33rd St,Shields Ave & 31st St <-> State St & 33rd St,1083,62,1021,94.3
+2024,MLK Jr Dr & 29th St,State St & 35th St,MLK Jr Dr & 29th St <-> State St & 35th St,1155,53,1102,95.4
+2025,Ellis Ave & 55th St,Ellis Ave & 60th St,Ellis Ave & 55th St <-> Ellis Ave & 60th St,8673,1974,6699,77.2
+2025,Ellis Ave & 60th St,University Ave & 57th St,Ellis Ave & 60th St <-> University Ave & 57th St,7546,1421,6125,81.2
+2025,Kimbark Ave & 53rd St,University Ave & 57th St,Kimbark Ave & 53rd St <-> University Ave & 57th St,3983,1103,2880,72.3
+2025,Ellis Ave & 55th St,Kimbark Ave & 53rd St,Ellis Ave & 55th St <-> Kimbark Ave & 53rd St,3286,740,2546,77.5
+2025,Lake Park Ave & 56th St,University Ave & 57th St,Lake Park Ave & 56th St <-> University Ave & 57th St,3104,719,2385,76.8
+2025,Loomis St & Lexington St,Morgan St & Polk St,Loomis St & Lexington St <-> Morgan St & Polk St,3155,640,2515,79.7
+2025,Kimbark Ave & 53rd St,Woodlawn Ave & 58th St,Kimbark Ave & 53rd St <-> Woodlawn Ave & 58th St,1860,535,1325,71.2
+2025,Blackstone Ave & 59th St,University Ave & 57th St,Blackstone Ave & 59th St <-> University Ave & 57th St,3610,530,3080,85.3
+2025,Calumet Ave & 33rd St,State St & 33rd St,Calumet Ave & 33rd St <-> State St & 33rd St,3022,521,2501,82.8
+2025,Greenview Ave & Fullerton Ave,Sheffield Ave & Fullerton Ave,Greenview Ave & Fullerton Ave <-> Sheffield Ave & Fullerton Ave,1922,501,1421,73.9
+2025,Shore Dr & 55th St,University Ave & 57th St,Shore Dr & 55th St <-> University Ave & 57th St,1695,488,1207,71.2
+2025,Desplaines St & Kinzie St,Kingsbury St & Kinzie St,Desplaines St & Kinzie St <-> Kingsbury St & Kinzie St,2136,447,1689,79.1
+2025,Wells St & Concord Ln,Wells St & Elm St,Wells St & Concord Ln <-> Wells St & Elm St,1989,444,1545,77.7
+2025,Sheffield Ave & Fullerton Ave,Southport Ave & Wrightwood Ave,Sheffield Ave & Fullerton Ave <-> Southport Ave & Wrightwood Ave,2218,424,1794,80.9
+2025,Ellis Ave & 53rd St,University Ave & 57th St,Ellis Ave & 53rd St <-> University Ave & 57th St,1775,414,1361,76.7
+2025,Wabash Ave & 16th St,Wabash Ave & Roosevelt Rd,Wabash Ave & 16th St <-> Wabash Ave & Roosevelt Rd,1448,390,1058,73.1
+2025,Ellis Ave & 55th St,Shore Dr & 55th St,Ellis Ave & 55th St <-> Shore Dr & 55th St,1867,385,1482,79.4
+2025,Dearborn Pkwy & Delaware Pl,Kingsbury St & Kinzie St,Dearborn Pkwy & Delaware Pl <-> Kingsbury St & Kinzie St,1297,375,922,71.1
+2025,Lake Park Ave & 53rd St,University Ave & 57th St,Lake Park Ave & 53rd St <-> University Ave & 57th St,1247,368,879,70.5
+2025,Broadway & Cornelia Ave,Wilton Ave & Belmont Ave,Broadway & Cornelia Ave <-> Wilton Ave & Belmont Ave,1589,348,1241,78.1
+2025,Canal St & Madison St,Michigan Ave & Washington St,Canal St & Madison St <-> Michigan Ave & Washington St,1741,348,1393,80.0
+2025,Clark St & Elm St,Wells St & Huron St,Clark St & Elm St <-> Wells St & Huron St,1154,344,810,70.2
+2025,Clark St & Elm St,Wells St & Concord Ln,Clark St & Elm St <-> Wells St & Concord Ln,1178,335,843,71.6
+2025,Indiana Ave & Roosevelt Rd,Michigan Ave & 8th St,Indiana Ave & Roosevelt Rd <-> Michigan Ave & 8th St,1284,334,950,74.0
+2025,Clinton St & Washington Blvd,Larrabee St & Kingsbury St,Clinton St & Washington Blvd <-> Larrabee St & Kingsbury St,1669,330,1339,80.2
+2025,Broadway & Berwyn Ave,Clark St & Berwyn Ave,Broadway & Berwyn Ave <-> Clark St & Berwyn Ave,1665,323,1342,80.6
+2025,Drexel Ave & 60th St,University Ave & 57th St,Drexel Ave & 60th St <-> University Ave & 57th St,1174,315,859,73.2
+2025,Blackstone Ave & 59th St,Ellis Ave & 60th St,Blackstone Ave & 59th St <-> Ellis Ave & 60th St,1551,313,1238,79.8
+2025,State St & Chicago Ave,Wells St & Elm St,State St & Chicago Ave <-> Wells St & Elm St,1284,310,974,75.9
+2025,Kedzie Ave & Milwaukee Ave,St. Louis Ave & Fullerton Ave,Kedzie Ave & Milwaukee Ave <-> St. Louis Ave & Fullerton Ave,1098,307,791,72.0
+2025,University Ave & 57th St,Woodlawn Ave & 55th St,University Ave & 57th St <-> Woodlawn Ave & 55th St,1432,306,1126,78.6
+2025,Broadway & Belmont Ave,Wilton Ave & Belmont Ave,Broadway & Belmont Ave <-> Wilton Ave & Belmont Ave,1251,301,950,75.9
+2025,Kimbark Ave & 53rd St,Woodlawn Ave & 55th St,Kimbark Ave & 53rd St <-> Woodlawn Ave & 55th St,1331,300,1031,77.5
+2025,Wells St & Elm St,Wells St & Hubbard St,Wells St & Elm St <-> Wells St & Hubbard St,1110,298,812,73.2
+2025,Blackstone Ave & 59th St,University Ave & 59th St,Blackstone Ave & 59th St <-> University Ave & 59th St,1675,294,1381,82.4
+2025,Broadway & Waveland Ave,Clarendon Ave & Junior Ter,Broadway & Waveland Ave <-> Clarendon Ave & Junior Ter,1343,291,1052,78.3
+2025,Dearborn Pkwy & Delaware Pl,LaSalle St & Illinois St,Dearborn Pkwy & Delaware Pl <-> LaSalle St & Illinois St,1056,291,765,72.4
+2025,Woodlawn Ave & 55th St,Woodlawn Ave & 58th St,Woodlawn Ave & 55th St <-> Woodlawn Ave & 58th St,1154,285,869,75.3
+2025,Ashland Ave & Wrightwood Ave,Sheffield Ave & Fullerton Ave,Ashland Ave & Wrightwood Ave <-> Sheffield Ave & Fullerton Ave,1292,282,1010,78.2
+2025,Clark St & Winnemac Ave,Ravenswood Ave & Lawrence Ave,Clark St & Winnemac Ave <-> Ravenswood Ave & Lawrence Ave,2008,280,1728,86.1
+2025,Ellis Ave & 55th St,University Ave & 59th St,Ellis Ave & 55th St <-> University Ave & 59th St,1350,269,1081,80.1
+2025,Kingsbury St & Kinzie St,Larrabee St & Kingsbury St,Kingsbury St & Kinzie St <-> Larrabee St & Kingsbury St,1452,266,1186,81.7
+2025,Loomis St & Lexington St,Wolcott Ave & Polk St,Loomis St & Lexington St <-> Wolcott Ave & Polk St,2045,259,1786,87.3
+2025,Kingsbury St & Erie St,Kingsbury St & Kinzie St,Kingsbury St & Erie St <-> Kingsbury St & Kinzie St,2353,256,2097,89.1
+2025,Blackstone Ave & 59th St,Ellis Ave & 58th St,Blackstone Ave & 59th St <-> Ellis Ave & 58th St,1143,251,892,78.0
+2025,MLK Jr Dr & 29th St,State St & 33rd St,MLK Jr Dr & 29th St <-> State St & 33rd St,1188,251,937,78.9
+2025,Ellis Ave & 58th St,Kimbark Ave & 53rd St,Ellis Ave & 58th St <-> Kimbark Ave & 53rd St,1211,249,962,79.4
+2025,Federal St & Polk St,Wabash Ave & Roosevelt Rd,Federal St & Polk St <-> Wabash Ave & Roosevelt Rd,1106,249,857,77.5
+2025,Ellis Ave & 58th St,Ellis Ave & 60th St,Ellis Ave & 58th St <-> Ellis Ave & 60th St,2498,244,2254,90.2
+2025,Clarendon Ave & Gordon Ter,Sheridan Rd & Irving Park Rd,Clarendon Ave & Gordon Ter <-> Sheridan Rd & Irving Park Rd,1229,242,987,80.3
+2025,Clinton St & Jackson Blvd,Kingsbury St & Kinzie St,Clinton St & Jackson Blvd <-> Kingsbury St & Kinzie St,1428,242,1186,83.1
+2025,Clinton St & Madison St,Kingsbury St & Kinzie St,Clinton St & Madison St <-> Kingsbury St & Kinzie St,1347,242,1105,82.0
+2025,Halsted St & Fulton St,Kingsbury St & Kinzie St,Halsted St & Fulton St <-> Kingsbury St & Kinzie St,1088,239,849,78.0
+2025,Kingsbury St & Kinzie St,Wells St & Huron St,Kingsbury St & Kinzie St <-> Wells St & Huron St,1299,234,1065,82.0
+2025,Clinton St & Washington Blvd,Kingsbury St & Kinzie St,Clinton St & Washington Blvd <-> Kingsbury St & Kinzie St,1882,228,1654,87.9
+2025,Ellis Ave & 55th St,Ellis Ave & 58th St,Ellis Ave & 55th St <-> Ellis Ave & 58th St,1332,226,1106,83.0
+2025,Drexel Ave & 60th St,Ellis Ave & 55th St,Drexel Ave & 60th St <-> Ellis Ave & 55th St,1120,225,895,79.9
+2025,Ellis Ave & 60th St,Woodlawn Ave & 58th St,Ellis Ave & 60th St <-> Woodlawn Ave & 58th St,1153,218,935,81.1
+2025,Halsted St & Roscoe St,Wilton Ave & Belmont Ave,Halsted St & Roscoe St <-> Wilton Ave & Belmont Ave,1045,217,828,79.2
+2025,Larrabee St & Kingsbury St,State St & Chicago Ave,Larrabee St & Kingsbury St <-> State St & Chicago Ave,1169,217,952,81.4
+2025,Clinton St & Jackson Blvd,Clinton St & Lake St,Clinton St & Jackson Blvd <-> Clinton St & Lake St,1472,216,1256,85.3
+2025,Kingsbury St & Kinzie St,Wells St & Elm St,Kingsbury St & Kinzie St <-> Wells St & Elm St,1112,212,900,80.9
+2025,Daley Center Plaza,Federal St & Polk St,Daley Center Plaza <-> Federal St & Polk St,1187,209,978,82.4
+2025,Ellis Ave & 53rd St,Ellis Ave & 55th St,Ellis Ave & 53rd St <-> Ellis Ave & 55th St,1505,205,1300,86.4
+2025,Halsted St & Polk St,Loomis St & Lexington St,Halsted St & Polk St <-> Loomis St & Lexington St,1713,202,1511,88.2
+2025,Broadway & Waveland Ave,Clarendon Ave & Gordon Ter,Broadway & Waveland Ave <-> Clarendon Ave & Gordon Ter,1313,193,1120,85.3
+2025,Broadway & Waveland Ave,Sheridan Rd & Montrose Ave,Broadway & Waveland Ave <-> Sheridan Rd & Montrose Ave,1392,190,1202,86.4
+2025,Canal St & Madison St,LaSalle St & Jackson Blvd,Canal St & Madison St <-> LaSalle St & Jackson Blvd,1781,189,1592,89.4
+2025,Green St & Madison St,Kingsbury St & Kinzie St,Green St & Madison St <-> Kingsbury St & Kinzie St,1096,187,909,82.9
+2025,Dearborn St & Erie St,Kingsbury St & Kinzie St,Dearborn St & Erie St <-> Kingsbury St & Kinzie St,1015,174,841,82.9
+2025,Clinton St & Jackson Blvd,Clinton St & Madison St,Clinton St & Jackson Blvd <-> Clinton St & Madison St,1136,171,965,84.9
+2025,Canal St & Madison St,Wabash Ave & Adams St,Canal St & Madison St <-> Wabash Ave & Adams St,1305,169,1136,87.0
+2025,Pine Grove Ave & Irving Park Rd,Sheridan Rd & Irving Park Rd,Pine Grove Ave & Irving Park Rd <-> Sheridan Rd & Irving Park Rd,1081,168,913,84.5
+2025,State St & Chicago Ave,Wells St & Huron St,State St & Chicago Ave <-> Wells St & Huron St,1091,168,923,84.6
+2025,Clark St & Armitage Ave,Wells St & Concord Ln,Clark St & Armitage Ave <-> Wells St & Concord Ln,1086,166,920,84.7
+2025,Clinton St & Washington Blvd,State St & Kinzie St,Clinton St & Washington Blvd <-> State St & Kinzie St,1142,166,976,85.5
+2025,Ellis Ave & 53rd St,Kimbark Ave & 53rd St,Ellis Ave & 53rd St <-> Kimbark Ave & 53rd St,1262,160,1102,87.3
+2025,Blackstone Ave & 59th St,Woodlawn Ave & 58th St,Blackstone Ave & 59th St <-> Woodlawn Ave & 58th St,1030,159,871,84.6
+2025,Broadway & Sheridan Rd,Sheridan Rd & Irving Park Rd,Broadway & Sheridan Rd <-> Sheridan Rd & Irving Park Rd,1035,156,879,84.9
+2025,Clinton St & Washington Blvd,Rush St & Hubbard St,Clinton St & Washington Blvd <-> Rush St & Hubbard St,1046,151,895,85.6
+2025,Clark St & Elm St,State St & Chicago Ave,Clark St & Elm St <-> State St & Chicago Ave,1177,150,1027,87.3
+2025,Kingsbury St & Kinzie St,Sedgwick St & Huron St,Kingsbury St & Kinzie St <-> Sedgwick St & Huron St,1131,148,983,86.9
+2025,Sheridan Rd & Buena Ave,Sheridan Rd & Irving Park Rd,Sheridan Rd & Buena Ave <-> Sheridan Rd & Irving Park Rd,1386,148,1238,89.3
+2025,Ellis Ave & 55th St,University Ave & 57th St,Ellis Ave & 55th St <-> University Ave & 57th St,1600,144,1456,91.0
+2025,Ellis Ave & 60th St,University Ave & 59th St,Ellis Ave & 60th St <-> University Ave & 59th St,1564,134,1430,91.4
+2025,Southport Ave & Roscoe St,Southport Ave & Waveland Ave,Southport Ave & Roscoe St <-> Southport Ave & Waveland Ave,1270,123,1147,90.3
+2025,Clinton St & Madison St,Clinton St & Tilden St,Clinton St & Madison St <-> Clinton St & Tilden St,1067,119,948,88.8
+2025,Michigan Ave & 14th St,Wabash Ave & Roosevelt Rd,Michigan Ave & 14th St <-> Wabash Ave & Roosevelt Rd,1039,111,928,89.3
+2025,Halsted St & Polk St,May St & Taylor St,Halsted St & Polk St <-> May St & Taylor St,1103,100,1003,90.9
+2025,Rhodes Ave & 32nd St,State St & 33rd St,Rhodes Ave & 32nd St <-> State St & 33rd St,1023,85,938,91.7

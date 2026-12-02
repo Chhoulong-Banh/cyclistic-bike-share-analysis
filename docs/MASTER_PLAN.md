@@ -70,7 +70,7 @@
 | 1–2 | Prepare | Data downloaded, loaded to Postgres, `docs/data_notes.md` (source, licence, ROCCC, limitations) | Raw row count recorded per month |
 | 2–3 | Process | `sql/02_ref_station_map.sql`, `sql/03_clean.sql`, `scripts/03_clean.py` → `clean.trips`, `clean.rule_log` | Reconciliation table: raw → each rule → clean |
 | 3–4 | Analyse L1 + Share L1 | Metrics SQL, dashboard page 1, README v1 | **Publish milestone 1** |
-| 5 | Analyse L2 | Segmentation notebook section, dashboard page 2 | **Publish milestone 2** |
+| 5 | Analyse L2 | Segmentation SQL (`sql/05_analyse_l2.sql`), results §2–§3, dashboard page 2 with hypothesis scorecard | **Publish milestone 2** |
 | 6 | L3 + Act | Assumptions sheet, scenario model, test design, final report | **Publish milestone 3** |
 
 ## 6. Repo Structure
@@ -104,6 +104,10 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-02 | Dashboard page 2 includes a **hypothesis scorecard**: H1 (both windows), H2, and H3's three parts including the duration FAIL; the median gap comes from `exports/l1_ride_length.csv` | Page 1 shows only H3's passing parts (weekend, summer); every pre-set verdict, including the FAILs, belongs on the dashboard |
+| 2026-12-02 | Level 2 segmentation done in SQL (`sql/05_analyse_l2.sql`), not in a notebook as §3/§5 planned | All trips are in PostgreSQL; one SQL file per level keeps the checks next to the build; the notebook stays for the Share-phase viewer |
+| 2026-12-02 | Level 2 SQL kept in **one file**, like Level 1: `sql/05_analyse_l2.sql` builds, checks and prints the results. A build / read-only-results split was tried and reverted before commit; the recorded numbers came from that split run on 2026-12-02, and the result queries were moved back unchanged | Consistency with Level 1 (one file per level). Trade-off accepted: re-reading the results means re-running the file (~10–20 min), which is rare because the data are fixed years |
+| 2026-12-02 | **H2 verdict denominator = all 2025 casual trips** (charter §6 wording); the share among casual trips with a station, and the station coverage, are shown beside it (charter §9) | Charter §6 and §9 could be read two ways; decided before the Level 2 run. The verdict uses the literal, stricter reading |
 | 2026-12-02 | **H1 commute windows = weekday start hours 7–9 and 16–18** (07:00–09:59, 16:00–18:59). Decided **after** the Level 1 hour profile (M5) had been seen; the literal reading (hours 7–8, 16–17) is reported beside it as a sensitivity check | Chicago rush hour is commonly described as running to about 9–10 a.m. and to 7 p.m.; the window covers the whole rush, not only its peak. Sources differ (WBEZ: peaks 6–8 a.m. and 4–6 p.m.), hence the sensitivity check |
 | 2026-12-02 | **Corridor** = a pair of stations, both directions combined; 2025 clean trips with both stations recorded, round trips excluded; **≥ 1,000 trips** in 2025 (all rider types); **member share ≥ 70%**. A segment (sized), not a hypothesis | Captures out-and-back commute routes; 1,000 ≈ 3 trips/day of regular demand; 70% matches H2; fixed before any corridor data was seen |
 | 2026-12-02 | **Level 2 segments** (share of 2025 casual trips): S1 weekday trips in the H1 window · S2 trips at a member-heavy top-50 station (H2 set) · S3 trips on a member-heavy corridor · **S4 = S1 and (S2 or S3)** · unique total = casual trips in any of S1–S3, each counted once | Meets charter §5 Actionability (where + when in one segment); unique total avoids double counting in The Answer |

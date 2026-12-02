@@ -73,3 +73,32 @@ For each: which reading follows the written text literally, and whether I have a
 seen data that shows which reading passes. I decide and log the choice before running.
 ```
 **What to check:** if the data was already seen, the Decision Log says so; the literal reading wins unless there is a reason given **before** looking at the result.
+
+## 6. Size segments without double counting
+**Phase / task:** Analyse — size overlapping segments and their combined share.
+**Used for:** `clean.l2_segment_counts` in [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql), [`docs/analysis_results.md`](../docs/analysis_results.md) §2.2 · [ai_log](../ai_log.md) row 21
+
+**Prompt template**
+```
+Segments: <list of rules>. One item can fall in several segments.
+Build ONE summary table: the count of items for every combination of yes/no flags
+(one flag per segment), per <year × group>. From it report each segment, every pairwise
+overlap, the combined total (in any segment, each item counted once) and the combination
+that gives both <where> and <when>. As a check, show that the combined total equals the
+inclusion–exclusion of the parts.
+```
+**What to check:** the combined total is not the sum of the segments; inclusion–exclusion reproduces it exactly; a segment combining place and time exists if the decision needs one.
+
+## 7. Find contradictions in the plan before running
+**Phase / task:** Analyse — catch definitions the documents state two ways.
+**Used for:** H2 denominator decision (MASTER_PLAN Decision Log, 2026-12-02) · [ai_log](../ai_log.md) row 21
+
+**Prompt template**
+```
+Before I run <analysis>, compare how <charter / plan / data notes> define each measure it
+uses: <paste the relevant sections>. List every place where two documents could be read to
+mean different things (denominators, time windows, thresholds, which records count).
+For each: both readings, which one the hypothesis text states literally, and whether the
+choice could change a verdict. I decide and log each one before the run.
+```
+**What to check:** every contradiction is decided and logged before results exist; the results then say whether the choice mattered (here H2 failed under both readings).
