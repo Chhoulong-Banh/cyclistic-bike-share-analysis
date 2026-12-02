@@ -361,7 +361,14 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
    ```
    → bottom left must say *The calculation is valid* → **OK**. The labels on the chart change; the order stays the same.
 3. **Axis title:** in the Data pane, right-click `% of rider type's trips` → **Rename** → `% of trips` → **Enter** (same as page 1).
-4. **Check:** hover the casual bars → *Rush hours (wide)* **25.4%** · *Any of these (wide)* **33.5%** · *Any of these (narrow)* **26.6%**.
+4. **Hide the field label:** at the **top-left of the chart**, just above *Rush hours (wide)*, right-click the grey word **Segment label** → **Hide Field Labels for Rows**. The word disappears; the segment names stay.
+5. **Check:** no *Segment label* word above the names · hover the casual bars → *Rush hours (wide)* **25.4%** · *Any of these (wide)* **33.5%** · *Any of these (narrow)* **26.6%**.
+
+**Tab: Member-heavy stations** *(plain labels)*
+1. **Open the tab:** click **Member-heavy stations** at the bottom.
+2. **Hide the field label:** at the **top-left of the chart**, just above *Kingsbury St & Kinzie St*, right-click the grey word **station** → **Hide Field Labels for Rows**.
+3. **Axis title:** in the **Data pane** (field list on the far left), right-click `trips_casual` → **Rename** → `Casual trips` → **Enter**.
+4. **Check:** no *station* word above the names · the axis under the bars reads **Casual trips**.
 
 **Tab: Scorecard** *(plain labels, narrower table)*
 1. **Open the tab:** click **Scorecard** at the bottom.
@@ -373,17 +380,17 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 **Tab: new dashboard**
 1. **New dashboard:** bottom bar → **New Dashboard** icon (grid with +).
 2. **Size:** left pane → **Size** → **Fixed size → Desktop Browser (1000 × 800)**.
-3. **First chart:** drag **Segments** onto the canvas (it fills the page).
-4. **Second chart:** drag **Member-heavy stations** until the grey covers the **right half** → drop.
-5. **Scorecard full width:** drag **Scorecard** to the **bottom edge of the whole dashboard**, until the grey covers the **full width of the bottom half** → drop.
+3. **Scorecard on top:** drag **Scorecard** onto the canvas (it fills the page). It needs the full width for its columns.
+4. **Two charts below:** drag **Segments** until the grey shaded area covers the **bottom half** → drop; drag **Member-heavy stations** until the grey covers the **right half of that bottom area** → drop (same pattern as page 1, Part F step 4).
+5. **All 22 stations visible:** click **once** on the stations chart (a grey border appears) → click the small **▼** on the **top-right corner of the border** → **Fit → Entire View**. The scrollbar disappears; the bars get thinner.
 6. **Headline:** Objects → drag **Text** to the **top edge** → type: `27–34% of casual trips happen when and where members ride` → size 16, bold → **OK**.
    - *Note (don't type):* 27% and 34% are the two casual **Any of these** bars (26.6%, 33.5%), rounded.
 7. **Footnote:** Objects → drag **Text** to the **bottom edge** → type one line → size 9 → **OK**:
-   *% = share of each rider type's own trips. 2025 bike trips; Chicago time. Rush hours = weekdays, wide 7–9 & 16–18, narrow 7–8 & 16–17. Data: Divvy / Lyft Bikes and Scooters (Divvy Data License). Method: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis*
+   *% = share of each rider type's own trips. 2025 bike trips (test results: 2024 and 2025); Chicago time. Rush hours = weekdays, wide 7–9 & 16–18, narrow 7–8 & 16–17. Data: Divvy / Lyft Bikes and Scooters (Divvy Data License). Method: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis*
 8. **Chart titles:** double-click each title → **Ctrl+A** → type → **OK**: *Trips by segment* · *Casual trips at member-heavy stations* · *Test results*.
 9. **Legends:** keep the **Rider type** legend and drag it to the top right, next to the headline. Remove the **verdict** legend: click it → **✕**.
 10. **Name:** double-click the dashboard tab → `2. When and where`.
-11. **Check:** *Any of these (wide)* casual **33.5%** · top station **Kingsbury St & Kinzie St 17,634** · *Rush-hour trips, wide* 2025 **25.4 vs 38.6 = PASS**.
+11. **Check:** *Any of these (wide)* casual **33.5%** · all **22** stations show without a scrollbar: top **Kingsbury St & Kinzie St 17,634**, bottom **Franklin St & Monroe St 6,798** · *Rush-hour trips, wide* 2025 **25.4 vs 38.6 = PASS**.
 
 **If something looks wrong**
 | You see | Cause | Fix |
@@ -391,7 +398,10 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 | Red error under the formula | Paste incomplete | **Ctrl+A** and paste the whole block again, `CASE` to `END` (Segments step 2) |
 | Labels show *Null* | `seg_order` missing from the formula | Same fix |
 | No **Edit Alias…** in the menu | Right-clicked a pill, not the text in the table | Right-click the row text itself (Scorecard step 4) |
-| Scorecard results end in ".." | Dropped into a half, not the full width | Drag it out and redo dashboard step 5 |
+| Scorecard results end in ".." | Columns too narrow for the dashboard box | Scorecard tab: **Format → Cell Size → Wider** (Part L step 11) |
+| No **Hide Field Labels for Rows** in the menu | Right-clicked a name, not the grey word above the names | Right-click the grey word itself (Segments step 4, Stations step 2) |
+| No **▼** on the chart border | Chart not selected | Click once inside the chart first (dashboard step 5) |
+| Stations chart still scrolls, or the phone layout changed instead | Edited **Phone**, not **Default** | Left pane top: click **Default**, then redo dashboard step 5 |
 | Two legends | Verdict legend not removed | Dashboard step 9 |
 
 ---
@@ -406,7 +416,7 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 3. **Choose phone:** in the grey bar above the dashboard, **Device type → Phone**.
 4. **Add the layout:** click **Add Phone Layout** (top right of the left pane).
 5. **Take control of the layout:** with **Phone** selected, change **Layout** from *Automatic* to **Custom**. If you don't see this option, skip — your version is already custom.
-6. **Stack in this order:** **Layout** tab → **Item hierarchy** → top to bottom: headline → legend → Segments → Member-heavy stations → Scorecard → footnote.
+6. **Stack in this order:** **Layout** tab → **Item hierarchy** → top to bottom: headline → legend → Scorecard → Segments → Member-heavy stations → footnote (same order as the desktop layout).
 7. **Fit each chart:** click a chart → **Layout** tab → **Fit: Fit Width** → **Height: 350** for Segments and Member-heavy stations, **300** for Scorecard.
 8. **Fit the text:** click the headline → **Fit Width**; same for the legend and the footnote.
 9. **Preview:** scroll top to bottom — every chart has its title, the legend sits above the first chart.
