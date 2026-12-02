@@ -8,9 +8,9 @@ _To be filled with verified numbers on completion (see plan, Section 1)._
 > **Plan:** [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) is the source of truth.
 > **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (stability check only).
 >
-> **Dashboard (Level 1):** [Tableau Public](https://public.tableau.com/app/profile/chhoulong.banh/viz/Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember)
+> **Dashboard:** [Tableau Public — Cyclistic: Casual riders vs members](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride) (page 1 *How they ride*, page 2 *When and where*)
 >
-> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Analyse Level 2 ✅ (segments and verdicts recorded) · Next: dashboard page 2 → **Publish milestone 2**. The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
+> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Analyse Level 2 ✅ + dashboard page 2 ✅ — **Publish milestone 2** · Next: Level 3 (Recommend). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
 
 ## Role
 **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).

@@ -1,13 +1,30 @@
-# Tableau Build Guide — Dashboard Page 1 (Level 1)
+# Tableau Build Guide — Cyclistic dashboard (pages 1 and 2)
 
-Status: **Page 1: sheets 1–3 checked, published, phone layout confirmed (2026-12-01) · Page 2: sheets 4–5 checked (2026-12-02); sheet 6 and layout to follow**
+Status: **Both pages published as one workbook (2026-12-02) · Page 1: sheets 1–3 checked, phone layout confirmed (2026-12-01), text updated to the standard (Part G) · Page 2: sheets 4–6 checked (2026-12-02); layout, phone layout and publishing in Parts M–N**
 Tool: **Tableau Public desktop app** (Windows). The browser editor has fewer menus — differences noted where known.
-Data: `exports/l1_trip_counts.csv` (+ `exports/l1_ride_length.csv` for medians), made by `scripts/04_export_l1.py` (SETUP step 11).
+Data: page 1 `exports/l1_trip_counts.csv` (+ `exports/l1_ride_length.csv` for medians), made by `scripts/04_export_l1.py` (SETUP step 11) · page 2 `exports/l2_segment_sizes.csv`, `l2_station_stats.csv`, `l2_scorecard.csv`, made by `scripts/05_export_l2.py` (SETUP step 13).
 
 **Rules**
 - Every share is **calculated in Tableau from `trip_count`** — never typed in.
-- Each sheet has a **check value** from [`analysis_results.md`](analysis_results.md) §1. If the check fails, the chart is built wrong; stop and fix before moving on.
-- All charts are **2025 only** (2024 is for the Level 2 stability table).
+- Each sheet has a **check value** from [`analysis_results.md`](analysis_results.md) §1 (page 1) or §2–§3 (page 2). If the check fails, the chart is built wrong; stop and fix before moving on.
+- All charts are **2025 only**, except the Scorecard, which shows 2024 beside 2025.
+- **Publish with File → Save to Tableau Public (Ctrl+S) only. Never Save As:** a new name creates a new viz and a new link.
+
+**Live:** [Cyclistic: Casual riders vs members](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride)
+
+**Names (fixed — do not change)**
+| What | Name |
+|---|---|
+| Workbook (Tableau Public title) | `Cyclistic: Casual riders vs members` |
+| Page 1 tab | `1. How they ride` |
+| Page 2 tab | `2. When and where` |
+| Sheets (hidden when published) | Weekday hours · Day of week · Month · Segments · Member-heavy stations · Scorecard |
+
+**Text standard (both pages)**
+- **Headline:** `<number> of casual trips <fact>`, 12 words or fewer, size 16 bold; the number must be visible on the page.
+- **Chart titles:** `<What> by <dimension>`, plain words. Axis title `% of trips`.
+- **Footnote:** one line, size 9, in this order: how to read · scope · page definitions · data credit · link.
+- **No internal codes** on the page (S1, H1, decided/literal): rush-hour windows are *wide* (7–9 & 16–18) and *narrow* (7–8 & 16–17).
 
 ---
 
@@ -116,25 +133,25 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 
 ## Part F — Dashboard layout and publishing ✅ published 2026-12-01 (v1)
 
-**Live:** [Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember](https://public.tableau.com/app/profile/chhoulong.banh/viz/Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember)
+**v1 link (old workbook, replaced 2026-12-02):** [Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember](https://public.tableau.com/app/profile/chhoulong.banh/viz/Cyclistic-Level1Howcasualridersandmembersride2025/Level1-Casualvsmember). Current link and names: top of this guide.
 
 1. **New dashboard:** bottom bar → **New Dashboard** icon (grid with +), or **Dashboard → New Dashboard**.
 2. **Size:** left pane → **Size** → **Fixed size → Desktop Browser (1000 × 800)**.
 3. **Main chart:** drag **Weekday hours** onto the canvas (fills the page).
 4. **Two charts below:** drag **Day of week** until the grey shaded area covers the **bottom half** → drop; drag **Month** until the grey covers the **right half of that bottom area** → drop.
-5. **Headline:** Objects → drag **Text** to the **top edge** → *Casual riders aren't just weekend riders: 62.8% of their 2025 trips were on weekdays, and their weekday evenings already look like members'.* (size 16, bold). 62.8% is copied from analysis_results §1.3.
-6. **Footnote:** Objects → drag **Text** to the **bottom edge** → type two lines (size 9):
+5. **Headline:** Objects → drag **Text** to the **top edge** → *Casual riders aren't just weekend riders: 62.8% of their 2025 trips were on weekdays, and their weekday evenings already look like members'.* (size 16, bold). 62.8% is copied from analysis_results §1.3. *Final text: Part G, Tab: dashboard, step 3.*
+6. **Footnote:** Objects → drag **Text** to the **bottom edge** → type two lines (size 9): *Final text: Part G, Tab: dashboard, step 4.*
    - *Each colour adds up to 100%: bars and lines show the share of the rider type's own trips.*
    - *Shares of valid 2025 bike trips (cleaned; e-scooters excluded). Trips, not riders. Times: Chicago local. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement). Method & SQL: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis*
 7. **Chart titles:** double-click each title → *Weekday trips by start hour* · *Trips by day of week* · *Trips by month*. (The left axis already says what the % is; the footnote says each colour adds up to 100%.)
 8. **Legends:** keep **one** colour legend (v1 removed all of them — fixed in Part G, Tab: dashboard, step 4).
-9. **Name:** double-click the dashboard tab → `Level 1 - Casual vs member`.
+9. **Name:** double-click the dashboard tab → `Level 1 - Casual vs member` *(renamed `1. How they ride` in Part G)*.
 10. **Check on the dashboard:** hour 17 casual 11.0%, Saturday casual 20.6%, August casual 16.9%.
-11. **Publish:** **File → Save to Tableau Public As…** → sign in → `Cyclistic - Level 1: How casual riders and members ride (2025)` → Save. Everything on Tableau Public is public (data included — aggregates only, allowed).
+11. **Publish:** **File → Save to Tableau Public As…** → sign in → `Cyclistic - Level 1: How casual riders and members ride (2025)` → Save. Everything on Tableau Public is public (data included — aggregates only, allowed). *(v1 name. The workbook is now `Cyclistic: Casual riders vs members` — see Names at the top; publish with Save, not Save As.)*
 
 ---
 
-## Part G — Version 2 fixes (from the 2026-12-01 review)
+## Part G — Page 1 fixes and final text (v2 2026-12-01 · v3 text standard 2026-12-02)
 
 **Fixes:** colour legend, plain-word titles, hour and month labels without empty space, month names instead of numbers, no repeated bar labels. Renaming a field in the Data pane changes it on every sheet that uses it.
 
@@ -161,16 +178,18 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 6. **Hide the field label:** right-click the grey `Month of month_start` label → **Hide Field Labels for Columns**.
 7. **Short names — optional:** right-click any month name → **Format…** → under **Dates** choose **Abbreviation** (*Jan, Feb …*).
 
-**Tab: dashboard (Level 1 - Casual vs member)**
+**Tab: dashboard (1. How they ride)**
 1. **Open the tab:** click the dashboard tab at the bottom.
-2. **Short chart titles:** double-click each title → **Ctrl+A** → type the new title → **OK**:
-   - *Weekday trips by start hour*
-   - *Trips by day of week*
-   - *Trips by month*
-3. **Footnote first line:** double-click the footnote → click at the very start → type *Each colour adds up to 100%: bars and lines show the share of the rider type's own trips.* → **Enter** (new line) → **OK**. The full final footnote is in Part F step 6.
-4. **Colour legend:** click once on the **Weekday hours** chart (a grey border appears) → click **▼** on the border's top-right edge → **Legends → Color Legend (Rider type)** → drag the legend to the top right, next to the headline.
-5. **Republish:** menu **File → Save to Tableau Public** (saves over v1, same name).
-6. **Check:** short titles · hours 0–23 · month names Jan–Dec · legend titled **Rider type**: casual = blue, member = orange · footnote starts with *Each colour adds up to 100%* · hour 17 casual **11.0%** · Saturday casual **20.6%** · August casual **16.9%**. ✅ checked 2026-12-01 (v2).
+2. **Chart titles:** double-click each title → **Ctrl+A** → type → **OK**: *Weekday trips by start hour* · *Trips by day of week (Mon–Fri = 63% of casual)* · *Trips by month*.
+3. **Headline:** double-click the headline → **Ctrl+A** → type: `63% of casual trips happen on weekdays` → size 16, bold → **OK**.
+   - *Note (don't type):* 63% = 100% − the casual Saturday and Sunday bars (37.2%), rounded.
+4. **Footnote:** double-click the footnote → **Ctrl+A** → type one line → size 9 → **OK**:
+   *% = share of each rider type's own trips. 2025 bike trips; Chicago time. Data: Divvy / Lyft Bikes and Scooters (Divvy Data License). Method: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis*
+5. **Colour legend:** click once on the **Weekday hours** chart (a grey border appears) → click **▼** on the border's top-right edge → **Legends → Color Legend (Rider type)** → drag the legend to the top right, next to the headline.
+6. **Name:** double-click the dashboard tab → `1. How they ride`.
+7. **Check:** short titles · hours 0–23 · month names Jan–Dec · legend **Rider type**: casual = blue, member = orange · hour 17 casual **11.0%** · Saturday casual **20.6%** · August casual **16.9%**. ✅ checked 2026-12-01 (v2); v3 text applied 2026-12-02.
+
+Publishing: Part N, last block (both pages together).
 
 **If something looks wrong**
 | You see | Cause | Fix |
@@ -181,7 +200,7 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 | `month_start` has an **Abc** icon, not a calendar | Read as text | Data pane → right-click `month_start` → **Change Data Type → Date** |
 | Only one point, labelled *2025* | Month step 4 not done (still YEAR) | Pill **▼ → Month** from the upper list |
 | 24 months / two years | `trip_year` filter lost | Re-add `trip_year` filter = 2025 |
-| No **Legends** option | Chart not selected | Dashboard step 4: click the chart first so its grey border shows |
+| No **Legends** option | Chart not selected | Dashboard step 5: click the chart first so its grey border shows |
 | Legend still says `member_casual` | Rename not saved | Day of week step 5, press **Enter** |
 | Title box shows `<Sheet Name>` | Default title text | **Ctrl+A** and type the full title over it |
 | Check values changed | Renaming never changes values — a filter was lost | Re-check `trip_year` = 2025 (and `is_weekend` = false on Weekday hours) |
@@ -192,7 +211,7 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 
 **Why:** v1 was unusable at phone width (375 px: charts collapse, titles overlap). A phone layout stacks the same charts vertically so the page scrolls.
 
-**Tab: dashboard (Level 1 - Casual vs member)**
+**Tab: dashboard (1. How they ride)**
 1. **Open the tab:** click the dashboard tab at the bottom.
 2. **Device Preview:** in the left **Dashboard** pane, at the top, click **Device Preview**.
 3. **Choose phone:** in the grey bar that appears above the dashboard, **Device type → Phone**.
@@ -223,7 +242,7 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 ## Part I — Connect the page 2 data ✅ done 2026-12-02
 
 **Tab: any worksheet**
-1. **Open your workbook:** in Tableau Public desktop, menu **File → Open from Tableau Public…** → sign in → choose *Cyclistic - Level 1: How casual riders and members ride (2025)*. Skip if it's already open.
+1. **Open your workbook:** in Tableau Public desktop, menu **File → Open from Tableau Public…** → sign in → choose *Cyclistic: Casual riders vs members* (before 2026-12-02 it was *Cyclistic - Level 1: How casual riders and members ride (2025)*). Skip if it's already open.
 2. **Add the segment file:** menu **Data → New Data Source → Text file** → `exports\l2_segment_sizes.csv` → **Open**.
 3. **Add the station file:** repeat step 2 with `exports\l2_station_stats.csv`.
 4. **Add the scorecard file:** repeat step 2 with `exports\l2_scorecard.csv`.
@@ -231,7 +250,7 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 
 ## Part J — Sheet 4 "Segments" ✅ checked 2026-12-02
 
-**Shows:** for each segment, % of casual trips vs % of member trips (2025), with both H1 windows.
+**Shows:** for each segment, % of casual trips vs % of member trips (2025), with both H1 windows. *The labels below (S1 …, decided/literal) are replaced with plain words in Part M, Tab: Segments.*
 
 **Tab: new worksheet**
 1. **New sheet:** click the **New Worksheet** icon at the bottom.
@@ -289,3 +308,126 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 | Bars in alphabetical order | Sort not set | Step 7 |
 | No `in_h2_set` field | Wrong data source | Step 2 |
 
+
+## Part L — Sheet 6 "Scorecard" ✅ checked 2026-12-02
+
+**Shows:** every hypothesis verdict for 2024 and 2025: casual vs member value, PASS/FAIL, and held/shifted. The verdicts come from SQL (`scripts/05_export_l2.py`); Tableau only displays them. *Part M, Tab: Scorecard hides the Hypothesis column, renames `Rule` → `Pass if` and gives the rush-hour rows plain names.*
+
+**Tab: new worksheet**
+1. **New sheet:** click the **New Worksheet** icon at the bottom.
+2. **Pick the data:** at the top of the Data pane, click **l2_scorecard**.
+3. **Create the result text:** menu **Analysis → Create Calculated Field…** → name `Result` → formula
+   `STR([casual_value]) + " vs " + STR([member_value]) + " = " + [verdict]` → **OK**.
+4. **Tests down the side:** drag these onto the **Rows** shelf, in this order: `hypothesis`, `measure`, `rule`, `status_2024_2025`. Check all four pills are on **Rows**, not Columns.
+5. **Years across:** drag `trip_year` onto **Columns** → pill **▼ → Dimension** (if offered) → **▼ → Discrete**. The pill must be **blue**: you see two headers, **2024** and **2025**, and **no** number axis (2023 … 2027).
+6. **Text table:** **Marks** card dropdown → **Text** (*Automatic* also works once step 5 is blue).
+7. **Show the results:** drag `Result` onto **Text** (Marks card).
+8. **PASS green, FAIL red:** drag `verdict` onto **Color** → in its legend **▼ → Edit Colors…** → PASS = dark green, FAIL = red → **OK**.
+9. **Test order:** `measure` pill **▼ → Sort…** → Sort By **Field** → **Ascending** → Field Name **ord**, Aggregation **Minimum** → close.
+10. **Plain-word headers:** in the Data pane, right-click → **Rename**: `hypothesis` → `Hypothesis` · `measure` → `Measure` · `rule` → `Rule` · `status_2024_2025` → `2024 → 2025` · `trip_year` → `Year`.
+11. **Full text visible:** **Format → Cell Size → Wider** (repeat until the results show in full); drag the right edge of the `Measure` header until the test names show in full.
+12. **Check:** 6 rows · 2025 column: H1 decided **25.4 vs 38.6 = PASS** · H1 literal **17.3 vs 28.3 = FAIL** · H2 **11.8 vs 19.7 = FAIL** · ride length **11.89 vs 8.74 = FAIL** · every row **held**. ✅ matched 2026-12-02.
+13. **Rename the tab:** double-click the sheet tab → `Scorecard`.
+
+**If something looks wrong**
+| You see | Cause | Fix |
+|---|---|---|
+| Tests run across the top | `measure` on Columns | Drag it to **Rows** (step 4) |
+| A number axis 2023 … 2027 with tick marks | `trip_year` still continuous (green) | Step 5: **▼ → Discrete** |
+| Marks card shows *Label*, not *Text* | Mark type not Text | Step 6 |
+| Results end in ".." | Cells too narrow | Step 11 |
+| "17" instead of "17.0" | Tableau's `STR()` drops a trailing .0 | Cosmetic: the value is correct |
+
+---
+
+## Part M — Page 2 dashboard ✅ published 2026-12-02
+
+**Shows:** the headline share of casual trips that happen when and where members ride, the segments behind it, the member-heavy stations and every verdict. Text follows the standard at the top of this guide.
+
+**Tab: Segments** *(plain labels)*
+1. **Open the tab:** click **Segments** at the bottom.
+2. **Edit the label formula:** in the Data pane, right-click `Segment label` → **Edit…** → click inside the formula box → **Ctrl+A** (selects the old formula) → paste:
+   ```
+   CASE [seg_order]
+   WHEN 1 THEN "Rush hours (wide)"
+   WHEN 2 THEN "Rush hours (narrow)"
+   WHEN 3 THEN "Member-heavy stations"
+   WHEN 4 THEN "Member routes"
+   WHEN 5 THEN "Stations + rush hours (wide)"
+   WHEN 6 THEN "Stations + rush hours (narrow)"
+   WHEN 7 THEN "Any of these (wide)"
+   WHEN 8 THEN "Any of these (narrow)"
+   END
+   ```
+   → bottom left must say *The calculation is valid* → **OK**. The labels on the chart change; the order stays the same.
+3. **Axis title:** in the Data pane, right-click `% of rider type's trips` → **Rename** → `% of trips` → **Enter** (same as page 1).
+4. **Check:** hover the casual bars → *Rush hours (wide)* **25.4%** · *Any of these (wide)* **33.5%** · *Any of these (narrow)* **26.6%**.
+
+**Tab: Scorecard** *(plain labels, narrower table)*
+1. **Open the tab:** click **Scorecard** at the bottom.
+2. **Hide the H1/H2/H3 column:** right-click the word **Hypothesis** at the top of that column → untick **Show Header**. The rows keep their order.
+3. **Rename the rule column:** in the Data pane, right-click `Rule` → **Rename** → `Pass if` → **Enter**.
+4. **Rename the two rush-hour rows:** in the table, right-click the text *Weekday rush-hour trips, decided window 7-9 / 16-18 (%)* → **Edit Alias…** → type `Rush-hour trips, wide (%)` → **OK**. Then right-click *…literal window 7-8 / 16-17 (%)* → **Edit Alias…** → `Rush-hour trips, narrow (%)` → **OK**.
+5. **Check:** 6 rows, no H1/H2/H3 column · 2025 *Rush-hour trips, wide* **25.4 vs 38.6 = PASS** · *narrow* **17.3 vs 28.3 = FAIL**.
+
+**Tab: new dashboard**
+1. **New dashboard:** bottom bar → **New Dashboard** icon (grid with +).
+2. **Size:** left pane → **Size** → **Fixed size → Desktop Browser (1000 × 800)**.
+3. **First chart:** drag **Segments** onto the canvas (it fills the page).
+4. **Second chart:** drag **Member-heavy stations** until the grey covers the **right half** → drop.
+5. **Scorecard full width:** drag **Scorecard** to the **bottom edge of the whole dashboard**, until the grey covers the **full width of the bottom half** → drop.
+6. **Headline:** Objects → drag **Text** to the **top edge** → type: `27–34% of casual trips happen when and where members ride` → size 16, bold → **OK**.
+   - *Note (don't type):* 27% and 34% are the two casual **Any of these** bars (26.6%, 33.5%), rounded.
+7. **Footnote:** Objects → drag **Text** to the **bottom edge** → type one line → size 9 → **OK**:
+   *% = share of each rider type's own trips. 2025 bike trips; Chicago time. Rush hours = weekdays, wide 7–9 & 16–18, narrow 7–8 & 16–17. Data: Divvy / Lyft Bikes and Scooters (Divvy Data License). Method: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis*
+8. **Chart titles:** double-click each title → **Ctrl+A** → type → **OK**: *Trips by segment* · *Casual trips at member-heavy stations* · *Test results*.
+9. **Legends:** keep the **Rider type** legend and drag it to the top right, next to the headline. Remove the **verdict** legend: click it → **✕**.
+10. **Name:** double-click the dashboard tab → `2. When and where`.
+11. **Check:** *Any of these (wide)* casual **33.5%** · top station **Kingsbury St & Kinzie St 17,634** · *Rush-hour trips, wide* 2025 **25.4 vs 38.6 = PASS**.
+
+**If something looks wrong**
+| You see | Cause | Fix |
+|---|---|---|
+| Red error under the formula | Paste incomplete | **Ctrl+A** and paste the whole block again, `CASE` to `END` (Segments step 2) |
+| Labels show *Null* | `seg_order` missing from the formula | Same fix |
+| No **Edit Alias…** in the menu | Right-clicked a pill, not the text in the table | Right-click the row text itself (Scorecard step 4) |
+| Scorecard results end in ".." | Dropped into a half, not the full width | Drag it out and redo dashboard step 5 |
+| Two legends | Verdict legend not removed | Dashboard step 9 |
+
+---
+
+## Part N — Page 2 phone layout and publishing both pages ✅ published 2026-12-02
+
+**Why:** same as page 1 — at phone width side-by-side charts collapse; a phone layout stacks them so the page scrolls.
+
+**Tab: dashboard (2. When and where)**
+1. **Open the tab:** click **2. When and where** at the bottom.
+2. **Device Preview:** in the left **Dashboard** pane, at the top, click **Device Preview**.
+3. **Choose phone:** in the grey bar above the dashboard, **Device type → Phone**.
+4. **Add the layout:** click **Add Phone Layout** (top right of the left pane).
+5. **Take control of the layout:** with **Phone** selected, change **Layout** from *Automatic* to **Custom**. If you don't see this option, skip — your version is already custom.
+6. **Stack in this order:** **Layout** tab → **Item hierarchy** → top to bottom: headline → legend → Segments → Member-heavy stations → Scorecard → footnote.
+7. **Fit each chart:** click a chart → **Layout** tab → **Fit: Fit Width** → **Height: 350** for Segments and Member-heavy stations, **300** for Scorecard.
+8. **Fit the text:** click the headline → **Fit Width**; same for the legend and the footnote.
+9. **Preview:** scroll top to bottom — every chart has its title, the legend sits above the first chart.
+10. **Exit preview:** click **Device Preview** again. Don't publish yet — the next block publishes both pages.
+
+**Tab: any (publish both pages)**
+1. **Page order:** drag the **1. How they ride** tab to the left of **2. When and where**.
+2. **Hide the worksheets:** right-click each of the 6 sheet tabs → **Hide Sheet**. Readers then see only the two pages.
+   - *Note:* hidden sheets still exist and still feed the dashboards. **To edit one later:** right-click a dashboard tab → **Unhide All Sheets** → edit → hide them again before saving.
+3. **Save:** **File → Save to Tableau Public** (Ctrl+S). The name must be `Cyclistic: Casual riders vs members`. **Never Save As** — a new name creates a new viz.
+4. **Show both pages:** on the viz page in your browser → **⚙ / Edit Details** → turn on **Show Sheets as Tabs** → **Save**. This setting exists only on the website.
+5. **Check on a real phone:** both tabs show · page 1 tap hour 17 casual **11.0%** · page 2 Scorecard *Rush-hour trips, wide* 2025 **25.4 vs 38.6 = PASS** in full.
+6. **Link:** copy the link without `?publish=yes` into the README and the top of this guide.
+
+**If something looks wrong**
+| You see | Cause | Fix |
+|---|---|---|
+| No **Add Phone Layout** | Device Preview off, or Phone not chosen | Steps 2–3 |
+| Desktop layout changed | Edited while **Default** was selected | Select **Phone** before steps 5–8 |
+| Scorecard cut off on the phone | Six columns are wider than a phone | Click it → **Fit: Standard** (it scrolls sideways) |
+| A new viz appeared on your profile | Used **Save As**, or changed the name | Delete the extra on your profile (**⋯ → Delete**); use **Save** with the fixed name |
+| Only page 1 online | Tabs setting off | Publish step 4 |
+| No **Hide Sheet** option | That sheet isn't on a dashboard | Check it sits on page 1 or page 2 |
+| A sheet you need to edit has gone | It's hidden | Publish step 2 note: **Unhide All Sheets** |
