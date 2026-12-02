@@ -1,6 +1,6 @@
 # 05 — Share: Prompt Templates
 
-> Generalised from the Share phase (Level 1 dashboard); no transcripts. Each template lists what it was used for and what to check in the AI's answer.
+> Generalised from the Share phase (dashboard pages 1 and 2); no transcripts. Each template lists what it was used for and what to check in the AI's answer.
 
 ## 1. Export for a tool that cannot connect to the database
 **Phase / task:** Share — feed a dashboard tool that only reads files.
@@ -19,7 +19,7 @@ Then show that <verdict values> can be recomputed exactly from the exported file
 
 ## 2. Build guide for a first-time user of a tool
 **Phase / task:** Share — get a chart built correctly by someone new to the tool.
-**Used for:** [`docs/tableau_build_guide.md`](../docs/tableau_build_guide.md) · [ai_log](../ai_log.md) row 18
+**Used for:** [`docs/tableau_build_guide.md`](../docs/tableau_build_guide.md) · [ai_log](../ai_log.md) rows 18, 24
 
 **Prompt template**
 ```
@@ -30,7 +30,7 @@ show, so I can tell you when my screen differs. End with a check value from <res
 that I can hover to confirm, and an "if something looks wrong" table.
 Show the text here before writing it into any file.
 ```
-**What to check:** every check value matches; when a step doesn't match the screen, the step is rewritten from what the user actually saw, not re-guessed.
+**What to check:** every check value matches; when a step doesn't match the screen, the step is rewritten from the user's screenshot, not re-guessed.
 
 ## 3. Review a published dashboard as the stakeholder
 **Phase / task:** Share — find what stops a stranger from reading the dashboard.
@@ -57,3 +57,31 @@ file only after I approve; commit only when I say "commit". Treat "save", "recor
 "update" and "sync" as edit-only. After writing, show me what changed.
 ```
 **What to check:** nothing is committed without the word "commit"; the file matches the approved draft.
+
+## 5. Write dashboard text for the real reader
+**Phase / task:** Share — make every page readable in seconds by the people who will actually look at it.
+**Used for:** text standard in [`docs/tableau_build_guide.md`](../docs/tableau_build_guide.md) (top) and Part G · [ai_log](../ai_log.md) row 25
+
+**Prompt template**
+```
+The readers are <stakeholder> and <second audience>; they skim. For each page give:
+a headline of ≤ 12 words built as "<number> <subject> <fact>", where the number is
+visible on the page; chart titles "<what> by <dimension>"; a one-line footnote in the
+order how to read · scope · definitions · data credit · link. Replace every internal
+code (field names, hypothesis IDs, method terms) with plain words. Apply the same
+standard to every page, and list what each existing page must change.
+```
+**What to check:** a non-data person can say the point after a 5-second look; no raw field name is visible; every page meets the same standard.
+
+## 6. Publish a multi-page workbook without duplicates
+**Phase / task:** Share — publish several dashboard pages behind one stable link.
+**Used for:** Part N in [`docs/tableau_build_guide.md`](../docs/tableau_build_guide.md) · [ai_log](../ai_log.md) row 26
+
+**Prompt template**
+```
+Before I publish <workbook> to <platform>: tell me which action replaces an existing
+publication and which creates a new one; which settings exist only on the website
+(e.g. showing pages as tabs); and how to hide working sheets. Put each of these as a
+numbered step, not in troubleshooting. Fix the final name once.
+```
+**What to check:** the profile has exactly one viz; every page is reachable from the link.

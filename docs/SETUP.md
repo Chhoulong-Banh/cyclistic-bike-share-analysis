@@ -293,6 +293,7 @@ exports/l2_segment_sizes.csv: 32 rows (8 segments per year × rider type) ✅
 exports/l2_scorecard.csv: 12 rows (6 verdicts per year) ✅
 ```
 - Re-run after any re-run of step 12. Unchanged data gives identical files.
+- In Tableau Public: **Data → New Data Source → Text file** → `l2_segment_sizes.csv`, `l2_station_stats.csv`, `l2_scorecard.csv` ([guide](tableau_build_guide.md) Part I). `l2_segment_counts.csv` and `l2_member_corridors.csv` are for checks and Level 3; they aren't charted.
 
 ## Troubleshooting
 | Symptom | Fix |

@@ -164,11 +164,11 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 - [ ] 2-minute test: a stranger can restate question, answer, recommendation from the README
 - [ ] 20-minute test: any dashboard number traces to a SQL file
 - [ ] README answers the business question in the first 5 lines
-- [ ] Dashboard live on Tableau Public
+- [x] Dashboard live on Tableau Public
 - [ ] Raw→clean reconciliation published
 - [ ] All three levels published
-- [ ] AI log has ≥ 10 entries, ≥ 3 caught errors
-- [ ] 2024 stability check published
+- [x] AI log has ≥ 10 entries, ≥ 3 caught errors (26 rows, 11 caught)
+- [x] 2024 stability check published (analysis_results §3 + the dashboard Scorecard)
 - [ ] I've presented it out loud in ≤ 5 minutes to one real person and taken feedback
 
 ## 10. Alignment Check (run before every commit)

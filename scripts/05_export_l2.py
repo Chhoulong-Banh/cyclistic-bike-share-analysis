@@ -156,19 +156,20 @@ WITH seg AS (
     JOIN med mm ON mm.trip_year = c.trip_year AND mm.member_casual = 'member'
     WHERE c.member_casual = 'casual'
 ), r AS (
-    SELECT trip_year, ord, hypothesis, measure, casual_value, member_value, rule,
+    -- gap = difference of the unrounded values, rounded once (not a difference of rounded values)
+    SELECT trip_year, ord, hypothesis, measure, casual_value, member_value, gap, rule,
            CASE WHEN pass THEN 'PASS' ELSE 'FAIL' END AS verdict
     FROM v, LATERAL (VALUES
-        (1, 'H1', 'Weekday rush-hour trips, decided window 7-9 / 16-18 (%)', round(c_h1, 1),  round(m_h1, 1),  'casual >= 20',                 c_h1 >= 20),
-        (2, 'H1', 'Weekday rush-hour trips, literal window 7-8 / 16-17 (%)', round(c_h1l, 1), round(m_h1l, 1), 'casual >= 20',                 c_h1l >= 20),
-        (3, 'H2', 'Trips at member-heavy busy stations (%)',                  round(c_h2, 1),  round(m_h2, 1),  'casual >= 15',                 c_h2 >= 15),
-        (4, 'H3', 'Weekend trips (%)',                                        round(c_wk, 1),  round(m_wk, 1),  'casual >= 33 and gap >= 10',   c_wk >= 33 AND c_wk - m_wk >= 10),
-        (5, 'H3', 'Jun-Aug trips (%)',                                        round(c_su, 1),  round(m_su, 1),  'casual >= 30 and gap >= 10',   c_su >= 30 AND c_su - m_su >= 10),
-        (6, 'H3', 'Median ride length (min)',                                 c_med,           m_med,           'casual >= member + 5',         c_med - m_med >= 5)
-    ) x(ord, hypothesis, measure, casual_value, member_value, rule, pass)
+        (1, 'H1', 'Weekday rush-hour trips, decided window 7-9 / 16-18 (%)', round(c_h1, 1),  round(m_h1, 1),  round(c_h1 - m_h1, 1),   'casual >= 20',                 c_h1 >= 20),
+        (2, 'H1', 'Weekday rush-hour trips, literal window 7-8 / 16-17 (%)', round(c_h1l, 1), round(m_h1l, 1), round(c_h1l - m_h1l, 1), 'casual >= 20',                 c_h1l >= 20),
+        (3, 'H2', 'Trips at member-heavy busy stations (%)',                  round(c_h2, 1),  round(m_h2, 1),  round(c_h2 - m_h2, 1),   'casual >= 15',                 c_h2 >= 15),
+        (4, 'H3', 'Weekend trips (%)',                                        round(c_wk, 1),  round(m_wk, 1),  round(c_wk - m_wk, 1),   'casual >= 33 and gap >= 10',   c_wk >= 33 AND c_wk - m_wk >= 10),
+        (5, 'H3', 'Jun-Aug trips (%)',                                        round(c_su, 1),  round(m_su, 1),  round(c_su - m_su, 1),   'casual >= 30 and gap >= 10',   c_su >= 30 AND c_su - m_su >= 10),
+        (6, 'H3', 'Median ride length (min)',                                 c_med,           m_med,           round(c_med - m_med, 2),  'casual >= member + 5',         c_med - m_med >= 5)
+    ) x(ord, hypothesis, measure, casual_value, member_value, gap, rule, pass)
 )
 SELECT trip_year, ord, hypothesis, measure, casual_value, member_value,
-       casual_value - member_value AS gap, rule, verdict,
+       gap, rule, verdict,
        CASE WHEN min(verdict) OVER (PARTITION BY ord) = max(verdict) OVER (PARTITION BY ord)
             THEN 'held' ELSE 'shifted' END AS status_2024_2025
 FROM r
