@@ -295,6 +295,43 @@ exports/l2_scorecard.csv: 12 rows (6 verdicts per year) ✅
 - Re-run after any re-run of step 12. Unchanged data gives identical files.
 - In Tableau Public: **Data → New Data Source → Text file** → `l2_segment_sizes.csv`, `l2_station_stats.csv`, `l2_scorecard.csv` ([guide](tableau_build_guide.md) Part I). `l2_segment_counts.csv` and `l2_member_corridors.csv` are for checks and Level 3; they aren't charted.
 
+## 14. Level 3 pieces and tourist share (Analyse)
+Splits every clean trip into exactly one piece (Core, Station-only, Route-only, Time-only, None), flags trips touching that year's top-10 casual stations, and checks the pieces against the Level 2 table (3a–3d). One transaction: if a check fails, nothing is kept. Roughly 3–6 min on Azure B1ms.
+
+**🪟 Windows**
+```
+python scripts\run_sql.py sql\06_analyse_l3.sql --allow-write
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/run_sql.py sql/06_analyse_l3.sql --allow-write
+```
+Expected output: no `STOPPED:` line, then 3 result tables, L3-1 … L3-3. In L3-1, Core must equal S4 from step 12. Actual run, 2026-12-03 (casual trips):
+```
+2025: Core 82,512 (4.3%) · Station-only 147,530 (7.7%) · Route-only 7,788 (0.4%) · Time-only 403,579 (21.1%) · None 1,274,347 (66.5%)
+2024: Core 78,326 (3.9%) · Station-only 139,124 (7.0%) · Route-only 15,979 (0.8%) · Time-only 419,167 (21.0%) · None 1,346,049 (67.3%)
+2025 tourist share among trips with a station: all casual 18.1% · Core 3.0% · Station-only 6.2% · Route-only 3.6% · Time-only 15.6%
+```
+
+## 15. Level 3 scoring (Recommend)
+Exports the Level 3 tables and applies criterion v2 (MASTER_PLAN §8). Read-only in the database; if any check fails, no file is written.
+
+**🪟 Windows**
+```
+python scripts\06_score_l3.py
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/06_score_l3.py
+```
+Expected output: one line per piece, and `exports/l3_piece_counts.csv`, `l3_tourist_stations.csv`, `l3_scoring.csv` written. Actual run, 2026-12-03:
+```
+Core          4.3%  gate PASS  stability High  channel High    3%: rank 1   5%: below floor
+Station-only  7.7%  gate PASS  stability High  channel High    3%: rank 1   5%: rank 1
+Route-only    0.4%  gate PASS  stability Low   channel Medium  3%: below    5%: below floor
+Time-only    21.1%  gate PASS  stability High  channel Medium  3%: rank 3   5%: rank 2
+```
+
 ## Troubleshooting
 | Symptom | Fix |
 |---|---|

@@ -145,6 +145,7 @@ Found by profiling the exported summaries; **recorded, not changed** — none af
 | Station spelling variants in the same year (e.g. "Navy Pier" / "NAVY PIER", "Leavitt St & North Ave" / "Leavitt St/North Ave", names with and without "*") | 2025: 20 groups, 26,440 trips under the minor spelling (0.3%); 2024: 6 groups, 46,943 | H2 station set unchanged (2025 rank-50 cut-off 34,792 trips; no merged variant reaches it); corridors may be slightly undercounted | Not merged: a "*" name may be a separate dock — merges need evidence (§5b rule) |
 | Possible operational names not in `ref.station_map`: "Hastings LWS", "NEW HASTINGS " | 661 + 42 trips (≈ 0.006%) | Negligible | Not excluded; candidates if `clean.trips` is ever rebuilt |
 | Station names with stray spaces | 13 names | Counted as separate names | As above |
+| "Navy Pier" (any spelling) absent from 2024 clean data; #2 casual station in 2025 (49,610 trips touching it) | 2024 only | 2024 top-10 tourist list (`clean.l3_tourist_stations`) includes Wells St & Concord Ln (#10) instead; only the 2024 tourist shares change | Recorded, not changed: the Level 3 tourist gate uses 2025 only. Found 2026-12-03 in the `sql/06_analyse_l3.sql` run |
 | E-bike trips without a start station | 31.7% of 2025 e-bike trips (0% for classic bikes) | Limits station and corridor coverage (§2 coverage lines) | Stated with every station-based result |
 
 Source: profiling of `exports/l2_station_stats.csv` and `exports/l1_trip_counts.csv`, 2026-12-02.

@@ -1,0 +1,5 @@
+piece,trips_2025,size_pct_2025,size_pct_2024,stability_change_pct,r_stability,tourist_pct,tourist_avg_pct,gate,r_channel,channel_reason,highs,lows,candidate_3pct,candidate_5pct,rank_3pct,rank_5pct
+Core,82512,4.3,3.9,9.9,High,3.0,18.1,PASS,High,[A] Signage / in-app message at member-heavy stations and corridors during commute hours; Cyclistic owns both,2,0,yes,no,1,
+Station-only,147530,7.7,7.0,10.6,High,6.2,18.1,PASS,High,[A] Signage / in-app message at 22 member-heavy stations (office districts); employer offer; Cyclistic owns the stations,2,0,yes,yes,1,1
+Route-only,7788,0.4,0.8,-49.2,Low,3.6,18.1,PASS,Medium,"[A] Mostly university corridors (UChicago, UIC): student plan needs a partnership Cyclistic does not have yet",0,1,no,no,,
+Time-only,403579,21.1,21.0,0.4,High,15.6,18.1,PASS,Medium,"[A] No place to aim at; needs time-of-day in-app push, which assumes app data Cyclistic has not shown it has",1,0,yes,yes,3,2
