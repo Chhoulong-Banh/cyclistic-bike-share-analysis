@@ -35,10 +35,10 @@
 | Tool | Job | Not used for |
 |---|---|---|
 | PostgreSQL (Azure) | Load raw data, cleaning rules, all aggregations | Charts |
-| Python — local (VS Code + Claude Code) | Raw checks, loading to Postgres, segmentation, Level 3 scenario model | Repeating SQL work |
+| Python — local (VS Code + Claude Code) | Raw checks, loading to Postgres, exports, Level 3 scoring (reads `sql/06` exports, applies criterion v2 with built-in checks, writes the scoring CSV) | Repeating SQL work |
 | Python — Colab | Viewer notebook only (Share): reads exported results + sample | Live DB work, heavy processing |
 | Tableau Public | Stakeholder dashboard | Analysis |
-| Excel (stored in Google Drive, not GitHub) | Reconciliation, spot-checks, Level 3 scoring table | Raw data |
+| Excel (stored in Google Drive, not GitHub) | Reconciliation, spot-checks (not Level 3 scoring — done by script) | Raw data |
 | Google Docs / README | Final report | — |
 | AI (Claude/Gemini) | Drafting code, reviewing logic, critiquing writing | Final judgement, unverified numbers |
 
@@ -104,6 +104,7 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-03 | Level 3 tools: `sql/06_analyse_l3.sql` computes the pieces and tourist share; a Python script applies criterion v2, runs the checks and exports the scoring CSV. Excel no longer used for Level 3 scoring (§3 updated) | Criterion v2 requires ranking by script; every number must trace to code. A manual Excel table could not enforce the checks |
 | 2026-12-03 | **Level 3 criterion v2** (supersedes 2026-11-30 row). Rank **non-overlapping pieces**: each trip in exactly one, in this order: Core = S4 = S1 and (S2 or S3); Station-only = S2, not S1; Route-only = S3, not S1, not S2; Time-only = S1, not S2, not S3 (pieces sum to the unique total). (1) **Size** = % of 2025 casual trips; floors **3% and 5% both reported** — if the winner changes, report says the result depends on the floor. (2) **Gate:** tourist share (trips touching top-10 casual stations) < 12.6% casual average. (3) **R-stability:** share change 2024→2025; High = stable or growing, Low = shrank > 25% relative. (4) **R-channel [A]:** named audience + channel Cyclistic controls (office districts → employer offer; universities → student plan; time-only → in-app push, assumes app data). (5) Among pieces clearing floor + gate, reachability decides; size and reachability shown side by side, never combined; ranking done by script. Findability dropped as a score (caveat on Time-only only) | Draft v1 checked against L2 exports: findability and tourist share were decided by segment definitions (S2 has 0 top-10 tourist stations; S2–S4 have stations by construction); segments overlap (S4 = S1 and (S2 or S3); S2 and S3 also overlap) → double counting; a single 5% floor removed S4 (4.3%) by 0.7 pts. Reachability can't be observed in trip data → every reachability score is [A] |
 | 2026-12-03 | No `tests/` folder | SQL checks already live in `sql/checks/`; Level 3 adds scoring, not code — a test suite would add scope without value |
 | 2026-12-02 | Dashboard = **one Tableau Public workbook, `Cyclistic: Casual riders vs members`**, tabs `1. How they ride` and `2. When and where`, worksheets hidden. The name is fixed; publish with **Save only, never Save As** | Save As with a new name creates a new viz and a new link (happened once on 2026-12-02). One link for reviewers; the old Level 1 viz stays until the new link is confirmed |
