@@ -10,7 +10,7 @@ _To be filled with verified numbers on completion (see plan, Section 1)._
 >
 > **Dashboard:** [Tableau Public — Cyclistic: Casual riders vs members](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride) (page 1 *How they ride*, page 2 *When and where*)
 >
-> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Analyse Level 2 ✅ + dashboard page 2 ✅ — **Publish milestone 2** · Next: Level 3 (Recommend). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
+> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Analyse Level 2 ✅ + dashboard page 2 ✅ — **Publish milestone 2** · Level 3 (Recommend) in progress — scoring criterion fixed before any scoring ([Decision Log](docs/MASTER_PLAN.md#8-decision-log)). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
 
 ## Role
 **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
@@ -25,7 +25,7 @@ Moreno's goal: convert casual riders into annual members. My question: how do me
 |---|---|---|
 | 1. Describe | How do casual riders and annual members ride differently? | Clean, reconciled pipeline; correct descriptive analysis |
 | 2. Segment | Which casual trips already look like member trips, and what share are they? | Rule-based segmentation; size as share of casual trips (not riders) |
-| 3. Recommend | Which segments are the strongest conversion targets for Moreno, and how could she test them? | Size × reachability ranking, test design, data Cyclistic needs to measure conversion |
+| 3. Recommend | Which segments are the strongest conversion targets for Moreno, and how could she test them? | Non-overlapping segments scored on size and reachability, shown separately; test design, data Cyclistic needs to measure conversion |
 
 ## AI-Augmented Analyst Workflow
 AI is used as a working tool at every phase — directed and verified by the analyst (see [plan §7](docs/MASTER_PLAN.md#7-ai-augmented-analyst-workflow)). Every material AI-assisted step is logged in [`ai_log.md`](ai_log.md): the task, the output, how it was checked, issues found, and time saved.

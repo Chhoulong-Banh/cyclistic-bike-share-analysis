@@ -99,7 +99,7 @@ All assumptions also live in the decision & assumptions log (single home; this t
 | Trip | One row of Divvy data. The unit of analysis — never a rider |
 | Member-like casual trip | A casual trip matching member patterns (commute hours, member-dense stations); exact rules set in L2 |
 | Member-dense station | A station where members make up a high share of trips; threshold set in L2 |
-| Reachability | Whether marketing can aim at a segment by place (station) or time (day/hour) |
-| Size × reachability | L3 ranking: segment size (% of casual trips) and reachability, shown side by side, not combined |
+| Reachability | Whether Cyclistic could put a message in front of a segment's riders through a channel it controls. Not observable in trip data, so scored from proxies [A]: stability 2024→2025 and a named channel, after a tourist-share gate (criterion v2) |
+| Size and reachability | L3 ranking: non-overlapping segment size (% of casual trips) and reachability, shown side by side, never combined |
 | Test group / control | Riders who get the campaign vs similar riders who don't; the difference in conversion is the effect |
 

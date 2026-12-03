@@ -1,6 +1,6 @@
 # Analysis Results — Cyclistic Case Study
 
-Status: **Levels 1 and 2 recorded, with the 2024 stability table** · Level 3 to come
+Status: **Levels 1 and 2 recorded, with the 2024 stability table** · Level 3 criterion fixed 2026-12-03 (MASTER_PLAN §8); results to come
 Tags: **[E]** number from a saved query · **[A]** analyst interpretation
 
 **Rules for every number in this file**
