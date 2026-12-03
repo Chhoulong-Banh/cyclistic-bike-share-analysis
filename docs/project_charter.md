@@ -1,6 +1,6 @@
 # Project Charter — Cyclistic Bike-Share
 
-Status: **Approved 2026-11-30** · last amended 2026-12-01 (test year = 2025, H2 counting rule, wording — thresholds unchanged since approval) · Changes only via a Decision Log row · Plan: [`MASTER_PLAN.md`](MASTER_PLAN.md) §1, §4
+Status: **Approved 2026-11-30** · last amended 2026-12-03 (test year = 2025, H2 counting rule, wording, Level 3 criterion v2 — hypothesis thresholds unchanged since approval; Level 3 thresholds added 2026-12-03, before any Level 3 data was scored) · Changes only via a Decision Log row · Plan: [`MASTER_PLAN.md`](MASTER_PLAN.md) §1, §4
 Tags: **[E]** case brief / evidence · **[A]** assumption, needs approval · **[U]** unknown
 
 ## 1. Business task
@@ -26,7 +26,7 @@ Show Lily Moreno how annual members and casual riders use Cyclistic bikes differ
 1. Clean, reconciled 2025 dataset (raw → clean counts)
 2. Level 1 usage comparison + dashboard page 1
 3. Level 2 member-like casual trip segments + dashboard page 2
-4. Level 3 recommendation: segments ranked by size × reachability, test design, data Cyclistic needs
+4. Level 3 recommendation: non-overlapping segments scored on size and reachability, shown separately (criterion v2, MASTER_PLAN §8), test design, data Cyclistic needs
 5. Final report (≤ 1,500 words) + README with The Answer
 
 ## 5. Success criteria

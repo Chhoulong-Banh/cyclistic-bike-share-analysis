@@ -17,7 +17,7 @@
 **Plain version (README, slides, posts):** Where and when do casual riders already ride like members — so marketing knows where to focus first?
 
 **The Answer (top-level definition of done):** the project is complete only when this sentence can be filled with real, verified numbers and sits at the top of the README:
-> *"~X% of 2025 casual trips match member-like patterns (weekday, commute hours, high-member stations/corridors); this is the recommended first marketing target, ranked by size × reachability. Patterns [held / shifted] in 2024. Proposed test: [design] measuring [metric]."*
+> *"~X% of 2025 casual trips match member-like patterns (weekday, commute hours, high-member stations/corridors); this is the recommended first marketing target: the largest reachable segment above the size floor. Patterns [held / shifted] in 2024. Proposed test: [design] measuring [metric]."*
 
 **Unit of analysis:** trips, not riders. No rider IDs → share of trips ≠ share of people. No dollar value is estimated (revenue is per rider; the data cannot support it).
 
@@ -59,7 +59,7 @@
 |---|---|---|---|
 | **1 Describe** | How do casuals and members ride differently? | Clean dataset, 4–6 core metrics, dashboard page 1 | H3 verdict (3 parts, pass/fail) and metrics M1–M6 recorded in `docs/analysis_results.md`, each with its source query and run date · every casual figure labelled "share of valid casual bike trips" · dashboard page 1 shows only numbers from that file · README status updated → Publish milestone 1 |
 | **2 Segment** | Which casual trips already look like member trips, and what share are they? | Rule-based segmentation of casual trips (e.g. weekday commute-hour, high-member stations/corridors) | H1 and H2 verdicts against charter §6 thresholds (H1 with literal-window sensitivity; H2 with station coverage) · segments S1–S4 defined in plain English **before** the data, each sized as % of 2025 casual trips (never riders), with overlaps and the unique total · ≥ 1 segment combines where (stations/corridors) and when (day/hour) · 2024 stability table (H1–H3, held/shifted, one line of interpretation) · all recorded in `docs/analysis_results.md` §2–§3 with source query and run date · dashboard page 2 only from that file → **Publish milestone 2** |
-| **3 Recommend** | Which segments are the strongest conversion targets for Moreno, and how could she test them? | Segments scored on size × reachability (shown separately, not combined); A/B or geo test design; list of data Cyclistic needs to measure real conversion | Criterion fixed before analysis; every assumption labelled; recommendation to Moreno includes a success metric |
+| **3 Recommend** | Which segments are the strongest conversion targets for Moreno, and how could she test them? | Segments scored on size and reachability (shown separately, not combined; criterion v2 in §8); A/B or geo test design; list of data Cyclistic needs to measure real conversion | Criterion fixed before analysis; every assumption labelled; recommendation to Moreno includes a success metric |
 
 **Known limitation to state up front:** no rider IDs → individual conversion cannot be observed. Level 2/3 estimate around this; they don't pretend otherwise.
 
@@ -104,6 +104,7 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-03 | **Level 3 criterion v2** (supersedes 2026-11-30 row). Rank **non-overlapping pieces**: each trip in exactly one, in this order: Core = S4 = S1 and (S2 or S3); Station-only = S2, not S1; Route-only = S3, not S1, not S2; Time-only = S1, not S2, not S3 (pieces sum to the unique total). (1) **Size** = % of 2025 casual trips; floors **3% and 5% both reported** — if the winner changes, report says the result depends on the floor. (2) **Gate:** tourist share (trips touching top-10 casual stations) < 12.6% casual average. (3) **R-stability:** share change 2024→2025; High = stable or growing, Low = shrank > 25% relative. (4) **R-channel [A]:** named audience + channel Cyclistic controls (office districts → employer offer; universities → student plan; time-only → in-app push, assumes app data). (5) Among pieces clearing floor + gate, reachability decides; size and reachability shown side by side, never combined; ranking done by script. Findability dropped as a score (caveat on Time-only only) | Draft v1 checked against L2 exports: findability and tourist share were decided by segment definitions (S2 has 0 top-10 tourist stations; S2–S4 have stations by construction); segments overlap (S4 = S1 and (S2 or S3); S2 and S3 also overlap) → double counting; a single 5% floor removed S4 (4.3%) by 0.7 pts. Reachability can't be observed in trip data → every reachability score is [A] |
 | 2026-12-03 | No `tests/` folder | SQL checks already live in `sql/checks/`; Level 3 adds scoring, not code — a test suite would add scope without value |
 | 2026-12-02 | Dashboard = **one Tableau Public workbook, `Cyclistic: Casual riders vs members`**, tabs `1. How they ride` and `2. When and where`, worksheets hidden. The name is fixed; publish with **Save only, never Save As** | Save As with a new name creates a new viz and a new link (happened once on 2026-12-02). One link for reviewers; the old Level 1 viz stays until the new link is confirmed |
 | 2026-12-02 | **Dashboard text standard** for both pages: headline = number + fact, ≤ 12 words, number visible on the page; one-line footnote (how to read · scope · definitions · data credit · link); no internal codes on the page (S1, H1; decided/literal → *wide*/*narrow*). Page 1 text updated to match | Readers are Moreno and the executives, and hiring managers — all skim. The page 1 headline (~25 words) and the first page 2 draft broke this; the method lives in the repo |
@@ -168,7 +169,7 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 - [x] Dashboard live on Tableau Public
 - [x] Raw→clean reconciliation published ([data_notes §9](data_notes.md): raw = removed + kept, total and per rider type)
 - [ ] All three levels published
-- [x] AI log has ≥ 10 entries, ≥ 3 caught errors (27 rows, 12 caught)
+- [x] AI log has ≥ 10 entries, ≥ 3 caught errors (28 rows, 13 caught)
 - [x] 2024 stability check published (analysis_results §3 + the dashboard Scorecard)
 - [ ] I've presented it out loud in ≤ 5 minutes to one real person and taken feedback
 
