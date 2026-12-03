@@ -2,12 +2,12 @@ trip_year,ord,hypothesis,measure,casual_value,member_value,gap,rule,verdict,stat
 2024,1,H1,"Weekday rush-hour trips, decided window 7-9 / 16-18 (%)",24.9,37.3,-12.4,casual >= 20,PASS,held
 2025,1,H1,"Weekday rush-hour trips, decided window 7-9 / 16-18 (%)",25.4,38.6,-13.2,casual >= 20,PASS,held
 2024,2,H1,"Weekday rush-hour trips, literal window 7-8 / 16-17 (%)",17.0,27.2,-10.2,casual >= 20,FAIL,held
-2025,2,H1,"Weekday rush-hour trips, literal window 7-8 / 16-17 (%)",17.3,28.3,-11.0,casual >= 20,FAIL,held
+2025,2,H1,"Weekday rush-hour trips, literal window 7-8 / 16-17 (%)",17.3,28.3,-10.9,casual >= 20,FAIL,held
 2024,3,H2,Trips at member-heavy busy stations (%),10.5,17.1,-6.6,casual >= 15,FAIL,held
 2025,3,H2,Trips at member-heavy busy stations (%),11.8,19.7,-7.9,casual >= 15,FAIL,held
 2024,4,H3,Weekend trips (%),38.1,24.2,13.9,casual >= 33 and gap >= 10,PASS,held
 2025,4,H3,Weekend trips (%),37.2,23.4,13.8,casual >= 33 and gap >= 10,PASS,held
 2024,5,H3,Jun-Aug trips (%),45.4,35.0,10.4,casual >= 30 and gap >= 10,PASS,held
-2025,5,H3,Jun-Aug trips (%),47.5,36.0,11.5,casual >= 30 and gap >= 10,PASS,held
+2025,5,H3,Jun-Aug trips (%),47.5,36.0,11.6,casual >= 30 and gap >= 10,PASS,held
 2024,6,H3,Median ride length (min),12.63,8.88,3.75,casual >= member + 5,FAIL,held
 2025,6,H3,Median ride length (min),11.89,8.74,3.15,casual >= member + 5,FAIL,held

@@ -104,6 +104,7 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-03 | No `tests/` folder | SQL checks already live in `sql/checks/`; Level 3 adds scoring, not code — a test suite would add scope without value |
 | 2026-12-02 | Dashboard = **one Tableau Public workbook, `Cyclistic: Casual riders vs members`**, tabs `1. How they ride` and `2. When and where`, worksheets hidden. The name is fixed; publish with **Save only, never Save As** | Save As with a new name creates a new viz and a new link (happened once on 2026-12-02). One link for reviewers; the old Level 1 viz stays until the new link is confirmed |
 | 2026-12-02 | **Dashboard text standard** for both pages: headline = number + fact, ≤ 12 words, number visible on the page; one-line footnote (how to read · scope · definitions · data credit · link); no internal codes on the page (S1, H1; decided/literal → *wide*/*narrow*). Page 1 text updated to match | Readers are Moreno and the executives, and hiring managers — all skim. The page 1 headline (~25 words) and the first page 2 draft broke this; the method lives in the repo |
 | 2026-12-02 | **No year or rush-hour filters** on page 2 | The Scorecard already shows 2024 beside 2025 and Segments shows both windows; filters would hide those comparisons and make check values depend on clicks |
@@ -165,9 +166,9 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 - [ ] 20-minute test: any dashboard number traces to a SQL file
 - [ ] README answers the business question in the first 5 lines
 - [x] Dashboard live on Tableau Public
-- [ ] Raw→clean reconciliation published
+- [x] Raw→clean reconciliation published ([data_notes §9](data_notes.md): raw = removed + kept, total and per rider type)
 - [ ] All three levels published
-- [x] AI log has ≥ 10 entries, ≥ 3 caught errors (26 rows, 11 caught)
+- [x] AI log has ≥ 10 entries, ≥ 3 caught errors (27 rows, 12 caught)
 - [x] 2024 stability check published (analysis_results §3 + the dashboard Scorecard)
 - [ ] I've presented it out loud in ≤ 5 minutes to one real person and taken feedback
 
