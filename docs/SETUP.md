@@ -324,12 +324,13 @@ python scripts\06_score_l3.py
 ```
 python3 scripts/06_score_l3.py
 ```
-Expected output: one line per piece, and `exports/l3_piece_counts.csv`, `l3_tourist_stations.csv`, `l3_scoring.csv` written. Actual run, 2026-12-03:
+Expected output: one line per piece, then one line for the H2-station campaign reach; `exports/l3_piece_counts.csv`, `l3_tourist_stations.csv`, `l3_scoring.csv`, `l3_station_reach.csv` written. Actual run, 2026-12-03 (reach line added 2026-12-04):
 ```
 Core          4.3%  gate PASS  stability High  channel High    3%: rank 1   5%: below floor
 Station-only  7.7%  gate PASS  stability High  channel High    3%: rank 1   5%: rank 1
 Route-only    0.4%  gate PASS  stability Low   channel Medium  3%: below    5%: below floor
 Time-only    21.1%  gate PASS  stability High  channel Medium  3%: rank 3   5%: rank 2
+Station reach (re-run 2026-12-04): S2 226,128 (11.8%) = Station-only 147,530 + Core at stations 78,598; Core on corridors only 3,914 (0.2%)
 ```
 
 ## Troubleshooting

@@ -10,7 +10,7 @@ _To be filled with verified numbers on completion (see plan, Section 1)._
 >
 > **Dashboard:** [Tableau Public — Cyclistic: Casual riders vs members](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride) (page 1 *How they ride*, page 2 *When and where*)
 >
-> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Analyse Level 2 ✅ + dashboard page 2 ✅ — **Publish milestone 2** · Level 3 (Recommend) in progress — scoring criterion fixed before any scoring ([Decision Log](docs/MASTER_PLAN.md#8-decision-log)). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
+> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Analyse Level 2 ✅ + dashboard page 2 ✅ — **Publish milestone 2** · Level 3 (Recommend) in progress — segments scored ([results §4](docs/analysis_results.md#4-level-3--which-segments-are-the-strongest-conversion-targets-2025)); test design next. The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
 
 ## Role
 **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
@@ -88,6 +88,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `exports/l2_scorecard.csv` | Ready to chart: every hypothesis verdict for 2024 and 2025 (computed in SQL), held/shifted | Share |
 | `exports/l3_piece_counts.csv`, `exports/l3_tourist_stations.csv` | Level 3 inputs, for checking | Recommend |
 | `exports/l3_scoring.csv` | Level 3 scoring: size and reachability side by side per piece, candidates at 3% and 5% floors, rank | Recommend |
+| `exports/l3_station_reach.csv` | 2025 casual trips a campaign at the 22 member-heavy stations reaches (= S2), split into Station-only and Core-at-stations; Core trips on corridors away from them | Recommend |
 | **AI evidence** | | |
 | [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
 | [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, `03_process.md`, `04_analyse.md`, `05_share.md`, …) | All |

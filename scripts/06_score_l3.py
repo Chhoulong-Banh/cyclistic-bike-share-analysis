@@ -4,8 +4,12 @@
 Phase:        Analyse (Level 3) → Recommend
 Usage:        python scripts/06_score_l3.py
 Inputs:       clean.l3_piece_counts, clean.l3_tourist_stations (built by sql/06_analyse_l3.sql);
+              clean.l2_segment_counts (sql/05_analyse_l2.sql) for the station-campaign reach;
               private/.env
 Outputs:      exports/l3_piece_counts.csv     — counts per year × rider × piece × flags (for checking)
+              exports/l3_station_reach.csv    — 2025 casual trips a campaign at the H2 stations reaches
+                                                (= S2), split into Station-only and Core-at-stations;
+                                                plus Core trips on corridors away from those stations
               exports/l3_tourist_stations.csv — the top-10 list per year
               exports/l3_scoring.csv          — one row per 2025 casual piece: size, gate,
                                                 stability, channel [A], candidate at 3% / 5%, rank
@@ -46,6 +50,15 @@ SELECT trip_year, member_casual, piece, touches_tourist::text AS touches_tourist
        has_a_station::text AS has_a_station, trip_count
 FROM clean.l3_piece_counts
 ORDER BY trip_year, member_casual, piece, touches_tourist, has_a_station
+"""
+REACH_SQL = """
+SELECT sum(trip_count) FILTER (WHERE in_s2)                              AS s2,
+       sum(trip_count) FILTER (WHERE in_s2 AND NOT in_s1)                AS station_only,
+       sum(trip_count) FILTER (WHERE in_s2 AND in_s1)                    AS core_at_stations,
+       sum(trip_count) FILTER (WHERE in_s1 AND in_s3 AND NOT in_s2)      AS core_corridor_only,
+       sum(trip_count)                                                   AS casual_trips
+FROM clean.l2_segment_counts
+WHERE trip_year = 2025 AND member_casual = 'casual'
 """
 TOURIST_SQL = """
 SELECT trip_year, casual_rank, station, trips_casual
@@ -136,6 +149,20 @@ def score(piece_rows: list) -> list:
     return out
 
 
+def station_reach(reach: dict, scoring: list) -> dict:
+    """Check the H2-station campaign reach against the scored pieces. Raises AssertionError."""
+    r = {k: int(v) for k, v in reach.items()}
+    by = {x["piece"]: x for x in scoring}
+    assert r["station_only"] + r["core_at_stations"] == r["s2"], "S2 split does not add up"
+    assert r["station_only"] == by["Station-only"]["trips_2025"], "Station-only differs from scoring"
+    assert r["core_at_stations"] + r["core_corridor_only"] == by["Core"]["trips_2025"], \
+        "Core split does not add up to the Core piece"
+    assert r["s2"] > 0 and r["core_corridor_only"] >= 0
+    r["s2_pct_of_casual"] = round(pct(r["s2"], r["casual_trips"]), 1)
+    r["core_corridor_only_pct"] = round(pct(r["core_corridor_only"], r["casual_trips"]), 1)
+    return r
+
+
 def write_csv(rows: list, target: Path) -> None:
     tmp = target.with_suffix(".csv.tmp")
     with open(tmp, "w", newline="", encoding="utf-8") as f:
@@ -150,12 +177,13 @@ def main() -> None:
     pc_csv = EXPORT_DIR / "l3_piece_counts.csv"
     ts_csv = EXPORT_DIR / "l3_tourist_stations.csv"
     sc_csv = EXPORT_DIR / "l3_scoring.csv"
-    targets = (pc_csv, ts_csv, sc_csv)
+    rc_csv = EXPORT_DIR / "l3_station_reach.csv"
+    targets = (pc_csv, ts_csv, sc_csv, rc_csv)
     raw_con = db.get_engine().raw_connection()
     try:
         raw_con.driver_connection.read_only = True
         with raw_con.cursor() as cur:
-            for name in ("clean.l3_piece_counts", "clean.l3_tourist_stations"):
+            for name in ("clean.l3_piece_counts", "clean.l3_tourist_stations", "clean.l2_segment_counts"):
                 cur.execute("SELECT to_regclass(%s)", (name,))
                 if cur.fetchone()[0] is None:
                     sys.exit(f"Missing {name}. Run first: "
@@ -166,6 +194,8 @@ def main() -> None:
             cur.execute(TOURIST_SQL)
             cols_t = [d.name for d in cur.description]
             tourist = [dict(zip(cols_t, map(str, row))) for row in cur.fetchall()]
+            cur.execute(REACH_SQL)
+            reach = dict(zip([d.name for d in cur.description], cur.fetchone()))
         raw_con.rollback()
     finally:
         raw_con.close()
@@ -173,9 +203,11 @@ def main() -> None:
     try:
         assert len(tourist) == 20, f"expected 10 tourist stations × 2 years, got {len(tourist)}"
         scoring = score(pieces)
+        reach_row = station_reach(reach, scoring)
         write_csv(pieces, pc_csv)
         write_csv(tourist, ts_csv)
         write_csv(scoring, sc_csv)
+        write_csv([reach_row], rc_csv)
     except AssertionError as exc:
         for t in targets:
             t.with_suffix(".csv.tmp").unlink(missing_ok=True)
@@ -185,6 +217,8 @@ def main() -> None:
     for r in scoring:
         print({k: r[k] for k in ("piece", "size_pct_2025", "gate", "r_stability", "r_channel",
                                  "candidate_3pct", "rank_3pct", "candidate_5pct", "rank_5pct")})
+    print({k: reach_row[k] for k in ("s2", "s2_pct_of_casual", "station_only", "core_at_stations",
+                                     "core_corridor_only", "core_corridor_only_pct")})
 
 
 if __name__ == "__main__":

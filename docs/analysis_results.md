@@ -1,6 +1,6 @@
 # Analysis Results — Cyclistic Case Study
 
-Status: **Levels 1 and 2 recorded, with the 2024 stability table** · Level 3 criterion fixed 2026-12-03 (MASTER_PLAN §8); results to come
+Status: **Levels 1, 2 and 3 recorded, with the 2024 stability table** · Level 3 test design (§5) to come
 Tags: **[E]** number from a saved query · **[A]** analyst interpretation
 
 **Rules for every number in this file**
@@ -228,3 +228,33 @@ Source: [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql) (L2-7, L2-8) · same
 H2 station set: 18 stations in 2024, 22 in 2025, 16 in both.
 Member corridors: 154 in 2024, 90 in 2025 (from [`exports/l2_member_corridors.csv`](../exports/l2_member_corridors.csv), 2026-12-02). Not one of the H1–H3 measures; recorded as context. The drop may reflect changed routes or station renaming between years (raw check R9: station IDs re-coded in 2025).
 **Interpretation [A]:** all six verdicts held, so these are lasting patterns rather than a one-year effect. The member-heavy station set shifted slightly, but most of it stayed the same.
+
+---
+
+## 4. Level 3 — Which segments are the strongest conversion targets? (2025)
+
+Source: [`sql/06_analyse_l3.sql`](../sql/06_analyse_l3.sql) (checks 3a–3d passed: pieces match Level 2 exactly) and [`scripts/06_score_l3.py`](../scripts/06_score_l3.py) → [`exports/l3_scoring.csv`](../exports/l3_scoring.csv), [`exports/l3_station_reach.csv`](../exports/l3_station_reach.csv) · SQL run 2026-12-03, scoring re-run 2026-12-04 · criterion v2 and its amendments fixed in the MASTER_PLAN Decision Log on 2026-12-03, **before** the run.
+Method: the four Level 2 segments overlap, so casual trips are split into **non-overlapping pieces** (each trip counted once). Size and reachability are shown side by side and **never combined**. Reachability can't be observed in trip data, so it is scored from proxies, and the channel score is an assumption **[A]**.
+
+### 4.1 Scoring [E] (channel [A])
+| Piece | What it is | Trips | % of casual | Tourist share* | Stability 2024→25 | Channel [A] | Rank, 3% floor | Rank, 5% floor |
+|---|---|---:|---:|---:|---|---|---|---|
+| **Station-only** | At a member-heavy station, not rush hour | 147,530 | 7.7 | 6.2% | High (+10.6%) | High | **1 (tie)** | **1** |
+| **Core** | Rush hour at a member-heavy station or corridor (= S4) | 82,512 | 4.3 | 3.0% | High (+9.9%) | High | **1 (tie)** | below floor |
+| Time-only | Rush hour, no member station or corridor | 403,579 | 21.1 | 15.6% | High (+0.4%) | Medium | 3 | 2 |
+| Route-only | Member corridor only | 7,788 | 0.4 | 3.6% | **Low (−49.2%)** | Medium | below floor | below floor |
+
+\*Trips touching one of the year's 10 busiest casual stations (lakefront and tourist sites), among trips with a station. Average for all casual trips: **18.1%**. All four pieces pass the gate.
+
+### 4.2 What it means [A]
+1. **Station-only ranks first at both size floors**, so the floor choice doesn't change the leader. At the 3% floor, Core ties with it. The rule reports the tie instead of breaking it on size, so **Moreno decides**.
+2. **In practice, the two leaders share one channel.** A campaign at the 22 member-heavy stations reaches **226,128 casual trips (11.8%)**: 147,530 Station-only trips plus 78,598 Core trips at those stations. Only 3,914 Core trips (0.2%) are on corridors away from those stations ([`l3_station_reach.csv`](../exports/l3_station_reach.csv)). *This is the analyst's recommendation, not the rule's output.*
+3. **The biggest piece is held back by an assumption, not by the data.** Time-only is 21.1% of casual trips, nearly three times Station-only, and it passes every data test. It ranks lower only because reaching riders by time of day assumes **app data Cyclistic hasn't shown it has**. If it does, Time-only ties for first. That's the first question to put to Moreno.
+4. **Route-only is quality without volume.** It's the second least touristy piece, but once overlaps are removed it's 0.4% of casual trips, and it halved in a year. Most member-corridor trips already start or end at member-heavy stations.
+
+### 4.3 Limits of these numbers
+- **Trips, not riders.** 11.8% of trips isn't 11.8% of casual riders, and member-like riding doesn't show an intention to buy a membership.
+- **Channel scores are judgement [A]**, fixed before the run, with one line of reasoning each in `l3_scoring.csv`. "Employer offer" fits most of the 22 stations (West Loop / River North), but some are in Hyde Park (university) and Lakeview.
+- The **size floors (3%, 5%) and stability bands are judgement thresholds**, fixed before the run. Both floors are reported.
+- **Tourist list:** Navy Pier doesn't appear in 2024 data ([data_notes §11](data_notes.md)). This affects only the 2024 tourist shares, and the gate uses 2025.
+- **No conversion data:** nothing here measures who actually signs up. That's what the test (§5) is for.
