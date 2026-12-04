@@ -24,10 +24,10 @@ SCORING = REPO_ROOT / "exports" / "l3_scoring.csv"
 REACH = REPO_ROOT / "exports" / "l3_station_reach.csv"
 OUT = REPO_ROOT / "docs" / "img" / "l3_targets.svg"
 
-# Validated with the dataviz palette validator (light surface): CVD ΔE 26.6, normal 35.2.
-# Orange is below 3:1 contrast → relief: every bar carries its channel as visible text.
-COLOUR = {"High": "#257de0", "Medium": "#f47230"}
-TEXT, TEXT_2, GRID, SURFACE = "#191919", "#666666", "#d9d9d9", "#ffffff"
+# Colour standard (MASTER_PLAN Decision Log 2026-12-04), validated with the dataviz palette validator:
+# High/Medium CVD ΔE 22.6; Medium is below 3:1 contrast → every bar carries a visible value label.
+COLOUR = {"High": "#1F5FAD", "Medium": "#6FA6E8"}   # colour standard: channel High / Medium (Decision Log 2026-12-04)
+TEXT, TEXT_2, GRID, SURFACE = "#14213D", "#4A5568", "#D6DCE6", "#FBFBF8"   # ink, soft text, rule, paper
 ORDER = ["Station-only", "Core", "Time-only", "Route-only"]   # rank order (checked below)
 
 
@@ -40,6 +40,18 @@ def rank_key(r: dict) -> tuple:
     """Best rank at either floor first; pieces below both floors last."""
     ranks = [int(r[k]) for k in ("rank_3pct", "rank_5pct") if r[k]]
     return (min(ranks) if ranks else 99, -int(r["highs"]), int(r["lows"]))
+
+
+def plain_note(r, rows):
+    """Plain-English verdict for executives, derived from the ranks (never typed per segment)."""
+    r3, r5 = r["rank_3pct"], r["rank_5pct"]
+    if r5 == "1":
+        return "Ranked 1st"
+    if r3 == "1":
+        return "Joint 1st, but under 5% of trips"
+    if r3 or r5:
+        return "Ranked lower: reach is uncertain [A]"
+    return "Too small to target (under 3%)"
 
 
 def build() -> str:
@@ -74,8 +86,8 @@ def build() -> str:
     t(40, 46, "The biggest group of member-like casual trips is not the best first target", 26, weight="700")
     t(40, 80, f"{member_like_pct:.1f}% of 2025 casual trips look member-like ({member_like:,} trips, not riders), "
               "split into four segments that do not overlap, sorted by rank.", 15, TEXT_2)
-    t(40, 120, "Reach channel [A]:", 14, TEXT_2)
-    lx = 190
+    t(40, 120, "How easily Cyclistic can reach it [A]:", 14, TEXT_2)
+    lx = 300
     for name in ("High", "Medium"):
         out.append(f'<rect x="{lx}" y="106" width="16" height="16" fill="{COLOUR[name]}"/>')
         t(lx + 24, 120, name, 14)
@@ -88,19 +100,6 @@ def build() -> str:
                    f'stroke="{GRID if v else "#bfbfbf"}" stroke-width="1"/>')
         t(x(v), top - 22, f"{v}%", 12, TEXT_2, anchor="middle")
 
-    def floor_note(r):
-        def at(col):
-            if not r[col]:
-                return None
-            tie = sum(1 for o in rows.values() if o[col] == r[col]) > 1
-            return f"rank {r[col]}{' (tie)' if tie else ''}"
-        a, b = at("rank_3pct"), at("rank_5pct")
-        if a and b:
-            return f"{a} at 3% floor · {b} at 5%"
-        if a:
-            return f"{a} at 3% floor · below 5%"
-        return "below both size floors"
-
     for i, p in enumerate(ORDER):
         r = rows[p]
         y = top + i * row_h
@@ -109,12 +108,12 @@ def build() -> str:
         out.append(f'<rect x="{left}" y="{y}" width="{w:.1f}" height="{bar_h}" fill="{COLOUR[r["r_channel"]]}">'
                    f'<title>{escape(p)}: {v}% of casual trips ({int(r["trips_2025"]):,}); channel {r["r_channel"]} [A]</title></rect>')
         t(left - 10, y + 17, p, 14, anchor="end")
-        t(left - 10, y + 35, floor_note(r), 14, anchor="end")
+        t(left - 10, y + 35, plain_note(r, rows), 14, TEXT_2, anchor="end")
         t(x(v) + 6, y + 26, f"{v}%", 15, weight="700")
 
     # callout cards on the right — same text as the PowerPoint slide
     def card(y, h, title, body_lines):
-        out.append(f'<rect x="790" y="{y}" width="280" height="{h}" rx="8" fill="#F2F6FC"/>')
+        out.append(f'<rect x="790" y="{y}" width="280" height="{h}" rx="8" fill="#EEF3FB"/>')
         t(808, y + 28, title, 15, weight="700")
         for k, line in enumerate(body_lines):
             t(808, y + 50 + 21 * k, line, 15)
@@ -125,7 +124,7 @@ def build() -> str:
     card(top + 110, 118, "Time-only is the largest", [f'{tr["size_pct_2025"]}% of casual trips, held back only',
          "by an unconfirmed app assumption", "[A]."])
     rc = rr["stability_change_pct"].replace("-", "−")
-    out.append(f'<rect x="790" y="{top + 244}" width="280" height="56" rx="8" fill="#F2F6FC"/>')
+    out.append(f'<rect x="790" y="{top + 244}" width="280" height="56" rx="8" fill="#EEF3FB"/>')
     out.append(f'<text x="808" y="{top + 278}" font-size="15" fill="{TEXT}"><tspan font-weight="700">Route-only:</tspan> '
                f'{rr["size_pct_2025"]}%, {rc}% since 2024</text>')
 

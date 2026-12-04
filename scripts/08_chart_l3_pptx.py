@@ -9,9 +9,9 @@ Output:       docs/img/l3_targets_editable.pptx — one 16:9 slide with a NATIVE
               box is editable). Replaced each run.
 Side effects: none — reads two committed CSVs, never the database.
 
-Same design, wording and checks as scripts/07_chart_l3.py, which mirrors this slide (MASTER_PLAN
-Decision Log 2026-12-04): bars in RANK order, coloured by channel [A]; the 3% / 5% floors are written
-in the labels, not drawn as lines — a drawn line would not move with the chart once edited.
+Same design and checks as scripts/07_chart_l3.py (MASTER_PLAN Decision Log 2026-12-04): bars in
+RANK order, coloured by channel [A] with the channel also written as text. Difference: the 3% / 5%
+floor lines are text, not drawn lines — a drawn line would not move with the chart once edited.
 Every number is read from the CSVs; none is typed in this file.
 """
 import csv
@@ -24,8 +24,8 @@ REACH = REPO_ROOT / "exports" / "l3_station_reach.csv"
 OUT = REPO_ROOT / "docs" / "img" / "l3_targets_editable.pptx"
 
 ORDER = ["Station-only", "Core", "Time-only", "Route-only"]   # rank order (checked below)
-COLOUR = {"High": "257DE0", "Medium": "F47230"}               # same validated pair as the SVG
-TEXT, TEXT_2 = "191919", "666666"
+COLOUR = {"High": "1F5FAD", "Medium": "6FA6E8"}               # colour standard, same as the SVG
+TEXT, TEXT_2 = "14213D", "4A5568"
 FONT = "Calibri"
 
 
@@ -52,19 +52,16 @@ def load() -> tuple:
     return rows, reach
 
 
-def floor_note(r: dict, rows: dict) -> str:
-    """Rank at each floor, marking a tie when another segment shares the rank."""
-    def at(col):
-        if not r[col]:
-            return None
-        tie = sum(1 for o in rows.values() if o[col] == r[col]) > 1
-        return f"rank {r[col]}{' (tie)' if tie else ''}"
-    a, b = at("rank_3pct"), at("rank_5pct")
-    if a and b:
-        return f"{a} at 3% floor · {b} at 5%"
-    if a:
-        return f"{a} at 3% floor · below 5%"
-    return "below both size floors"
+def plain_note(r, rows):
+    """Plain-English verdict for executives, derived from the ranks (never typed per segment)."""
+    r3, r5 = r["rank_3pct"], r["rank_5pct"]
+    if r5 == "1":
+        return "Ranked 1st"
+    if r3 == "1":
+        return "Joint 1st, but under 5% of trips"
+    if r3 or r5:
+        return "Ranked lower: reach is uncertain [A]"
+    return "Too small to target (under 3%)"
 
 
 def build() -> None:
@@ -82,6 +79,8 @@ def build() -> None:
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     slide = prs.slides.add_slide(prs.slide_layouts[6])   # blank
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = RGBColor.from_string("FBFBF8")   # paper
 
     def text(x, y, w, h, s, size, colour=TEXT, bold=False, italic=False, align=PP_ALIGN.LEFT, name=None):
         box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
@@ -108,8 +107,8 @@ def build() -> None:
 
     # legend (single-series chart has no native legend for per-bar colours)
     lx = 0.5
-    text(lx, 1.6, 1.9, 0.3, "Reach channel [A]:", 12, TEXT_2, name="Legend label")
-    lx += 1.9
+    text(lx, 1.6, 3.4, 0.3, "How easily Cyclistic can reach it [A]:", 12, TEXT_2, name="Legend label")
+    lx += 3.4
     for ch in ("High", "Medium"):
         sw = slide.shapes.add_shape(1, Inches(lx), Inches(1.64), Inches(0.2), Inches(0.2))
         sw.name = f"Legend {ch}"
@@ -120,7 +119,7 @@ def build() -> None:
 
     # native chart — category labels carry name + rank, so they stay correct when edited
     data = CategoryChartData()
-    data.categories = [f"{p}\n{floor_note(rows[p], rows)}" for p in ORDER]
+    data.categories = [f"{p}\n{plain_note(rows[p], rows)}" for p in ORDER]
     data.add_series("% of 2025 casual trips", [float(rows[p]["size_pct_2025"]) for p in ORDER], number_format='0.0"%"')
     gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(0.4), Inches(2.0), Inches(8.9), Inches(4.6), data)
     gf.name = "Level 3 chart (edit data: right-click → Edit Data)"
@@ -142,12 +141,12 @@ def build() -> None:
         pt.format.fill.fore_color.rgb = RGBColor.from_string(COLOUR[rows[p]["r_channel"]])
     cat = ch.category_axis
     cat.reverse_order = True                      # rank 1 at the top
-    cat.format.line.color.rgb = RGBColor.from_string("BFBFBF")
+    cat.format.line.color.rgb = RGBColor.from_string("D6DCE6")
     cat.tick_labels.font.size = Pt(12)
     val = ch.value_axis
     val.maximum_scale, val.minimum_scale, val.major_unit = 25.0, 0.0, 5.0
     val.has_major_gridlines = True
-    val.major_gridlines.format.line.color.rgb = RGBColor.from_string("E5E5E5")
+    val.major_gridlines.format.line.color.rgb = RGBColor.from_string("D6DCE6")
     val.tick_labels.number_format, val.tick_labels.number_format_is_linked = '0"%"', False
     val.tick_labels.font.size = Pt(11)
     val.tick_labels.font.color.rgb = RGBColor.from_string(TEXT_2)
@@ -157,7 +156,7 @@ def build() -> None:
     def card(y, h, lines, name):
         shp = slide.shapes.add_shape(5, Inches(9.6), Inches(y), Inches(3.25), Inches(h))   # rounded rectangle
         shp.name = name
-        shp.fill.solid(); shp.fill.fore_color.rgb = RGBColor.from_string("F2F6FC"); shp.line.fill.background()
+        shp.fill.solid(); shp.fill.fore_color.rgb = RGBColor.from_string("EEF3FB"); shp.line.fill.background()
         shp.adjustments[0] = 0.08
         shp.shadow.inherit = False
         text(9.8, y + 0.18, 2.85, h - 0.3, lines, 13, name=name + " text")

@@ -441,3 +441,15 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 | Only page 1 online | Tabs setting off | Publish step 4 |
 | No **Hide Sheet** option | That sheet isn't on a dashboard | Check it sits on page 1 or page 2 |
 | A sheet you need to edit has gone | It's hidden | Publish step 2 note: **Unhide All Sheets** |
+
+## Part O — Apply the colour standard (5 minutes, both pages)
+The project uses one colour per meaning in every output (MASTER_PLAN Decision Log, 2026-12-04). On the dashboard: **casual = `#257DE0`**, **member = `#F47230`**, **PASS = `#1B6E3A`**, **FAIL = `#B3261E`**.
+
+1. Open the workbook `Cyclistic: Casual riders vs members` in Tableau Public (desktop app).
+2. Go to any sheet that has `member_casual` on **Color** (for example the weekday-hours sheet).
+3. Click the **▼** at the top right of the colour legend → **Edit Colors…**.
+4. Click **casual** in the left list → click any colour box on the right, then **double-click casual** again (or use **Choose Color…** if shown) → in the colour picker, type `#257DE0` in the hex / HTML field → **OK**.
+5. Do the same for **member** with `#F47230` → **OK**. Tableau applies the colours to every sheet that uses `member_casual`.
+6. Scorecard sheet: click **▼** on the `verdict` legend → **Edit Colors…** → PASS `#1B6E3A`, FAIL `#B3261E` → **OK**.
+7. **Check:** on both tabs, casual is blue and members are orange everywhere; PASS/FAIL words are still written on the scorecard.
+8. **File → Save to Tableau Public** (Save only, never Save As — the name stays the same).

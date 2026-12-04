@@ -9,7 +9,7 @@ Outputs:      a SQLAlchemy engine (in code) / one status line (when run as a tes
 Side effects: none — reads settings, opens and closes a connection
 Requires:     pip install -r requirements.txt; private/.env (see .env.example)
 
-Why generic DB_* names: the same names work in .env and in Colab Secrets, and for
+Why generic DB_* names: the same names work in .env and as environment variables, and for
 other databases (set DB_DIALECT). Note: the project's SQL is written for PostgreSQL.
 
 DB_TIMEZONE (optional, e.g. Australia/Melbourne): every connection shows AUDIT times
@@ -86,7 +86,7 @@ def warn_missing_settings() -> None:
 def load_env() -> None:
     """Read KEY=VALUE lines from the .env files into os.environ.
 
-    Values already set (for example by Colab Secrets) are never overwritten,
+    Values already set (for example as environment variables) are never overwritten,
     so the environment always takes priority over files.
     """
     for path in ENV_FILES:
