@@ -10,7 +10,7 @@ _To be filled with verified numbers on completion (see plan, Section 1)._
 >
 > **Dashboard:** [Tableau Public — Cyclistic: Casual riders vs members](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride) (page 1 *How they ride*, page 2 *When and where*)
 >
-> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Analyse Level 2 ✅ + dashboard page 2 ✅ — **Publish milestone 2** · Level 3 (Recommend) in progress — segments scored ([results §4](docs/analysis_results.md#4-level-3--which-segments-are-the-strongest-conversion-targets-2025)); test design next. The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
+> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Analyse Level 2 ✅ + dashboard page 2 ✅ — **Publish milestone 2** · Level 3 (Recommend) in progress — segments scored ([results §4](docs/analysis_results.md#4-level-3--which-segments-are-the-strongest-conversion-targets-2025)) and test proposed ([§5](docs/analysis_results.md#5-level-3--how-moreno-could-test-it-a)). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
 
 ## Role
 **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
