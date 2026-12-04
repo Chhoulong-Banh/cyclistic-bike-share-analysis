@@ -20,7 +20,7 @@ Show Lily Moreno how annual members and casual riders use Cyclistic bikes differ
 |---|---|---|
 | Lily Moreno, Director of Marketing | Owns strategy; my manager | Evidence + ranked recommendation |
 | Cyclistic executive team | Approves the programme; detail-oriented | Clear findings, compelling visuals, honest limits |
-| Marketing analytics team | Peers | Reproducible SQL/notebook |
+| Marketing analytics team | Peers | Reproducible SQL and scripts |
 
 ## 4. Deliverables
 1. Clean, reconciled 2025 dataset (raw → clean counts)
@@ -76,7 +76,7 @@ Dropped: v1 H4 (duration) — overlaps H1, not reachable, distorted by pricing �
 | Station nulls, mostly e-bikes (~33% of e-bike trips) | Limitation [E] (R8) | H2 and reachability measured on trips with stations; coverage stated |
 | 2024 vs 2025 not like-for-like: e-bike share, pricing and stations may have changed | Limitation [A] | Stability table reports held / shifted only; differences not over-interpreted |
 | Azure cost for ~11M rows (O4) | Risk | Closed: B1ms, 32 GiB fits; currently $0 under the 12-month free offer. Watch the offer end date; fallback: local PostgreSQL |
-| Colab → Azure connection (O3) | Risk | Deferred to Share; default none — viewer notebook uses exports + sample (plan §3.1) |
+| Colab → Azure connection (O3) | Risk | Closed 2026-12-04: no notebook was built, so no connection was ever opened |
 | Over-planning delays data work | Risk | No new planning docs until R1–R10 run |
 
 All assumptions also live in the decision & assumptions log (single home; this table only lists the ones that shape scope).
@@ -94,7 +94,7 @@ All assumptions also live in the decision & assumptions log (single home; this t
 | L1 / L2 / L3 | Analysis levels: 1 Describe (usage differences), 2 Segment (member-like casual trips), 3 Recommend (ranked targets + test) |
 | Q1 / Q2 / Q3 | Case questions: Q1 how members and casuals ride differently (this project); Q2 why casuals would buy; Q3 digital media |
 | R1–R10 | Raw-data checks run before cleaning, changing nothing: row counts, columns, duplicate/null `ride_id`, timestamps, category values, durations, daylight saving, station/coordinate nulls (R8), station name↔ID, month edges |
-| O3 / O4 | Open items: Colab → Azure connection (deferred to Share, default none); Azure storage/cost (closed — free offer) |
+| O3 / O4 | Closed: Colab → Azure connection (not needed — notebook dropped 2026-12-04); Azure storage/cost (free offer) |
 | The Answer | The one-sentence result in `MASTER_PLAN.md` §1, filled with verified numbers at the end |
 | Trip | One row of Divvy data. The unit of analysis — never a rider |
 | Member-like casual trip | A casual trip matching member patterns (commute hours, member-dense stations); exact rules set in L2 |

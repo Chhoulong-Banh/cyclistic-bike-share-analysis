@@ -21,12 +21,12 @@
 
 **Unit of analysis:** trips, not riders. No rider IDs → share of trips ≠ share of people. No dollar value is estimated (revenue is per rider; the data cannot support it).
 
-**Portfolio goal:** A reviewer understands the project in 2 minutes (README), sees a credible insight in 5 (dashboard), and can verify the rigour in 20 (SQL, notebook, AI log).
+**Portfolio goal:** A reviewer understands the project in 2 minutes (README), sees a credible insight in 5 (dashboard), and can verify the rigour in 20 (SQL, scripts, AI log).
 
 ## 2. Scope Guardrails (the anti-v1 rules)
 1. **Data:** Jan–Dec 2025 is the primary analysis year. Jan–Dec 2024 is used for exactly one purpose: a year-over-year stability check (do the L1 patterns and L2 segment size hold?). No other external data.
 2. **One tool, one job.** No tool appears just to be on the list.
-3. **Size caps:** pipeline ≤ 1 notebook + ≤ 7 SQL files (was 6; amended 2026-12-03, Decision Log); dashboard ≤ 2 pages; final report ≤ 1,500 words.
+3. **Size caps:** pipeline ≤ 7 SQL files (was 6; amended 2026-12-03) and no notebook (dropped 2026-12-04); dashboard ≤ 2 pages; final report ≤ 1,500 words in the body (appendix not counted, 2026-12-04). See Decision Log.
 4. **No frameworks/config systems.** No schema-config JSON, no generic pipeline engine. Plain, readable code beats reusable code here.
 5. **Finish before deepening.** Level 1 is published before Level 2 starts; Level 2 before Level 3.
 6. **Everything defensible live.** If I can't explain it without notes, it's cut.
@@ -36,7 +36,7 @@
 |---|---|---|
 | PostgreSQL (Azure) | Load raw data, cleaning rules, all aggregations | Charts |
 | Python — local (VS Code + Claude Code) | Raw checks, loading to Postgres, exports, Level 3 scoring (reads `sql/06` exports, applies criterion v2 with built-in checks, writes the scoring CSV) | Repeating SQL work |
-| Python — Colab | Viewer notebook only (Share): reads exported results + sample | Live DB work, heavy processing |
+| ~~Python — Colab~~ | **Dropped 2026-12-04** (Decision Log): the planned viewer notebook was not built | — |
 | Tableau Public | Stakeholder dashboard | Analysis |
 | Excel (stored in Google Drive, not GitHub) | Reconciliation, spot-checks (not Level 3 scoring — done by script) | Raw data |
 | Google Docs / README | Final report | — |
@@ -46,13 +46,13 @@
 | Term | Meaning in this project |
 |---|---|
 | **Local** | All working steps (Prepare → Analyse) run on my machine in VS Code, connected to Azure Postgres. Credentials in `private/.env`. |
-| **Hybrid** | Local for the work **plus** Colab for the public viewer notebook at Share. Not both tools at every stage. |
-| **Colab ↔ database** | Not connected by default. The viewer notebook uses exported results + a small sample; no live DB, no firewall opening. |
+| **Hybrid** | *(Planned, not used.)* Local for the work plus a Colab viewer notebook at Share — dropped 2026-12-04. |
+| **Colab ↔ database** | Never connected — no notebook was built (2026-12-04). |
 
 | Stage | Environment |
 |---|---|
 | Prepare, Process, Analyse | Local |
-| Share | Local (exports) + Colab (viewer) |
+| Share | Local (exports → Tableau Public; final report and charts) |
 
 ## 4. The Three Levels
 | Level | Question | Deliverable | Done when |
@@ -104,6 +104,10 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-04 | **No notebook — Colab viewer dropped.** §2 cap, §3 tools, §3.1 environment updated; README and charter synced; O3 (Colab → Azure) closed as not needed | Its job — let a reviewer see results without a database — is already done by the live dashboard, the standalone final report, the committed exports and the scripts that rebuild every chart. A plan item that won't be built makes the plan look unfinished |
+| 2026-12-04 | **Final report cap = body only:** the 1,500-word limit applies to the report body (1,482 words); the appendix (22-station list, sources for reviewers; 186 words) is reference material and not counted | An appendix is looked up, not read through; keeping the station list and sources out of the body keeps the report standalone without cutting findings |
+| 2026-12-04 | **Report chart aligned with the editable PowerPoint chart** (amends the chart row above): `scripts/07_chart_l3.py` now mirrors `scripts/08_chart_l3_pptx.py` — same title, *segments* wording, rank labels with ties marked, three callout cards, same footnote; the 3% / 5% floors are written in the labels, no longer drawn as lines. Word report rebuilt with the new image | User found the report image and the PowerPoint chart said different things; one design in both places, and floors as text stay correct when the editable chart is changed |
+| 2026-12-04 | **Final report format:** `docs/final_report.md` is the source; `docs/final_report.docx` is a Word copy built from it (user uploads to Drive). Report is **standalone**: neutral voice in the body (first person only in §9 Reflection), every term defined where first used (H1–H3, [A], member-heavy station/route, the four segments, tourist check, size floor), no file names in the body — sources and the 22-station list in an appendix. **Editable chart:** `scripts/08_chart_l3_pptx.py` → `docs/img/l3_targets_editable.pptx` (native PowerPoint chart; floors written as text, not drawn lines). A whole-project slide deck (~8 slides) follows | Readers (Moreno, hiring managers) do not have the repo open; undefined labels and file names made the first draft depend on it. User asked for a chart they can adjust themselves; a native chart stays editable, an image does not |
 | 2026-12-04 | **Level 3 outputs updated** (§5 week 6): the planned *assumptions sheet* and *scenario model* are replaced by the scoring script and `l3_scoring.csv` ([A] channel scores with reasons) and §5's [A] items. **One Level 3 chart, in the final report only** (not the dashboard — 2-page cap; not §4 — the table does that job): pieces as bars **sorted by rank, not size**; bars **coloured by channel** (High / Medium); Station-only + Core bracketed as *one campaign: 22 stations = 11.8%*; Time-only noted *held back only by an unconfirmed app assumption [A]*; subtitle says the bars are the 33.5% of casual **trips** that look member-like. Built by a script from `l3_scoring.csv` and `l3_station_reach.csv`. Test proposal: **stations first** (Cyclistic controls them, can start now), app test later only if the capability exists, never both at once on the same riders | v2 replaced the scenario model; a reviewer would look for files that don't exist. Size-sorted bars would show the biggest piece as the winner — the opposite of the finding. Stations-first chosen by the analyst for certain feasibility; loyalty/community argument kept as [A] |
 | 2026-12-03 | **SQL file cap ≤ 6 → ≤ 7** to allow `sql/06_analyse_l3.sql` (Level 3). Recorded honestly: the cap was already full at 05 (row 2026-12-02) and 06 was written and run before this was noticed (ai_log row 29) | Merging 06 into 05 would mean re-running Level 2 and mixing two levels in one file — more risk to protect a number. One SQL file per analysis level is not scope creep; the cap's purpose (no over-engineering) still holds |
 | 2026-12-03 | **Criterion v2 amended before scoring:** (a) tourist gate compares each piece with all casual trips using the **same per-trip measure**, among trips with a station — no fixed 12.6%; (b) R-stability bands High ≥ −10%, Medium −10% to −25%, Low < −25%; (c) R-channel [A] fixed in `scripts/06_score_l3.py`: Core High, Station-only High, Route-only Medium, Time-only Medium (one-line reason each in `l3_scoring.csv`); (d) ties in reachability are **reported, not broken by size** — Moreno decides | (a) 12.6% was top-10 station-touches ÷ all casual station-touches (368,837 / 2,929,421; a trip can count twice) — a different unit from trip shares, and never recorded; (b) v2 did not define "stable"; (c)–(d) found while drafting the script, decided before any Level 3 data was scored |

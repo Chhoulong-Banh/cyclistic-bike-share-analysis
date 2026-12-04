@@ -9,8 +9,9 @@ Side effects: none — reads two committed CSVs, never the database.
 
 Design (MASTER_PLAN Decision Log 2026-12-04): bars sorted by RANK, not size; coloured by
 channel [A] (High / Medium) with the channel also written as text (never colour alone);
-Station-only + Core bracketed as one campaign at the 22 stations; Time-only annotated;
-3% and 5% floor lines; subtitle says the bars are member-like casual TRIPS, not riders.
+callout cards for the 22-station campaign, Time-only and Route-only;
+subtitle says the bars are member-like casual TRIPS, not riders. Layout and wording mirror the editable
+PowerPoint version (scripts/08_chart_l3_pptx.py): floors written in the labels, not drawn as lines.
 Every number on the chart is read from the CSVs — none is typed in this file.
 """
 import csv
@@ -28,7 +29,6 @@ OUT = REPO_ROOT / "docs" / "img" / "l3_targets.svg"
 COLOUR = {"High": "#257de0", "Medium": "#f47230"}
 TEXT, TEXT_2, GRID, SURFACE = "#191919", "#666666", "#d9d9d9", "#ffffff"
 ORDER = ["Station-only", "Core", "Time-only", "Route-only"]   # rank order (checked below)
-FLOORS = (3.0, 5.0)
 
 
 def read(path: Path) -> list:
@@ -58,82 +58,80 @@ def build() -> str:
         assert rows[p]["r_channel"] in COLOUR, f"{p}: channel {rows[p]['r_channel']!r} has no colour"
     member_like_pct = 100.0 * member_like / casual
 
-    # ---- layout --------------------------------------------------------------------
-    W, H = 820, 430
-    left, right = 210, 620                  # plot x-range
-    top, row_h, bar_h = 132, 58, 22
-    xmax = 25.0                             # % axis max (Time-only is 21.1)
+    # ---- layout: mirrors docs/img/l3_targets_editable.pptx (scripts/08_chart_l3_pptx.py) ----
+    W, H = 1100, 560
+    left, right = 250, 690                  # plot x-range
+    top, row_h, bar_h = 168, 78, 40
+    xmax = 25.0
     x = lambda v: left + (right - left) * v / xmax
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-           f'font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" '
-           f'aria-label="Level 3 conversion targets: four non-overlapping pieces of member-like casual trips, sorted by rank">',
+           f'font-family="Calibri, Segoe UI, Helvetica, Arial, sans-serif" role="img" '
+           f'aria-label="Level 3 conversion targets: four non-overlapping segments of member-like casual trips, sorted by rank">',
            f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>']
     t = lambda xx, yy, s, size=13, fill=TEXT, weight="normal", anchor="start": out.append(
-        f'<text x="{xx}" y="{yy}" font-size="{size}" fill="{fill}" font-weight="{weight}" text-anchor="{anchor}" '
-        f'stroke="{SURFACE}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">{escape(s)}</text>')
+        f'<text x="{xx}" y="{yy}" font-size="{size}" fill="{fill}" font-weight="{weight}" text-anchor="{anchor}">{escape(s)}</text>')
 
-    def tb(xx, yy, s, size, fill=TEXT):
-        """Text on a surface-coloured backing, so floor lines never run through it."""
-        w_est = 0.56 * size * len(s) + 6           # approximate width; generous on purpose
-        out.append(f'<rect x="{xx - 3:.1f}" y="{yy - size:.1f}" width="{w_est:.1f}" height="{size + 5:.1f}" fill="{SURFACE}"/>')
-        t(xx, yy, s, size, fill)
-
-    t(24, 34, "The biggest group of member-like casual trips is not the best first target", 18, weight="600")
-    t(24, 56, f"{member_like_pct:.1f}% of 2025 casual trips look member-like ({member_like:,} trips, not riders). "
-              "Split into non-overlapping pieces, sorted by rank.", 12.5, TEXT_2)
-    # legend
-    lx = 24
-    t(lx, 84, "Reach channel [A]:", 12.5, TEXT_2)
-    lx += 122
+    t(40, 46, "The biggest group of member-like casual trips is not the best first target", 26, weight="700")
+    t(40, 80, f"{member_like_pct:.1f}% of 2025 casual trips look member-like ({member_like:,} trips, not riders), "
+              "split into four segments that do not overlap, sorted by rank.", 15, TEXT_2)
+    t(40, 120, "Reach channel [A]:", 14, TEXT_2)
+    lx = 190
     for name in ("High", "Medium"):
-        out.append(f'<rect x="{lx}" y="74" width="12" height="12" rx="2" fill="{COLOUR[name]}"/>')
-        t(lx + 18, 84, name, 12.5)
-        lx += 80
+        out.append(f'<rect x="{lx}" y="106" width="16" height="16" fill="{COLOUR[name]}"/>')
+        t(lx + 24, 120, name, 14)
+        lx += 110
 
-    # floor lines (recessive), labelled at top
-    plot_bottom = top + row_h * len(ORDER) - 14
-    for f in FLOORS:
-        out.append(f'<line x1="{x(f):.1f}" y1="{top - 22}" x2="{x(f):.1f}" y2="{plot_bottom}" '
-                   f'stroke="{TEXT_2}" stroke-width="1" stroke-dasharray="3 3"/>')
-        t(x(f) + (-4 if f == min(FLOORS) else 4), top - 26, f"{f:g}% floor", 11, TEXT_2,
-          anchor="end" if f == min(FLOORS) else "start")
-    out.append(f'<line x1="{left}" y1="{top - 18}" x2="{left}" y2="{plot_bottom}" stroke="{GRID}" stroke-width="1"/>')
+    # value axis: gridlines every 5%, labels on top (as in the PowerPoint chart)
+    plot_bottom = top + row_h * len(ORDER) - 10
+    for v in range(0, 30, 5):
+        out.append(f'<line x1="{x(v):.1f}" y1="{top - 14}" x2="{x(v):.1f}" y2="{plot_bottom}" '
+                   f'stroke="{GRID if v else "#bfbfbf"}" stroke-width="1"/>')
+        t(x(v), top - 22, f"{v}%", 12, TEXT_2, anchor="middle")
 
-    notes = {
-        "Station-only": "#1 at both floors",
-        "Core": "#1 tie at 3% floor; below 5%",
-        "Time-only": "Largest — held back only by an unconfirmed app assumption [A]",
-        "Route-only": f"Below both floors; {rows['Route-only']['stability_change_pct'].replace('-', '−')}% since 2024",
-    }
+    def floor_note(r):
+        def at(col):
+            if not r[col]:
+                return None
+            tie = sum(1 for o in rows.values() if o[col] == r[col]) > 1
+            return f"rank {r[col]}{' (tie)' if tie else ''}"
+        a, b = at("rank_3pct"), at("rank_5pct")
+        if a and b:
+            return f"{a} at 3% floor · {b} at 5%"
+        if a:
+            return f"{a} at 3% floor · below 5%"
+        return "below both size floors"
+
     for i, p in enumerate(ORDER):
         r = rows[p]
         y = top + i * row_h
         v = float(r["size_pct_2025"])
         w = max(x(v) - left, 2)
-        # bar: square at the baseline, 4px rounded data-end
-        rad = min(4, w / 2)
-        out.append(f'<path d="M{left},{y} h{w - rad:.1f} a{rad},{rad} 0 0 1 {rad},{rad} v{bar_h - 2 * rad} '
-                   f'a{rad},{rad} 0 0 1 -{rad},{rad} h-{w - rad:.1f} z" fill="{COLOUR[r["r_channel"]]}">'
-                   f'<title>{escape(p)}: {v}% of casual trips ({int(r["trips_2025"]):,}); channel {r["r_channel"]} [A]; '
-                   f'stability {r["r_stability"]}; tourist share {r["tourist_pct"]}%</title></path>')
-        t(left - 12, y + 16, p, 14, weight="600", anchor="end")
-        tb(x(v) + 8, y + 16, f'{v}% · {int(r["trips_2025"]):,} trips · channel {r["r_channel"]}', 12.5)
-        tb(left + 2, y + 38, notes[p], 11.5, TEXT_2)
+        out.append(f'<rect x="{left}" y="{y}" width="{w:.1f}" height="{bar_h}" fill="{COLOUR[r["r_channel"]]}">'
+                   f'<title>{escape(p)}: {v}% of casual trips ({int(r["trips_2025"]):,}); channel {r["r_channel"]} [A]</title></rect>')
+        t(left - 10, y + 17, p, 14, anchor="end")
+        t(left - 10, y + 35, floor_note(r), 14, anchor="end")
+        t(x(v) + 6, y + 26, f"{v}%", 15, weight="700")
 
-    # bracket: Station-only + Core = one campaign at the 22 stations
-    by = top - 2
-    bx = 790
-    bend = top + row_h + bar_h + 2
-    out.append(f'<path d="M{bx - 8},{by} h8 v{bend - by} h-8" fill="none" stroke="{TEXT}" stroke-width="1.5"/>')
-    s2_pct = float(reach["s2_pct_of_casual"])
-    t(bx - 14, by + 20, "One campaign:", 12, weight="600", anchor="end")
-    t(bx - 14, by + 36, f"22 stations reach", 12, anchor="end")
-    t(bx - 14, by + 52, f'{s2_pct}% ({int(reach["s2"]):,} trips)', 12, anchor="end")
+    # callout cards on the right — same text as the PowerPoint slide
+    def card(y, h, title, body_lines):
+        out.append(f'<rect x="790" y="{y}" width="280" height="{h}" rx="8" fill="#F2F6FC"/>')
+        t(808, y + 28, title, 15, weight="700")
+        for k, line in enumerate(body_lines):
+            t(808, y + 50 + 21 * k, line, 15)
 
-    t(24, H - 34, "Size = share of 2025 casual trips. Channel is an analyst assumption [A]; ties are reported, not broken by size. "
-                  "Pieces below a floor are not candidates at that floor.", 10.5, TEXT_2)
-    t(24, H - 18, "Source: Divvy trip data (Motivate International Inc. licence) · exports/l3_scoring.csv, "
-                  "l3_station_reach.csv · docs/analysis_results.md §4", 10.5, TEXT_2)
+    tr = rows["Time-only"]; rr = rows["Route-only"]
+    card(top - 22, 118, "One campaign", ["The 22 member-heavy stations reach",
+         f'{reach["s2_pct_of_casual"]}% of casual trips ({int(reach["s2"]):,}):', "Station-only plus almost all of Core."])
+    card(top + 110, 118, "Time-only is the largest", [f'{tr["size_pct_2025"]}% of casual trips, held back only',
+         "by an unconfirmed app assumption", "[A]."])
+    rc = rr["stability_change_pct"].replace("-", "−")
+    out.append(f'<rect x="790" y="{top + 244}" width="280" height="56" rx="8" fill="#F2F6FC"/>')
+    out.append(f'<text x="808" y="{top + 278}" font-size="15" fill="{TEXT}"><tspan font-weight="700">Route-only:</tspan> '
+               f'{rr["size_pct_2025"]}%, {rc}% since 2024</text>')
+
+    t(40, H - 40, "Size = share of 2025 casual trips. Size floors: a segment needs ≥ 3% (second test ≥ 5%) to be a candidate. "
+                  "Channel is an analyst assumption [A]; ties are reported, not broken by size.", 12, TEXT_2)
+    t(40, H - 20, "Source: Divvy trip data (Motivate International Inc. licence) · exports/l3_scoring.csv, l3_station_reach.csv", 12, TEXT_2)
     out.append("</svg>")
     return "\n".join(out)
 

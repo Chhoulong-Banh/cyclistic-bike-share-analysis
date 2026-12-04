@@ -204,7 +204,7 @@ The unique total is 26.6% with the literal window and 33.5% with the decided win
 ### 2.5 What it means [A]
 1. **Timing is the strong signal; place is weak.** About a quarter of casual trips fall in rush hours (wider window), but only about 1 in 8 touch the member-heavy busy stations, against 1 in 5 for members.
 2. **The member-heavy stations form two clusters:** West Loop / River North (Clinton and Canal Streets, the commuter-rail area) and Hyde Park (around University Ave & 57th St). The top corridors are almost all in Hyde Park. Who rides them (for example students or staff) cannot be shown from trip data.
-3. **S4 is the actionable segment:** 4.3% of casual trips (82,512) combine a place and a time — rush hours at those stations or on those corridors. Small, but it is the only segment that tells marketing where *and* when.
+3. **S4 is the actionable segment:** 4.3% of casual trips (82,512) combine a place and a time — rush hours at those stations or on those corridors. Small, but it is the only segment that tells marketing where *and* when. *Level 3 refined this: ranked as non-overlapping pieces, Station-only comes first and S4 (= Core) ties with it at the 3% floor (§4).*
 4. **The segments pick out member-like riding:** 33.5% of casual trips fall in at least one segment, against 49.8% of member trips. Most of the casual share comes from S1, the window-dependent part.
 
 ### 2.6 Limits of these numbers
@@ -234,7 +234,7 @@ Member corridors: 154 in 2024, 90 in 2025 (from [`exports/l2_member_corridors.cs
 ## 4. Level 3 — Which segments are the strongest conversion targets? (2025)
 
 Source: [`sql/06_analyse_l3.sql`](../sql/06_analyse_l3.sql) (checks 3a–3d passed: pieces match Level 2 exactly) and [`scripts/06_score_l3.py`](../scripts/06_score_l3.py) → [`exports/l3_scoring.csv`](../exports/l3_scoring.csv), [`exports/l3_station_reach.csv`](../exports/l3_station_reach.csv) · SQL run 2026-12-03, scoring re-run 2026-12-04 · criterion v2 and its amendments fixed in the MASTER_PLAN Decision Log on 2026-12-03, **before** the run.
-Method: the four Level 2 segments overlap, so casual trips are split into **non-overlapping pieces** (each trip counted once). Size and reachability are shown side by side and **never combined**. Reachability can't be observed in trip data, so it is scored from proxies, and the channel score is an assumption **[A]**.
+Method: the four Level 2 segments overlap, so casual trips are split into **non-overlapping pieces** (each trip counted once; called *segments* in the final report and charts). Size and reachability are shown side by side and **never combined**. Reachability can't be observed in trip data, so it is scored from proxies, and the channel score is an assumption **[A]**.
 
 ### 4.1 Scoring [E] (channel [A])
 | Piece | What it is | Trips | % of casual | Tourist share* | Stability 2024→25 | Channel [A] | Rank, 3% floor | Rank, 5% floor |

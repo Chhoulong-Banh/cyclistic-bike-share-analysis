@@ -346,6 +346,19 @@ python3 scripts/07_chart_l3.py
 ```
 Expected output: `docs/img/l3_targets.svg written`. Re-run after any re-run of step 15.
 
+## 17. Editable PowerPoint version of the chart (Act, optional)
+Writes `docs/img/l3_targets_editable.pptx`: one slide with a native PowerPoint chart you can change yourself (right-click the chart → **Edit Data**; click a bar to recolour it; every text box is editable). Needs `python-pptx` (in `requirements.txt`). Same checks as step 16. The 3% / 5% floors are written as text, not drawn lines, so they stay correct after editing.
+
+**🪟 Windows**
+```
+python scripts\08_chart_l3_pptx.py
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/08_chart_l3_pptx.py
+```
+Expected output: `docs/img/l3_targets_editable.pptx written`. Re-running overwrites any manual edits — save your edited copy under another name.
+
 ## Troubleshooting
 | Symptom | Fix |
 |---|---|

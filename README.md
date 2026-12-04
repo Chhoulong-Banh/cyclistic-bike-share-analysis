@@ -31,12 +31,12 @@ Moreno's goal: convert casual riders into annual members. My question: how do me
 AI is used as a working tool at every phase — directed and verified by the analyst (see [plan §7](docs/MASTER_PLAN.md#7-ai-augmented-analyst-workflow)). Every material AI-assisted step is logged in [`ai_log.md`](ai_log.md): the task, the output, how it was checked, issues found, and time saved.
 
 ## Environment
-Work runs **locally** (VS Code + Python) against **Azure PostgreSQL**. A **Colab** notebook is the public viewer at the Share stage; it uses exported results and a small sample, with no live database connection ([plan §3.1](docs/MASTER_PLAN.md#31-working-environment--local-vs-hybrid)). Raw data is not republished — download it from the [official Divvy source](https://divvy-tripdata.s3.amazonaws.com/index.html). Setup steps: [`docs/SETUP.md`](docs/SETUP.md).
+Work runs **locally** (VS Code + Python) against **Azure PostgreSQL**. Results are shared through the live dashboard, the [final report](docs/final_report.md) and the committed exports; no notebook is used (dropped 2026-12-04, [Decision Log](docs/MASTER_PLAN.md#8-decision-log)). Raw data is not republished — download it from the [official Divvy source](https://divvy-tripdata.s3.amazonaws.com/index.html). Setup steps: [`docs/SETUP.md`](docs/SETUP.md).
 
 ## Repository map
 The single list of what is in this repo. Every new file is added here in the same change.
 
-**Read in this order:** README → `docs/project_charter.md` → `docs/data_notes.md` → `docs/analysis_results.md` → (later) final report.
+**Read in this order:** README → `docs/project_charter.md` → `docs/data_notes.md` → `docs/analysis_results.md` → [`docs/final_report.md`](docs/final_report.md).
 **Run in this order:** follow [`docs/SETUP.md`](docs/SETUP.md) — scripts are numbered `00` → `01` → `02`.
 
 | Path | What it is | Phase |
@@ -49,7 +49,12 @@ The single list of what is in this repo. Every new file is added here in the sam
 | **Data** | | |
 | [`docs/data_notes.md`](docs/data_notes.md) | Source, licence, ROCCC, definitions, limitations, R1–R10 summary | Prepare |
 | [`docs/raw_checks_results.md`](docs/raw_checks_results.md) | Full R1–R10 output (counts only) — evidence behind `data_notes.md` | Prepare |
-| [`docs/analysis_results.md`](docs/analysis_results.md) | Analyse results: H1–H3 verdicts and every metric, each traced to its SQL file and run date (Level 1 recorded) | Analyse |
+| [`docs/analysis_results.md`](docs/analysis_results.md) | Analyse results: H1–H3 verdicts and every metric, each traced to its SQL file and run date (Levels 1–3, 2024 check, test proposal) | Analyse |
+| **Report** | | |
+| [`docs/final_report.md`](docs/final_report.md) | Final report for Moreno (standalone, ≤ 1,500-word body): answer, findings, recommendation, test, data needs, limits | Act |
+| `docs/final_report.docx` | Word copy built from `final_report.md` (same text and chart) — for sharing outside GitHub | Act |
+| [`docs/img/l3_targets.svg`](docs/img/l3_targets.svg) | Level 3 chart used in the report (built by `scripts/07_chart_l3.py`) | Act |
+| `docs/img/l3_targets_editable.pptx` | Same chart as an editable PowerPoint slide (built by `scripts/08_chart_l3_pptx.py`) | Act |
 | [`docs/tableau_build_guide.md`](docs/tableau_build_guide.md) | Click-by-click guide to rebuild both dashboard pages in Tableau Public (fixed names, text standard), with a check value per sheet | Share |
 | **How-to guides** | | |
 | [`docs/SETUP.md`](docs/SETUP.md) | Step-by-step setup and run guide (Windows / macOS) | All |
@@ -65,6 +70,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `scripts/05_export_l2.py` | Exports the Level 2 summary tables to `exports/` (read-only; checks the files add up to all clean trips) | Analyse → Share |
 | `scripts/06_score_l3.py` | Level 3: exports the piece and tourist tables and scores each piece with criterion v2 → `exports/l3_*.csv` (read-only; writes nothing if a check fails) | Analyse → Recommend |
 | `scripts/07_chart_l3.py` | Draws the Level 3 chart for the final report from `l3_scoring.csv` + `l3_station_reach.csv` → `docs/img/l3_targets.svg` (no database; stops if the data no longer matches the chart's design) | Act |
+| `scripts/08_chart_l3_pptx.py` | Same chart as an **editable** PowerPoint slide (native chart: right-click → Edit Data) → `docs/img/l3_targets_editable.pptx` (no database; same checks) | Act |
 | **Code — SQL** (`sql/`, run in number order) | | |
 | `sql/00_schemas.sql` | Schemas: `raw` (as received), `ref` (decisions), `clean` (results, incl. Analyse summary tables `l1_*`) | Prepare |
 | `sql/01_load.sql` | Raw tables `raw.trips`, `raw.load_log` + duplicate guard (run by `00_setup_db.py`) | Prepare |
@@ -102,4 +108,4 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `private/` | Personal notes, credentials (`.env`) — excluded from git | — |
 | Raw CSV files | Download from the official source (licence) — see `docs/SETUP.md` step 5 | — |
 
-**Planned, not created yet:** `notebooks/` (analysis + viewer), `docs/final_report.md` (Act). The dashboard link is at the top of this README, so no `dashboard/` folder is needed.
+No `notebooks/` folder (the planned Colab viewer was dropped, Decision Log 2026-12-04). The dashboard link is at the top of this README, so no `dashboard/` folder is needed.
