@@ -333,6 +333,19 @@ Time-only    21.1%  gate PASS  stability High  channel Medium  3%: rank 3   5%: 
 Station reach (re-run 2026-12-04): S2 226,128 (11.8%) = Station-only 147,530 + Core at stations 78,598; Core on corridors only 3,914 (0.2%)
 ```
 
+## 16. Level 3 chart for the final report (Act)
+Draws `docs/img/l3_targets.svg` from the two Level 3 exports. No database and no extra packages. It stops without writing if the rank order, channel values or counts no longer match the chart's design (MASTER_PLAN §8, 2026-12-04).
+
+**🪟 Windows**
+```
+python scripts\07_chart_l3.py
+```
+**🍎 macOS / Linux**
+```
+python3 scripts/07_chart_l3.py
+```
+Expected output: `docs/img/l3_targets.svg written`. Re-run after any re-run of step 15.
+
 ## Troubleshooting
 | Symptom | Fix |
 |---|---|

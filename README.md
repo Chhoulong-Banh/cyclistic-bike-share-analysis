@@ -64,6 +64,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `scripts/04_export_l1.py` | Exports the Level 1 summary tables to `exports/` (read-only; checks the files add up to all clean trips) | Analyse → Share |
 | `scripts/05_export_l2.py` | Exports the Level 2 summary tables to `exports/` (read-only; checks the files add up to all clean trips) | Analyse → Share |
 | `scripts/06_score_l3.py` | Level 3: exports the piece and tourist tables and scores each piece with criterion v2 → `exports/l3_*.csv` (read-only; writes nothing if a check fails) | Analyse → Recommend |
+| `scripts/07_chart_l3.py` | Draws the Level 3 chart for the final report from `l3_scoring.csv` + `l3_station_reach.csv` → `docs/img/l3_targets.svg` (no database; stops if the data no longer matches the chart's design) | Act |
 | **Code — SQL** (`sql/`, run in number order) | | |
 | `sql/00_schemas.sql` | Schemas: `raw` (as received), `ref` (decisions), `clean` (results, incl. Analyse summary tables `l1_*`) | Prepare |
 | `sql/01_load.sql` | Raw tables `raw.trips`, `raw.load_log` + duplicate guard (run by `00_setup_db.py`) | Prepare |
